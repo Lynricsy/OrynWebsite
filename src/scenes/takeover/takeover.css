@@ -17,20 +17,42 @@
   align-items: center;
   gap: 10px;
 }
-/* the strip: the screen's dark bezel continued downward, so the caption never sits on the floor's sun pool */
-[data-chapter='takeover'] .tk-cap::before {
+/* the screen's dark bezel bleeds a short way down behind the state bar (it never reaches the caption) */
+[data-chapter='takeover'] .tk-bar::before {
   content: '';
   position: absolute;
   z-index: -1;
-  top: -88px;
+  top: -16px;
   left: 50%;
-  width: calc(var(--sw) + 120px);
-  height: 236px;
+  width: calc(var(--sw) + 80px);
+  height: 100px;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, rgb(13 10 6 / 0.9) 0%, rgb(13 10 6 / 0.84) 62%, rgb(13 10 6 / 0) 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  background: linear-gradient(180deg, rgb(13 10 6 / 0.82) 0%, rgb(13 10 6 / 0.6) 55%, rgb(13 10 6 / 0) 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
   pointer-events: none;
+}
+/* caption scrim: one soft patch the width of the caption line (it reaches up behind the kicker), easing out
+ * ~16px above/below and ~56px at the sides, so the caption keeps ≥ 4.5:1 over the floor's sun pool without
+ * stamping a dark block onto the room. --reach = kicker height + gap above the line. */
+[data-chapter='takeover'] .tk-line,
+[data-chapter='takeover'] .tk-turn {
+  --fade: 18px;
+  --reach: 26px;
+  width: max-content;
+  min-width: 300px;
+  max-width: calc(100vw - 2 * var(--pad));
+  padding: calc(var(--fade) + var(--reach)) 56px var(--fade);
+  background: rgb(13 10 6 / 0.66);
+  /* feathered on all four sides (two eased ramps intersected → soft corners, no label-box edge) */
+  --feather-x: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.2) 14px, rgb(0 0 0 / 0.62) 32px, #000 56px,
+    #000 calc(100% - 56px), rgb(0 0 0 / 0.62) calc(100% - 32px), rgb(0 0 0 / 0.2) calc(100% - 14px), transparent);
+  --feather-y: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.22) 5px, rgb(0 0 0 / 0.66) 11px, #000 var(--fade),
+    #000 calc(100% - var(--fade)), rgb(0 0 0 / 0.66) calc(100% - 11px), rgb(0 0 0 / 0.22) calc(100% - 5px), transparent);
+  -webkit-mask-image: var(--feather-x), var(--feather-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--feather-x), var(--feather-y);
+  mask-composite: intersect;
 }
 /* state bar: a warm dark-glass capsule; the lit state is a small gold pill floating inside it */
 [data-chapter='takeover'] .tk-states {
@@ -80,8 +102,10 @@
   text-align: center;
 }
 [data-chapter='takeover'] .tk-cap .kicker {
+  position: relative;
+  z-index: 1;
   justify-content: center;
-  color: rgb(255 246 228 / 0.86);
+  color: rgb(255 246 228 / 0.9);
   text-shadow: 0 1px 12px rgb(30 14 0 / 0.75);
   font-size: 12px;
 }
@@ -96,7 +120,9 @@
 [data-chapter='takeover'] .tk-line,
 [data-chapter='takeover'] .tk-turn {
   position: absolute;
-  inset: 0;
+  top: calc(-1 * (var(--fade) + var(--reach)));
+  left: 50%;
+  translate: -50% 0;
   font-family: var(--sc);
   font-weight: 300;
   font-size: clamp(22px, 2.15vw, 31px);
@@ -355,14 +381,17 @@
   position: static;
   margin: 24px var(--pad);
 }
-.static [data-chapter='takeover'] .tk-cap::before {
-  display: none;
-}
 .static [data-chapter='takeover'] .tk-lines {
   height: auto;
 }
 .static [data-chapter='takeover'] .tk-line {
   position: static;
+  translate: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 .static [data-chapter='takeover'] .tk-static {
   margin: 24px var(--pad);
