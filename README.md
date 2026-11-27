@@ -1,6 +1,6 @@
 # Oryn 官网 · 蚀原 Eclipse Flat
 
-[Oryn](https://github.com/Lynricsy/Oryn)（自托管 Coding Agent 工作台）的官网。整站是一条连续的 WebGL 滚动镜头：从日食下的盐原出发，穿过碑缝进入工作台光室，再沉入镜面、盐晶层、盐暴和夜湖，升空绕地球一圈后回到黎明的盐原。18 个功能章节依次出现，每章都有真实的 Oryn 产品界面。
+[Oryn](https://github.com/Lynricsy/Oryn)（自托管 Coding Agent 工作台）的官网，线上地址 [oryn.best](https://oryn.best)。整站是一条连续的 WebGL 滚动镜头：从日食下的盐原出发，穿过碑缝进入工作台光室，再沉入镜面、盐晶层、盐暴和夜湖，升空绕地球一圈后回到黎明的盐原。18 个功能章节依次出现，每章都有真实的 Oryn 产品界面。
 
 文档站：[docs.oryn.best](https://docs.oryn.best)
 
@@ -53,3 +53,16 @@ bun scripts/capture/capture.ts [--only a,b] [--scheme light|dark|both]
 ```
 
 需要本机的 Oryn 仓库（`../Oryn`）能以 mock 模式（`VITE_MOCK=1`）启动 web。截图里的耗时、成本等数字是演示数据。
+
+## 部署
+
+推到 `main` 即自动上线：PhoenixServer 的 `stacks/oryn-site` 以 git-build 跟踪本仓库 `main`，用根目录 `Dockerfile` 构建（Bun 构建 → Caddy 镜像，配置在 `deploy/Caddyfile`），部署在 EliteServerUS，同时服务 `oryn.best` 与 `www.oryn.best`。
+
+本地验证镜像：
+
+```bash
+docker build -t oryn-site:test .
+docker run --rm -p 127.0.0.1:8080:8080 oryn-site:test   # http://127.0.0.1:8080/，健康检查 /healthz
+```
+
+缓存策略：`/assets/*`（带内容哈希）永久缓存；`/env/*`、`/product/*` 缓存一天；入口页每次复核。
