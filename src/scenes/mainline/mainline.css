@@ -1,0 +1,176 @@
+/* S17 · mainline — T5「值得说才开口」: the sky is the subject; one sentence low and centred. */
+[data-chapter='mainline'] .ml-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64%;
+  text-align: center;
+  font-family: var(--sc);
+  font-weight: 300;
+  font-size: clamp(22px, 2.1vw, 30px);
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 28px rgb(0 0 0 / 0.7);
+}
+
+[data-chapter='mainline'] .ml-orrery {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+[data-chapter='mainline'] .ml-ring {
+  fill: none;
+  stroke: rgb(255 241 207 / 0.3);
+  stroke-width: 0.75;
+}
+[data-chapter='mainline'] .ml-dial-track {
+  fill: none;
+  stroke: rgb(255 241 207 / 0.28);
+  stroke-width: 1;
+}
+[data-chapter='mainline'] .ml-dial-fill {
+  fill: none;
+  stroke: #e8b28a;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+[data-chapter='mainline'] .ml-dial-ticks {
+  fill: none;
+  stroke: rgb(255 241 207 / 0.45);
+  stroke-width: 0.75;
+}
+[data-chapter='mainline'] .ml-dial-labels text,
+[data-chapter='mainline'] .ml-gate-t,
+[data-chapter='mainline'] .ml-dial-t {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  fill: rgb(239 234 225 / 0.6);
+}
+[data-chapter='mainline'] .ml-dial-labels text.cap {
+  fill: #e8946a;
+}
+[data-chapter='mainline'] .ml-gate {
+  fill: none;
+  stroke: rgb(255 241 207 / 0.75);
+  stroke-width: 1;
+}
+
+[data-chapter='mainline'] .ml-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 12px;
+  border-left: 1px solid rgb(255 241 207 / 0.28);
+  font-family: var(--sc);
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+[data-chapter='mainline'] .ml-tag i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgb(239 234 225 / 0.5);
+}
+[data-chapter='mainline'] .ml-tag b {
+  font-weight: 400;
+  font-size: 13.5px;
+  color: rgb(239 234 225 / 0.86);
+}
+[data-chapter='mainline'] .ml-v {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgb(239 234 225 / 0.55);
+  opacity: var(--v, 0);
+}
+[data-chapter='mainline'] .ml-tag-say {
+  border-left-color: #ffcf96;
+}
+[data-chapter='mainline'] .ml-tag-say .ml-v {
+  color: #ffcf96;
+}
+[data-chapter='mainline'] .ml-tag-off b {
+  color: rgb(239 234 225 / 0.45);
+}
+
+[data-chapter='mainline'] .ml-say {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  width: min(640px, 80vw);
+  transform: translateX(-50%);
+  text-align: center;
+  font-family: var(--sc);
+}
+[data-chapter='mainline'] .ml-say .kicker {
+  justify-content: center;
+}
+[data-chapter='mainline'] .ml-h {
+  margin-top: 12px;
+  font-weight: 300;
+  font-size: clamp(32px, 3.2vw, 46px);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 30px rgb(0 0 0 / 0.6);
+}
+[data-chapter='mainline'] .ml-sub {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--g5-dim);
+}
+[data-chapter='mainline'] .ml-spec {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 34px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  padding-top: 12px;
+  border-top: 1px solid var(--g5-hair);
+}
+[data-chapter='mainline'] .ml-spec div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+[data-chapter='mainline'] .ml-spec dt {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #e8b28a;
+  flex: none;
+}
+[data-chapter='mainline'] .ml-spec dd {
+  font-family: var(--sc);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--g5-dim);
+}
+
+/* the one message that was worth saying (crop of the real mainline) */
+[data-chapter='mainline'] .ml-crop {
+  overflow: hidden;
+}
+[data-chapter='mainline'] .ml-crop img {
+  width: 808px;
+  height: 563px;
+  display: block;
+}
+
+.static [data-chapter='mainline'] .ml-say,
+.static [data-chapter='mainline'] .ml-spec {
+  position: static;
+  transform: none;
+  margin: 0 auto 24px;
+  max-width: 720px;
+}
+.static [data-chapter='mainline'] .ml-spec {
+  grid-template-columns: 1fr;
+}

@@ -1,0 +1,31 @@
+/* G5 · night & orbit shared ink (dark field: salt-white text, corona-gold hairlines, brand teal only on interactive points). */
+:is([data-chapter='assistant'], [data-chapter='mainline'], [data-chapter='inbox'], [data-chapter='clients'], [data-chapter='finale']) {
+  --g5-ink: #efeae1;
+  --g5-dim: rgb(239 234 225 / 0.64);
+  --g5-faint: rgb(239 234 225 / 0.42);
+  --g5-hair: rgb(239 234 225 / 0.14);
+  --g5-gold: #fff1cf;
+  --g5-ui: #12161a;
+  --g5-ui-2: #181d22;
+  --g5-ui-line: rgb(255 255 255 / 0.08);
+  --g5-teal: #2f7f8c;
+  --g5-teal-hi: #5cc8d6;
+  color: var(--g5-ink);
+}
+:is([data-chapter='assistant'], [data-chapter='mainline'], [data-chapter='inbox'], [data-chapter='clients'], [data-chapter='finale']) .kicker {
+  color: var(--g5-dim);
+  font-size: 13px;
+}
+:is([data-chapter='assistant'], [data-chapter='mainline'], [data-chapter='inbox'], [data-chapter='clients'], [data-chapter='finale']) .kicker i {
+  color: #e8b28a;
+}
+:is([data-chapter='assistant'], [data-chapter='mainline'], [data-chapter='inbox'], [data-chapter='clients'], [data-chapter='finale']) code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  color: #f1dcc4;
+}
+/* dark-field vitrine: 1px corona rim at 40 %, outer glow ≤ 24 px */
+:is([data-chapter='assistant'], [data-chapter='mainline'], [data-chapter='inbox'], [data-chapter='clients']) .vitrine {
+  background: var(--g5-ui);
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.4), 0 0 24px rgb(255 214 160 / 0.1);
+}

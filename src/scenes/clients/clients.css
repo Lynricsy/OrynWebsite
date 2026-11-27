@@ -1,0 +1,468 @@
+/* S19 · clients — T5: one sentence low; four real shells around the planet, one thread in all of them. */
+[data-chapter='clients'] .cl-say {
+  position: absolute;
+  left: var(--pad);
+  bottom: 28px;
+  width: min(700px, 50vw);
+  text-align: left;
+  font-family: var(--sc);
+}
+[data-chapter='clients'] .cl-say .kicker {
+  justify-content: flex-start;
+}
+[data-chapter='clients'] .cl-h {
+  margin-top: 10px;
+  font-weight: 300;
+  font-size: clamp(28px, 2.7vw, 40px);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 30px rgb(0 0 0 / 0.75);
+}
+[data-chapter='clients'] .cl-sub {
+  margin: 10px 0 0;
+  max-width: 720px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--g5-dim);
+  text-shadow: 0 0 18px rgb(0 0 0 / 0.8);
+}
+[data-chapter='clients'] .cl-plat {
+  list-style: none;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  row-gap: 10px;
+  gap: 26px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--g5-hair);
+  font-size: 12.5px;
+  color: var(--g5-dim);
+}
+[data-chapter='clients'] .cl-plat code {
+  font-size: 1em;
+}
+[data-chapter='clients'] .cl-plat b {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--g5-ink);
+}
+[data-chapter='clients'] .cl-hint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--g5-teal-hi);
+  white-space: nowrap;
+}
+[data-chapter='clients'] .cl-lights {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sc);
+  font-size: 12.5px;
+  color: rgb(255 214 160 / 0.8);
+  white-space: nowrap;
+}
+[data-chapter='clients'] .cl-lights i {
+  width: 26px;
+  height: 1px;
+  background: rgb(255 214 160 / 0.6);
+}
+
+/* ---- shells ---- */
+[data-chapter='clients'] .vitrine.cl-v {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+[data-chapter='clients'] .cl-shell {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  background: #12161a;
+  color: #d5d9dc;
+  font-family: var(--sans);
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.4), 0 0 24px rgb(160 200 230 / 0.12), 0 30px 60px -30px rgb(0 0 0 / 0.9);
+}
+[data-chapter='clients'] .cl-shell input {
+  pointer-events: auto;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f1f2f3;
+  font: 400 12.5px var(--sc);
+  width: 100%;
+}
+[data-chapter='clients'] .cl-shell input::placeholder {
+  color: #6f777e;
+}
+[data-chapter='clients'] .cl-shell input:focus {
+  color: #fff;
+}
+/* desktop (Tauri, no title bar, macOS lights) */
+[data-chapter='clients'] .cl-desk {
+  border-radius: 12px;
+}
+[data-chapter='clients'] .cl-side {
+  width: 168px;
+  flex: none;
+  padding: 12px 10px;
+  background: #0f1316;
+  border-right: 1px solid rgb(255 255 255 / 0.06);
+  font: 400 11.5px var(--sc);
+  color: #aab0b5;
+}
+[data-chapter='clients'] .cl-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+[data-chapter='clients'] .cl-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+[data-chapter='clients'] .cl-dots i:nth-child(2) { background: #febc2e; }
+[data-chapter='clients'] .cl-dots i:nth-child(3) { background: #28c840; }
+[data-chapter='clients'] .cl-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font: 400 15px var(--serif);
+  color: #e6e8ea;
+}
+[data-chapter='clients'] .cl-brand svg {
+  width: 14px;
+  height: 14px;
+}
+[data-chapter='clients'] .cl-side p {
+  padding: 5px 6px;
+  border-radius: 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-chapter='clients'] .cl-side p.sec {
+  margin-top: 6px;
+  color: #7d858c;
+  font-size: 11px;
+}
+[data-chapter='clients'] .cl-side p.on {
+  background: #1c2328;
+  color: #e6e8ea;
+}
+[data-chapter='clients'] .cl-side p.need::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #5cc8d6;
+}
+[data-chapter='clients'] .cl-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+[data-chapter='clients'] .cl-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+  font: 500 12px var(--sc);
+  color: #e6e8ea;
+  white-space: nowrap;
+  overflow: hidden;
+}
+[data-chapter='clients'] .cl-top small {
+  color: #7d858c;
+  font-weight: 400;
+}
+[data-chapter='clients'] .cl-view > * {
+  flex: none;
+}
+[data-chapter='clients'] .cl-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 0 14px;
+}
+[data-chapter='clients'] .cl-comp {
+  flex: none;
+  margin: 8px 12px 12px;
+  padding: 10px 12px;
+  border: 1px solid #2b3138;
+  border-radius: 12px;
+  background: #151a1f;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+[data-chapter='clients'] .cl-comp b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: #2f7f8c;
+  color: #fff;
+  font-size: 12px;
+}
+/* browser */
+[data-chapter='clients'] .cl-web {
+  flex-direction: column;
+  border-radius: 10px;
+}
+[data-chapter='clients'] .cl-chrome {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #1b2025;
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+[data-chapter='clients'] .cl-chrome .cl-dots {
+  margin: 0;
+}
+[data-chapter='clients'] .cl-chrome .cl-dots i {
+  background: #3a4148;
+}
+[data-chapter='clients'] .cl-url {
+  flex: 1;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: #12161a;
+  font: 400 11.5px var(--mono);
+  color: #9aa2a8;
+}
+[data-chapter='clients'] .cl-url b {
+  color: #e6e8ea;
+  font-weight: 400;
+}
+/* phone */
+[data-chapter='clients'] .cl-phone {
+  flex-direction: column;
+  border-radius: 34px;
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.4), 0 0 0 6px #070809, 0 0 0 7px rgb(255 241 207 / 0.18), 0 30px 60px -30px rgb(0 0 0 / 0.9);
+}
+[data-chapter='clients'] .cl-notch {
+  flex: none;
+  height: 30px;
+  display: grid;
+  place-items: center;
+}
+[data-chapter='clients'] .cl-notch i {
+  width: 82px;
+  height: 22px;
+  border-radius: 12px;
+  background: #000;
+}
+[data-chapter='clients'] .cl-pill {
+  flex: none;
+  margin: 2px 12px 6px;
+  padding: 7px 12px;
+  border-radius: 18px;
+  background: #1b2025;
+  text-align: center;
+  font: 500 12px var(--sc);
+  color: #e6e8ea;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-chapter='clients'] .cl-pill small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+  color: #8d949b;
+}
+[data-chapter='clients'] .cl-phone .cl-view {
+  padding: 0 12px;
+}
+[data-chapter='clients'] .cl-phone .cl-comp {
+  border-radius: 18px;
+  margin-bottom: 18px;
+}
+/* terminal */
+[data-chapter='clients'] .cl-term {
+  flex-direction: column;
+  border-radius: 10px;
+  background: #0c0f11;
+  font-family: var(--mono);
+}
+[data-chapter='clients'] .cl-term > header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  background: #171b1f;
+  font: 400 11.5px var(--mono);
+  color: #8d949b;
+}
+[data-chapter='clients'] .cl-term .cl-dots {
+  margin: 0;
+}
+[data-chapter='clients'] .cl-term .cl-dots i {
+  background: #3a4148;
+}
+[data-chapter='clients'] .cl-term .cl-view {
+  padding: 4px 12px 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #c3c8cc;
+}
+[data-chapter='clients'] .t-l {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+[data-chapter='clients'] .t-cmd { color: #e6e8ea; }
+[data-chapter='clients'] .t-cmd i { font-style: normal; color: #5cc8d6; }
+[data-chapter='clients'] .t-hd { color: #f1dcc4; }
+[data-chapter='clients'] .t-hd span { color: #7d858c; }
+[data-chapter='clients'] .t-tool { color: #5cc8d6; }
+[data-chapter='clients'] .t-say { color: #e6e8ea; }
+[data-chapter='clients'] .t-l .add, [data-chapter='clients'] .f-tool .add { color: #57c87a; font-style: normal; }
+[data-chapter='clients'] .t-l .del, [data-chapter='clients'] .f-tool .del { color: #ef6f6c; font-style: normal; }
+[data-chapter='clients'] .cl-term .t-prompt {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px 10px;
+  font: 400 11.5px var(--mono);
+  color: #5cc8d6;
+}
+[data-chapter='clients'] .cl-term .t-prompt input {
+  font: 400 11.5px var(--mono);
+}
+
+/* ---- the thread (same markup in every shell) ---- */
+[data-chapter='clients'] .f-tool {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 6px;
+  padding: 7px 10px;
+  border: 1px solid #23292f;
+  border-radius: 10px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+[data-chapter='clients'] .f-tool b {
+  font: 600 12px var(--sans);
+  color: #e6e8ea;
+}
+[data-chapter='clients'] .f-tool span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--sc);
+  color: #aab0b5;
+}
+[data-chapter='clients'] .f-tool em {
+  font: 500 11.5px var(--mono);
+}
+[data-chapter='clients'] .f-text {
+  margin: 8px 0 8px;
+  font: 400 12.5px/1.65 var(--sc);
+  color: #e6e8ea;
+}
+[data-chapter='clients'] .f-bash {
+  border: 1px solid #23292f;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+[data-chapter='clients'] .f-bash header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #23292f;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+[data-chapter='clients'] .f-bash header b {
+  font: 600 12px var(--sans);
+  color: #e6e8ea;
+}
+[data-chapter='clients'] .f-bash header span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--sc);
+  color: #aab0b5;
+}
+[data-chapter='clients'] .f-code,
+[data-chapter='clients'] .f-out {
+  padding: 7px 10px;
+  font: 400 11.5px/1.6 var(--mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+[data-chapter='clients'] .f-code { color: #8d949b; }
+[data-chapter='clients'] .f-code .k { color: #7aa7e8; }
+[data-chapter='clients'] .f-code .s { color: #8cc38a; }
+[data-chapter='clients'] .f-code .fn { color: #e6e8ea; }
+[data-chapter='clients'] .f-code .t { color: #5cc8d6; }
+[data-chapter='clients'] .f-code .cur { color: #e6e8ea; }
+[data-chapter='clients'] .f-code .cur::before { content: '› '; color: #5cc8d6; }
+[data-chapter='clients'] .f-out {
+  background: #0d1012;
+  color: #aab0b5;
+}
+[data-chapter='clients'] .o:not(.on) {
+  display: none;
+}
+[data-chapter='clients'] .f-work {
+  margin: 6px 0 4px;
+  font: 400 12px var(--sc);
+  color: #aab0b5;
+}
+[data-chapter='clients'] .f-work span {
+  color: #7d858c;
+}
+[data-chapter='clients'] .spin {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 6px;
+  border: 1.5px solid #5d666e;
+  border-top-color: #e6e8ea;
+  border-radius: 50%;
+  vertical-align: -1px;
+  transform: rotate(var(--spin, 0deg));
+}
+
+.static [data-chapter='clients'] .cl-say {
+  position: static;
+  transform: none;
+  margin: 0 auto;
+}
+.static [data-chapter='clients'] .cl-plat {
+  flex-wrap: wrap;
+}

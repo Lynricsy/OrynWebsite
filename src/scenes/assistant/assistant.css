@@ -1,0 +1,296 @@
+/* S16 · assistant — T2 书页: chapter column on the left, the stele (screen, library, confirm card) on the right. */
+[data-chapter='assistant'] .as-walk {
+  position: absolute;
+  inset: 0;
+}
+[data-chapter='assistant'] .as-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 71%;
+  text-align: center;
+  font-family: var(--sc);
+  font-weight: 300;
+  font-size: clamp(22px, 2.1vw, 30px);
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 28px rgb(0 0 0 / 0.7);
+}
+
+[data-chapter='assistant'] .as-page {
+  position: absolute;
+  left: var(--pad);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(29vw, 410px);
+  font-family: var(--sc);
+}
+[data-chapter='assistant'] .as-h {
+  margin-top: 18px;
+  font-weight: 300;
+  font-size: clamp(30px, 2.9vw, 42px);
+  line-height: 1.22;
+  letter-spacing: 0.02em;
+}
+[data-chapter='assistant'] .as-lede {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--g5-dim);
+}
+[data-chapter='assistant'] .as-list {
+  list-style: none;
+  margin-top: 26px;
+  border-top: 1px solid var(--g5-hair);
+}
+[data-chapter='assistant'] .as-list li {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 14px;
+  padding: 12px 0 13px;
+  border-bottom: 1px solid var(--g5-hair);
+  transition: opacity 0.45s, color 0.45s;
+}
+[data-chapter='assistant'] .as-list b {
+  font-weight: 500;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+[data-chapter='assistant'] .as-list span {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--g5-dim);
+}
+/* the beat in focus stays bright; the rest step back */
+[data-chapter='assistant'] .as-page[data-focus] .as-list li {
+  opacity: 0.42;
+}
+[data-chapter='assistant'] .as-page[data-focus='computer'] .as-list li[data-k='computer'],
+[data-chapter='assistant'] .as-page[data-focus='library'] .as-list li[data-k='library'],
+[data-chapter='assistant'] .as-page[data-focus='confirm'] .as-list li[data-k='confirm'] {
+  opacity: 1;
+}
+[data-chapter='assistant'] .as-page[data-focus] .as-list li b::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 8px 2px 0;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+}
+[data-chapter='assistant'] .as-page[data-focus='computer'] li[data-k='computer'] b::before,
+[data-chapter='assistant'] .as-page[data-focus='library'] li[data-k='library'] b::before,
+[data-chapter='assistant'] .as-page[data-focus='confirm'] li[data-k='confirm'] b::before {
+  background: #ffb26a;
+  opacity: 1;
+  box-shadow: 0 0 8px #ffb26a;
+}
+
+/* ---- the stele's screen + satellites (vitrines) ---- */
+[data-chapter='assistant'] .vitrine.as-screen {
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.42), 0 0 22px rgb(255 190 120 / 0.14);
+}
+[data-chapter='assistant'] .as-warm {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 140% at 50% 60%, #ffc98a 0%, #f29a4a 55%, #c8652a 100%);
+  pointer-events: none;
+}
+[data-chapter='assistant'] .as-lib {
+  padding: 18px 20px 16px;
+  background: var(--g5-ui);
+}
+[data-chapter='assistant'] .as-lib img {
+  width: 732px;
+  height: 190px;
+  display: block;
+}
+
+/* confirm card: rebuilt in DOM (assistant-confirm), so 是 / 否 really answer */
+[data-chapter='assistant'] .as-card {
+  font-family: var(--sans);
+  color: #e6e8ea;
+  background: var(--g5-ui);
+}
+[data-chapter='assistant'] .as-card header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--g5-ui-line);
+}
+[data-chapter='assistant'] .as-card header i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #1c3a40;
+  color: #5cc8d6;
+}
+[data-chapter='assistant'] .as-card header b {
+  flex: 1;
+  font-family: var(--sc);
+  font-weight: 500;
+  font-size: 15px;
+}
+[data-chapter='assistant'] .as-card header small {
+  font-family: var(--sc);
+  font-size: 13px;
+  color: #8d949b;
+}
+[data-chapter='assistant'] .as-card p {
+  padding: 16px 20px 6px;
+  font-family: var(--sc);
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d5d9dc;
+}
+[data-chapter='assistant'] .as-card .acts {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 8px 20px 18px;
+}
+[data-chapter='assistant'] .as-card .hint {
+  margin-right: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #5cc8d6;
+}
+[data-chapter='assistant'] .as-card button {
+  min-width: 46px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid #2b3138;
+  background: #151a1f;
+  color: #e6e8ea;
+  font: 500 15px var(--sc);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s, border-color 0.3s, opacity 0.3s;
+}
+[data-chapter='assistant'] .as-card button:hover {
+  transform: translateY(-1px);
+  border-color: #3b444d;
+}
+[data-chapter='assistant'] .as-card button.yes {
+  background: #5cc8d6;
+  border-color: #5cc8d6;
+  color: #0c2226;
+}
+[data-chapter='assistant'] .as-card .state {
+  display: none;
+  font-family: var(--sc);
+  font-size: 13px;
+  color: #9aa2a8;
+}
+/* answered: the card locks */
+[data-chapter='assistant'] .as-card[data-answer] button {
+  pointer-events: none;
+  opacity: 0.35;
+}
+[data-chapter='assistant'] .as-card[data-answer='yes'] button.yes,
+[data-chapter='assistant'] .as-card[data-answer='no'] button.no {
+  opacity: 1;
+  box-shadow: 0 0 0 2px #12161a, 0 0 0 3px #5cc8d6;
+}
+[data-chapter='assistant'] .as-card[data-answer] .hint {
+  display: none;
+}
+[data-chapter='assistant'] .as-card[data-answer] .state {
+  display: block;
+  margin-right: auto;
+}
+
+/* mock push: the same question arrives on your phone; answered here, its buttons withdraw */
+[data-chapter='assistant'] .as-push {
+  position: absolute;
+  top: 92px;
+  right: var(--pad);
+  width: 340px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-14px) scale(0.98);
+  transition: opacity 0.5s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-chapter='assistant'][data-answered] .as-push {
+  opacity: 1;
+  transform: none;
+}
+[data-chapter='assistant'] .as-push-in {
+  padding: 14px 16px 14px;
+  border-radius: 18px;
+  background: rgb(28 32 37 / 0.82);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 18px 40px -16px rgb(0 0 0 / 0.8);
+  font-family: var(--sc);
+}
+[data-chapter='assistant'] .as-push header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #9aa2a8;
+}
+[data-chapter='assistant'] .as-push header i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #efeae1;
+  color: #11161a;
+}
+[data-chapter='assistant'] .as-push header b {
+  font-weight: 500;
+  color: #e6e8ea;
+}
+[data-chapter='assistant'] .as-push-t {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #f1f2f3;
+}
+[data-chapter='assistant'] .as-push-b {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c3c8cc;
+}
+[data-chapter='assistant'] .as-push-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+[data-chapter='assistant'] .as-push-acts s {
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.06);
+  font-size: 12.5px;
+  color: #6f777e;
+}
+[data-chapter='assistant'] .as-push-acts em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #8d949b;
+}
+
+/* static fallback */
+.static [data-chapter='assistant'] .as-page {
+  position: static;
+  transform: none;
+  width: auto;
+  max-width: 560px;
+  margin: 0 var(--pad);
+  padding: 28px;
+  background: rgb(7 10 18 / 0.72);
+}

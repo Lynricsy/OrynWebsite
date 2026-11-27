@@ -1,0 +1,31 @@
+<div class="fi-copy" data-beat>
+  <p class="kicker"><i><svg viewBox="0 0 32 32" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M20.1 4.52A12 12 0 1 0 20.1 27.48Z"/><path fill="currentColor" d="M24.5 4H25.9A1.1 1.1 0 0 1 27 5.1V26.9A1.1 1.1 0 0 1 25.9 28H24.5A1.1 1.1 0 0 1 23.4 26.9V5.1A1.1 1.1 0 0 1 24.5 4Z"/></svg></i> 自托管 · 开源</p>
+  <h2 class="fi-h">现在，<br>轮到你的服务器。</h2>
+  <p class="fi-sub">在本机拉起一套控制面与 Docker Provider，然后在浏览器里开第一个线程。</p>
+  <div class="fi-ctas">
+    <a class="btn-primary" href="https://github.com/Lynricsy/Oryn" rel="noopener">GitHub
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    <a class="fi-link" href="https://github.com/Lynricsy/Oryn/blob/main/docs/deploy.md" rel="noopener">生产部署文档 ↗</a>
+    <a class="fi-link" href="https://github.com/Lynricsy/Oryn/blob/main/docs/features.md" rel="noopener">功能详解 ↗</a>
+  </div>
+</div>
+
+<section class="fi-card" id="deploy" data-beat aria-label="快速开始">
+  <header>
+    <b>快速开始</b><span>前置：Go 1.27+ · Bun 1.4+ · Docker</span>
+    <button type="button" class="fi-copy-btn" aria-label="复制全部命令">复制</button>
+  </header>
+  <ol>
+    <li><i>1</i><p>构建前端与二进制，拉取 Oryn Core 并构建开发镜像</p>
+      <pre><code>make web
+make build
+scripts/fetch-core.sh
+make image</code></pre></li>
+    <li><i>2</i><p>启动控制面<a href="https://github.com/Lynricsy/Oryn#快速开始" rel="noopener">（生成配置的一步见 README）</a></p>
+      <pre><code>./bin/orynd --config .dev/quickstart-orynd.yaml</code></pre></li>
+    <li><i>3</i><p>第二个终端：登录 CLI、上传 omp 配置，创建并启动 Docker Provider</p>
+      <pre><code>./bin/oryn login --url http://localhost:7600
+./bin/oryn config push ~/.omp/agent
+./bin/oryn provider create local &gt; .dev/quickstart-provider.token
+./bin/oryn provider run --config .dev/quickstart-provider.yaml</code></pre></li>
+    <li><i>4</i><p>打开 <code>http://localhost:7600</code>，新建线程——它会在一台独立的 Docker 环境里启动。</p></li>

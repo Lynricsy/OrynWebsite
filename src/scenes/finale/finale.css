@@ -1,0 +1,146 @@
+/* 终 · finale — dawn ◐|: the copy on the salt to the left, the quick start card to the right of the slab. */
+[data-chapter='finale'] .fi-copy {
+  position: absolute;
+  left: var(--pad);
+  bottom: 13vh;
+  width: min(36vw, 520px);
+  font-family: var(--sc);
+}
+[data-chapter='finale'] .kicker {
+  color: rgb(255 241 207 / 0.78);
+}
+[data-chapter='finale'] .kicker i {
+  color: var(--g5-gold);
+}
+[data-chapter='finale'] .fi-h {
+  margin-top: 16px;
+  font-weight: 300;
+  font-size: clamp(38px, 4vw, 60px);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #fbf6ee;
+  text-shadow: 0 2px 30px rgb(40 20 10 / 0.45);
+}
+[data-chapter='finale'] .fi-sub {
+  margin-top: 16px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: rgb(251 246 238 / 0.82);
+  text-shadow: 0 1px 14px rgb(40 20 10 / 0.5);
+}
+[data-chapter='finale'] .fi-ctas {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 26px;
+}
+[data-chapter='finale'] .fi-link {
+  font-family: var(--sc);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #fbf6ee;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(251 246 238 / 0.4);
+  padding-bottom: 2px;
+}
+[data-chapter='finale'] .fi-link:hover {
+  border-bottom-color: #fbf6ee;
+}
+
+[data-chapter='finale'] .fi-card {
+  position: absolute;
+  right: var(--pad);
+  bottom: 10vh;
+  width: min(40vw, 560px);
+  padding: 18px 20px 16px;
+  border-radius: 16px;
+  background: rgb(14 17 20 / 0.78);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.32), 0 30px 70px -30px rgb(0 0 0 / 0.7);
+  font-family: var(--sc);
+  color: #e6e8ea;
+}
+[data-chapter='finale'] .fi-card header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+[data-chapter='finale'] .fi-card header b {
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+[data-chapter='finale'] .fi-card header span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #8d949b;
+}
+[data-chapter='finale'] .fi-copy-btn {
+  margin-left: auto;
+  padding: 4px 12px;
+  border: 1px solid #2f7f8c;
+  border-radius: 7px;
+  background: transparent;
+  color: #5cc8d6;
+  font: 500 12px var(--sc);
+  cursor: pointer;
+}
+[data-chapter='finale'] .fi-copy-btn[data-done] {
+  border-color: #3a4148;
+  color: #9aa2a8;
+}
+[data-chapter='finale'] .fi-card ol {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+[data-chapter='finale'] .fi-card li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  column-gap: 8px;
+}
+[data-chapter='finale'] .fi-card li > i {
+  grid-row: span 2;
+  font-style: normal;
+  font: 500 12px/1.6 var(--mono);
+  color: #e8b28a;
+}
+[data-chapter='finale'] .fi-card li p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c3c8cc;
+}
+[data-chapter='finale'] .fi-card li p a {
+  color: #9aa2a8;
+  text-decoration: none;
+  border-bottom: 1px dotted #5d666e;
+}
+[data-chapter='finale'] .fi-card li p code {
+  color: #f1dcc4;
+}
+[data-chapter='finale'] .fi-card pre code {
+  font-size: 1em;
+  color: inherit;
+}
+[data-chapter='finale'] .fi-card pre {
+  margin-top: 4px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #0a0c0e;
+  font: 400 11.5px/1.6 var(--mono);
+  color: #e6e8ea;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  pointer-events: auto;
+}
+
+.static [data-chapter='finale'] .fi-copy,
+.static [data-chapter='finale'] .fi-card {
+  position: static;
+  width: auto;
+  max-width: 620px;
+  margin: 0 auto 24px;
+}
