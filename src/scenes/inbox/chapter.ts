@@ -40,6 +40,8 @@ const NUM: Record<string, number> = Object.fromEntries(STONES.map((s, i) => [s.i
 const isChapter = (e: TimelineEntry): e is ChapterDef => !('transition' in e);
 
 function buildPalette(list: HTMLElement): HTMLAnchorElement[] {
+  // 章节离场会被卸载、回来时重建：先清空，避免列表越叠越多
+  list.replaceChildren();
   const items: HTMLAnchorElement[] = [];
   let group = '';
   for (const def of timeline.filter(isChapter)) {
@@ -124,27 +126,31 @@ const create: ChapterFactory = ctx => {
   /* palette */
   const input = q<HTMLInputElement>('.ib-pal-in input');
   const items = buildPalette(q<HTMLElement>('.ib-pal-list'));
-  let sel = items.findIndex(a => a.dataset['goto']?.startsWith('inbox:'));
-  const select = (i: number) => {
-    const vis = items.filter(a => !a.hidden);
-    if (!vis.length) return;
-    const cur = vis[(i + vis.length) % vis.length]!;
-    for (const a of items) a.setAttribute('aria-selected', String(a === cur));
-    sel = items.indexOf(cur);
-    cur.scrollIntoView({ block: 'nearest' });
+  /* 选中项始终是一个元素（或空），方向键只在当前可见项里移动；筛空时清选择，Enter 不跳 */
+  const visible = () => items.filter(a => !a.hidden);
+  let cur: HTMLAnchorElement | null = null;
+  const select = (a: HTMLAnchorElement | null) => {
+    cur = a;
+    for (const it of items) it.setAttribute('aria-selected', String(it === a));
+    a?.scrollIntoView({ block: 'nearest' });
   };
-  select(Math.max(0, sel));
+  input.value = '';
+  select(items.find(a => a.dataset['goto']?.startsWith('inbox:')) ?? items[0] ?? null);
   const onInput = () => {
     const s = input.value.trim().toLowerCase();
     for (const a of items) a.hidden = !!s && !a.dataset['q']!.includes(s);
-    select(0);
+    select(visible()[0] ?? null);
+  };
+  const step = (d: 1 | -1) => {
+    const vis = visible();
+    if (!vis.length) return;
+    const at = cur ? vis.indexOf(cur) : -1;
+    select(at < 0 ? vis[d > 0 ? 0 : vis.length - 1]! : vis[(at + d + vis.length) % vis.length]!);
   };
   const onKey = (e: KeyboardEvent) => {
-    const vis = items.filter(a => !a.hidden);
-    const at = vis.indexOf(items[sel]!);
-    if (e.key === 'ArrowDown') { e.preventDefault(); select(items.indexOf(vis[(at + 1) % vis.length]!)); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); select(items.indexOf(vis[(at - 1 + vis.length) % vis.length]!)); }
-    else if (e.key === 'Enter') { e.preventDefault(); items[sel]?.click(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); step(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (cur && !cur.hidden) cur.click(); }
     else if (e.key === 'Escape') { input.blur(); }
   };
   input.addEventListener('input', onInput);

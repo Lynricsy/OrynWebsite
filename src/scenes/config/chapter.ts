@@ -41,6 +41,8 @@ const create: ChapterFactory = ctx => {
   ];
   const notes = [...sec.querySelectorAll<HTMLElement>('.cf-notes li')];
   const svg = sec.querySelector<SVGSVGElement>('.cf-lines')!;
+  // 章节重新挂载时清掉上一次的引线，否则旧线会停在过期位置
+  svg.replaceChildren();
   const lines = targets.map(() => {
     const l = document.createElementNS(SVG_NS, 'line');
     const c = document.createElementNS(SVG_NS, 'circle');
