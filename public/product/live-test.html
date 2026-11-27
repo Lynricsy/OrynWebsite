@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Oryn 实时工作台 · 嵌入测试</title>
+<style>
+	body { margin: 0; padding: 24px; font: 14px/1.6 system-ui, "Noto Sans SC", sans-serif; background: #e9e6df; color: #1d2126; }
+	h1 { font-size: 18px; margin: 0 0 4px; }
+	p { margin: 0 0 16px; color: #555; }
+	.row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+	figure { margin: 0; }
+	figcaption { font: 12px ui-monospace, monospace; color: #666; margin-bottom: 6px; }
+	.live { position: relative; aspect-ratio: 1440 / 900; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(17,22,26,.35), 0 0 0 1px rgba(17,22,26,.08); }
+	/* 1440×900 的界面按比例缩进容器：iframe 保持原生尺寸，整体 scale（文字仍是 DOM） */
+	.live iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+	.live.on iframe { pointer-events: auto; }
+	.live button { position: absolute; right: 12px; bottom: 12px; font: 12px ui-monospace, monospace; padding: 6px 10px; border: 0; border-radius: 8px; background: #2F7F8C; color: #fff; cursor: pointer; }
+	.live.on button { display: none; }
+</style>
+</head>
+<body>
+<h1>Oryn 实时工作台（mock 静态构建）</h1>
+<p>两个 iframe 都指向 <code>/product/live/</code>，用 <code>?route=</code> 选页面、<code>?theme=</code> 选明暗。点「试试」之后 iframe 才接收指针。</p>
+<div class="row">
+	<figure>
+		<figcaption>第 1 章 · 工作台（浅色）</figcaption>
+		<div class="live">
+			<iframe name="workbench" title="Oryn 工作台演示" src="/product/live/index.html?route=/t/T-0193a1b2-0000-7000-8000-00000000a001&amp;theme=light" loading="lazy"></iframe>
+			<button type="button">点一下 · 试试</button>
+		</div>
+	</figure>
+	<figure>
+		<figcaption>第 5 章 · 视图（深色，侧栏收起）</figcaption>
+		<div class="live">
+			<iframe name="views" title="Oryn 视图演示" src="/product/live/index.html?route=/t/T-0193a1b2-0000-7000-8000-00000000a0aa&amp;theme=dark&amp;sidebar=0&amp;reveal=%5Bdata-testid%3Dview-ui%5D" loading="lazy"></iframe>
+			<button type="button">点一下 · 试试</button>
+		</div>
+	</figure>
+</div>
+<script>
+	for (const box of document.querySelectorAll(".live")) {
+		const frame = box.querySelector("iframe");
+		const fit = () => { frame.style.transform = `scale(${box.clientWidth / 1440})`; };
+		new ResizeObserver(fit).observe(box);
+		box.querySelector("button").addEventListener("click", () => box.classList.add("on"));
+	}
+</script>
+</body>
+</html>

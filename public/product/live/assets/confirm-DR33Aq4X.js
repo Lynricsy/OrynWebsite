@@ -1,0 +1,1 @@
+import{p as e}from"./ui-DULGBqWf.js";var t=e(()=>({pending:null}));function n(e){return new Promise(n=>{r(!1),t.setState({pending:{...e,resolve:n}})})}function r(e){let n=t.getState().pending;n&&(t.setState({pending:null}),n.resolve(e))}export{t as n,r,n as t};

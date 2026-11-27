@@ -1,0 +1,1 @@
+function e(e){let t=e.querySelector(`[aria-selected=true]`);if(!t)return;let n=e.getBoundingClientRect(),r=t.getBoundingClientRect();r.left<n.left?e.scrollLeft-=n.left-r.left:r.right>n.right&&(e.scrollLeft+=r.right-n.right)}export{e as t};

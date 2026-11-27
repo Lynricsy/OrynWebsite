@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<link rel="icon" type="image/svg+xml" href="/product/live/favicon.svg" />
+		<link rel="apple-touch-icon" href="/product/live/apple-touch-icon.png" />
+		<!-- interactive-widget=resizes-content：Chromium / Firefox 弹出软键盘时缩小布局视口与 dvh，页面不被平移；实测 iOS 27.2 只缩布局视口（innerHeight）、不缩 dvh，键盘让位见 lib/viewport.ts 的 keyboardInset -->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+		<meta name="theme-color" content="#eef0f4" />
+		<meta name="color-scheme" content="light dark" />
+		<!-- 整个实例都不该被收录（含匿名分享页 /s/<slug>） -->
+		<meta name="robots" content="noindex, nofollow" />
+		<title>Oryn</title>
+		<!-- 首帧前写入明暗与主题色，避免闪色（经典脚本，CSP script-src 'self' 放行） -->
+		<script src="/product/live/live-boot.js"></script>
+		<script src="/product/live/theme-init.js"></script>
+		<!-- 全局样式直接挂在 head（不经入口模块导入）：开发服务器下首帧也带样式，启动画面不等脚本 -->
+		<script type="module" crossorigin src="/product/live/assets/index-B0YbAjFQ.js"></script>
+		<link rel="modulepreload" crossorigin href="/product/live/assets/rolldown-runtime-COiEfhsA.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/useTranslation-ekf0EcLk.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/modal-B239B7eJ.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/ui-DULGBqWf.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/i18n-EpppKi97.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/preload-helper-esFZ7cHE.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/format-BWHouKEU.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/socket-BcQrCRIU.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/icons-ClfrSeiP.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/hooks-DxDD2GdV.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/components-BLuegu09.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/lib-VyrVwYkx.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/data-F2GNMm9a.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/WindowControls-CxXWkUB2.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/primitives-DmKwV-uw.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/artifact-queries-Cx_unj9d.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/box-queries-DWRZ0sYa.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/github-queries-DzHTO1jJ.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/space-queries-CAX6mMW4.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/confirm-DR33Aq4X.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/ModelLogo-DYHd1KHh.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/css-color-DHrMo1vD.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/theme-DqdcePSU.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/PickerPopover-CEl0e7AR.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/IdentityAvatar-B-OeKS5w.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/transcript-CEHgF17M.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/CopyButton-B8fiSl2V.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/ScheduleDialog-D-8ULxea.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/browser-relay-queries-Ds40GQyB.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/box-model-C4b_Cz3P.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/PrChip-ClADVlaY.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/ThreadHeader-BXRJGiX-.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/palette-state-BhWh1ZH4.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/composer-drafts--3mDPHKO.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/side-ask-CYguYowL.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/toasts-Cdca7tCB.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/clipboard-DfntnZ2I.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/registry-ranqBkjp.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/thread-kind-KjsDDgxj.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/image-src-BxcSpMmz.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/FileTypeIcon--Vflm3Yg.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/ImageViewer-wagI68wV.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/info-parts-C2ivvvFk.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/browser-Bo_tdUY-.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/longest-streak-DfhruvP7.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/web-namespaces-C0XYtoUh.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/lib-DTkPmFNq.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/lib-DP0bq7nX.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/Markdown-wF6SoAPj.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/PresenceFaces-BOLIK-u_.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/kinds-C4WnkDqE.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/messages-BHfE0Ksv.js">
+		<link rel="modulepreload" crossorigin href="/product/live/assets/frame-link-DrIE9Wkr.js">
+		<link rel="stylesheet" crossorigin href="/product/live/assets/Markdown-o014n6Nm.css">
+		<link rel="stylesheet" crossorigin href="/product/live/assets/index-By13AGEs.css">
+	</head>
+	<body>
+		<div id="root"></div>
+		<!-- 启动画面（src/lib/boot-splash.ts）：首帧即显示，不等脚本；品牌标路径与 BrandMark 相同 -->
+		<div id="boot-splash" class="boot-splash" data-phase="shown" aria-hidden="true">
+			<div class="boot-splash-dots"><div class="boot-splash-grid"><i class="boot-splash-sweep"></i><i class="boot-splash-sweep"></i></div></div>
+			<div class="boot-splash-mark">
+				<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M20.1 4.52A12 12 0 1 0 20.1 27.48Z" /><path class="boot-splash-caret" d="M24.5 4H25.9A1.1 1.1 0 0 1 27 5.1V26.9A1.1 1.1 0 0 1 25.9 28H24.5A1.1 1.1 0 0 1 23.4 26.9V5.1A1.1 1.1 0 0 1 24.5 4Z" /></svg>
+			</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,1 @@
+import{i as e}from"./rolldown-runtime-COiEfhsA.js";import{a as t}from"./useTranslation-ekf0EcLk.js";var n=e(t(),1);function r(){let[e,t]=(0,n.useState)(!1),[r,i]=(0,n.useState)(null);return{busy:e,error:r,run:async e=>{t(!0),i(null);try{return await e(),!0}catch(e){return i(e),!1}finally{t(!1)}}}}export{r as t};

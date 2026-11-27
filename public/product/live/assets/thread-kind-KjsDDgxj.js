@@ -1,0 +1,1 @@
+function e(e){return e.kind===`space`||e.kind===`assistant`}export{e as t};

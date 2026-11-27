@@ -1,0 +1,1 @@
+var e=new Map;function t(t){let n=e.get(t);return n||(n=import(t),n.catch(()=>e.delete(t)),e.set(t,n)),n}function n(e){return t(`${e}docx.mjs`)}function r(e){return t(`${e}pptx.mjs`)}function i(e){return t(`${e}xlsx.mjs`)}export{r as n,i as r,n as t};

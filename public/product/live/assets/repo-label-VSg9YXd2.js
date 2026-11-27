@@ -1,0 +1,1 @@
+function e(e){let t;try{t=new URL(e)}catch{return e}return t.host?(t.host+t.pathname).replace(/\/+$/,``).replace(/\.git$/,``):e}function t(e){if(!e)return!1;try{return new URL(e).host.toLowerCase()===`github.com`}catch{return!1}}export{e as n,t};

@@ -1,0 +1,1028 @@
+{
+	"generatedAt": "2026-11-27T11:41:59.849Z",
+	"generator": "scripts/capture/capture.ts",
+	"note": "Oryn web mock 模式（VITE_MOCK=1）的真实界面局部特写，演示数据来自 Oryn 仓库 web/scripts/readme-shots.ts 与 src/mock/fixtures.ts；图中的耗时、成本等数字是演示数据，不是实测。",
+	"viewport": {
+		"width": 1440,
+		"height": 900,
+		"dpr": 2
+	},
+	"shots": [
+		{
+			"name": "workbench",
+			"chapter": 1,
+			"title": "工作台全景",
+			"caption": "三栏：按项目组织的线程树、对话、这台环境的信息面板；主线程运行中",
+			"source": "readme-shots.ts 演示数据（fcTranscript / buildDemo，线程 T.fc）",
+			"cssWidth": 1440,
+			"cssHeight": 900,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/workbench-light.webp",
+					"width": 2880,
+					"height": 1800,
+					"bytes": 280578
+				},
+				"dark": {
+					"src": "/product/workbench-dark.webp",
+					"width": 2880,
+					"height": 1800,
+					"bytes": 267746
+				}
+			}
+		},
+		{
+			"name": "info-panel",
+			"chapter": 1,
+			"title": "信息面板",
+			"caption": "orb 徽记与 CPU、内存、上下文色块，可交互待办与入口行",
+			"source": "readme-shots.ts 演示数据（fcOrb、todoPhases）",
+			"cssWidth": 418,
+			"cssHeight": 864,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/info-panel-light.webp",
+					"width": 836,
+					"height": 1728,
+					"bytes": 66822
+				},
+				"dark": {
+					"src": "/product/info-panel-dark.webp",
+					"width": 836,
+					"height": 1728,
+					"bytes": 63066
+				}
+			}
+		},
+		{
+			"name": "changes-diff",
+			"chapter": 1,
+			"title": "改动面板",
+			"caption": "实时 Diff，按文件暂存，推送并开 PR",
+			"source": "readme-shots.ts demoGit()（fc 线程的 Git 改动）",
+			"cssWidth": 1414,
+			"cssHeight": 600,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/changes-diff-light.webp",
+					"width": 2828,
+					"height": 1200,
+					"bytes": 114052
+				},
+				"dark": {
+					"src": "/product/changes-diff-dark.webp",
+					"width": 2828,
+					"height": 1200,
+					"bytes": 110742
+				}
+			}
+		},
+		{
+			"name": "tool-cards",
+			"chapter": 2,
+			"title": "工具卡：一行写明意图",
+			"caption": "read 与 edit 收起成一行意图，带增删行数与状态",
+			"source": "readme-shots.ts fcTranscript()",
+			"cssWidth": 780,
+			"cssHeight": 211,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/tool-cards-light.webp",
+					"width": 1560,
+					"height": 422,
+					"bytes": 35902
+				},
+				"dark": {
+					"src": "/product/tool-cards-dark.webp",
+					"width": 1560,
+					"height": 422,
+					"bytes": 33702
+				}
+			}
+		},
+		{
+			"name": "tool-diff",
+			"chapter": 2,
+			"title": "展开的 edit 卡",
+			"caption": "上半输入、下半输出井，diff 按文件语言高亮",
+			"source": "readme-shots.ts fcTranscript()（SPAWN_DIFF）",
+			"cssWidth": 780,
+			"cssHeight": 516,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/tool-diff-light.webp",
+					"width": 1560,
+					"height": 1032,
+					"bytes": 91256
+				},
+				"dark": {
+					"src": "/product/tool-diff-dark.webp",
+					"width": 1560,
+					"height": 1032,
+					"bytes": 89652
+				}
+			}
+		},
+		{
+			"name": "assistant-mainline",
+			"chapter": 3,
+			"title": "全局助手的主线",
+			"caption": "自动化结果折进「幕后」，值得说才开口；每条消息可在新对话中继续",
+			"source": "readme-shots.ts assistantMainTranscript()（M9_IDS.main）",
+			"cssWidth": 808,
+			"cssHeight": 563,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/assistant-mainline-light.webp",
+					"width": 1616,
+					"height": 1126,
+					"bytes": 65008
+				},
+				"dark": {
+					"src": "/product/assistant-mainline-dark.webp",
+					"width": 1616,
+					"height": 1126,
+					"bytes": 61002
+				}
+			}
+		},
+		{
+			"name": "assistant-confirm",
+			"chapter": 3,
+			"title": "确认卡",
+			"caption": "删除、公开分享与密钥类操作先出确认卡，同时推送带「是 / 否」的通知",
+			"source": "M19 确认卡（UiRequestCard ConfirmBody，method=confirm + oryn.action）；演示请求由采集脚本注入",
+			"cssWidth": 776,
+			"cssHeight": 275,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/assistant-confirm-light.webp",
+					"width": 1552,
+					"height": 550,
+					"bytes": 26310
+				},
+				"dark": {
+					"src": "/product/assistant-confirm-dark.webp",
+					"width": 1552,
+					"height": 550,
+					"bytes": 25280
+				}
+			}
+		},
+		{
+			"name": "assistant-computer",
+			"chapter": 3,
+			"title": "助手的电脑",
+			"caption": "全库一台，主线与所有助手对话共用，空闲冻结、调用前自动唤醒",
+			"source": "mock/assistant.ts computerAction('wake')",
+			"cssWidth": 1023,
+			"cssHeight": 415,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/assistant-computer-light.webp",
+					"width": 2046,
+					"height": 830,
+					"bytes": 46246
+				},
+				"dark": {
+					"src": "/product/assistant-computer-dark.webp",
+					"width": 2046,
+					"height": 830,
+					"bytes": 43516
+				}
+			}
+		},
+		{
+			"name": "follow-ups",
+			"chapter": 4,
+			"title": "跟进",
+			"caption": "从对话挑出的问题跟进与长期关注，有新发现才说",
+			"source": "readme-shots.ts demoResearch()",
+			"cssWidth": 768,
+			"cssHeight": 616,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/follow-ups-light.webp",
+					"width": 1536,
+					"height": 1232,
+					"bytes": 76496
+				},
+				"dark": {
+					"src": "/product/follow-ups-dark.webp",
+					"width": 1536,
+					"height": 1232,
+					"bytes": 71100
+				}
+			}
+		},
+		{
+			"name": "research-settings",
+			"chapter": 4,
+			"title": "后台研究设置",
+			"caption": "四条管线、MCP 只读工具白名单与每日花费上限",
+			"source": "readme-shots.ts demoResearch().settings",
+			"cssWidth": 768,
+			"cssHeight": 651,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/research-settings-light.webp",
+					"width": 1536,
+					"height": 1302,
+					"bytes": 85736
+				},
+				"dark": {
+					"src": "/product/research-settings-dark.webp",
+					"width": 1536,
+					"height": 1302,
+					"bytes": 81772
+				}
+			}
+		},
+		{
+			"name": "space",
+			"chapter": 4,
+			"title": "Space 协调",
+			"caption": "协调者拆解目标、并发派出工作线程，右侧是进度、定时与成员",
+			"source": "readme-shots.ts spaceTranscript() + fixtures.ts M9_IDS.space",
+			"cssWidth": 1424,
+			"cssHeight": 884,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/space-light.webp",
+					"width": 2848,
+					"height": 1768,
+					"bytes": 166840
+				},
+				"dark": {
+					"src": "/product/space-dark.webp",
+					"width": 2848,
+					"height": 1768,
+					"bytes": 157198
+				}
+			}
+		},
+		{
+			"name": "stats",
+			"chapter": 4,
+			"title": "成本与产出",
+			"caption": "按模型、项目、Space 穿透成本、缓存命中率与 TTFT；数据为 mock 演示，不是实测",
+			"source": "mock/stats.ts（模型名经 readme-shots STATS_MODELS 改写）",
+			"cssWidth": 1304,
+			"cssHeight": 676,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/stats-light.webp",
+					"width": 2608,
+					"height": 1352,
+					"bytes": 79970
+				},
+				"dark": {
+					"src": "/product/stats-dark.webp",
+					"width": 2608,
+					"height": 1352,
+					"bytes": 72322
+				}
+			}
+		},
+		{
+			"name": "view-dashboard",
+			"chapter": 5,
+			"title": "仪表盘",
+			"caption": "KPI、折线图、表格与提示块拼成一块界面，跟随主题",
+			"source": "fixtures.ts 视图样例（M33，ZOO_VIEW_CALLS），TOOL_ZOO_THREAD 第 1 个 view-ui",
+			"cssWidth": 768,
+			"cssHeight": 522,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/view-dashboard-light.webp",
+					"width": 1536,
+					"height": 1044,
+					"bytes": 71698
+				},
+				"dark": {
+					"src": "/product/view-dashboard-dark.webp",
+					"width": 1536,
+					"height": 1044,
+					"bytes": 67002
+				}
+			}
+		},
+		{
+			"name": "view-actions",
+			"chapter": 5,
+			"title": "示意图与快捷回复",
+			"caption": "SVG 示意图下面是快捷回复按钮，点一下就回到 Agent",
+			"source": "fixtures.ts 视图样例（M33，ZOO_VIEW_CALLS），TOOL_ZOO_THREAD 第 3 个 view-ui",
+			"cssWidth": 768,
+			"cssHeight": 228,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/view-actions-light.webp",
+					"width": 1536,
+					"height": 456,
+					"bytes": 20188
+				},
+				"dark": {
+					"src": "/product/view-actions-dark.webp",
+					"width": 1536,
+					"height": 456,
+					"bytes": 18860
+				}
+			}
+		},
+		{
+			"name": "view-form",
+			"chapter": 5,
+			"title": "表单",
+			"caption": "下拉、多选、滑块、开关与文本框，提交即成为下一条消息",
+			"source": "fixtures.ts 视图样例（M33，ZOO_VIEW_CALLS），TOOL_ZOO_THREAD 第 4 个 view-ui",
+			"cssWidth": 768,
+			"cssHeight": 491,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/view-form-light.webp",
+					"width": 1536,
+					"height": 982,
+					"bytes": 30622
+				},
+				"dark": {
+					"src": "/product/view-form-dark.webp",
+					"width": 1536,
+					"height": 982,
+					"bytes": 28182
+				}
+			}
+		},
+		{
+			"name": "view-form-answered",
+			"chapter": 5,
+			"title": "已作答的表单",
+			"caption": "每个表单只能作答一次，之后锁定，换设备打开也一致",
+			"source": "fixtures.ts 视图样例（M33，ZOO_VIEW_CALLS），TOOL_ZOO_THREAD 第 5 个 view-ui",
+			"cssWidth": 768,
+			"cssHeight": 302,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/view-form-answered-light.webp",
+					"width": 1536,
+					"height": 604,
+					"bytes": 17266
+				},
+				"dark": {
+					"src": "/product/view-form-answered-dark.webp",
+					"width": 1536,
+					"height": 604,
+					"bytes": 16164
+				}
+			}
+		},
+		{
+			"name": "artifacts-grid",
+			"chapter": 6,
+			"title": "Artifacts 总览",
+			"caption": "页面、文档、幻灯片与画布，按版本留存",
+			"source": "readme-shots.ts demoArtifacts()；缩略图用同一页面在 Chromium 里渲染",
+			"cssWidth": 1152,
+			"cssHeight": 520,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/artifacts-grid-light.webp",
+					"width": 2304,
+					"height": 1040,
+					"bytes": 69216
+				},
+				"dark": {
+					"src": "/product/artifacts-grid-dark.webp",
+					"width": 2304,
+					"height": 1040,
+					"bytes": 66560
+				}
+			}
+		},
+		{
+			"name": "artifact-variants",
+			"chapter": 6,
+			"title": "多版方案",
+			"caption": "三版方案并排，一键「选定此方案」",
+			"source": "mock/artifacts.ts art_01JDNAVARIANTS000000000000（M34 方案组夹具）",
+			"cssWidth": 1422,
+			"cssHeight": 882,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/artifact-variants-light.webp",
+					"width": 2844,
+					"height": 1764,
+					"bytes": 76868
+				},
+				"dark": {
+					"src": "/product/artifact-variants-dark.webp",
+					"width": 2844,
+					"height": 1764,
+					"bytes": 77034
+				}
+			}
+		},
+		{
+			"name": "desktop-takeover",
+			"chapter": 7,
+			"title": "接管远程桌面",
+			"caption": "主人接管时 agent 的浏览器命令挂起，交还后接着干",
+			"source": "readme-shots.ts desktopControl（BOARD_HTML 画面 + oryn-orb:dev 镜像里的真实任务栏图标）",
+			"cssWidth": 1414,
+			"cssHeight": 882,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/desktop-takeover-light.webp",
+					"width": 2828,
+					"height": 1764,
+					"bytes": 72066
+				},
+				"dark": {
+					"src": "/product/desktop-takeover-dark.webp",
+					"width": 2828,
+					"height": 1764,
+					"bytes": 70838
+				}
+			}
+		},
+		{
+			"name": "explain-card",
+			"chapter": 8,
+			"title": "选中即问",
+			"caption": "选中一段回答点「解释」，旁路回答贴着选区出现，不打断主回合",
+			"source": "readme-shots.ts explainShot + EXPLAIN_ANSWER",
+			"cssWidth": 792,
+			"cssHeight": 345,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/explain-card-light.webp",
+					"width": 1584,
+					"height": 690,
+					"bytes": 69100
+				},
+				"dark": {
+					"src": "/product/explain-card-dark.webp",
+					"width": 1584,
+					"height": 690,
+					"bytes": 66310
+				}
+			}
+		},
+		{
+			"name": "preview-pdf",
+			"chapter": 9,
+			"title": "PDF 预览",
+			"caption": "pdf.js 懒渲染，可缩放、可选文字",
+			"source": "readme-shots.ts benchPdf()（Chromium 打印的演示报告；数字为演示，不是实测）",
+			"cssWidth": 1414,
+			"cssHeight": 882,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/preview-pdf-light.webp",
+					"width": 2828,
+					"height": 1764,
+					"bytes": 102596
+				},
+				"dark": {
+					"src": "/product/preview-pdf-dark.webp",
+					"width": 2828,
+					"height": 1764,
+					"bytes": 100124
+				}
+			}
+		},
+		{
+			"name": "preview-notebook",
+			"chapter": 9,
+			"title": "Notebook 预览",
+			"caption": "代码、表格结果与图表原样呈现",
+			"source": "readme-shots.ts latencyNotebook()",
+			"cssWidth": 1414,
+			"cssHeight": 882,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/preview-notebook-light.webp",
+					"width": 2828,
+					"height": 1764,
+					"bytes": 96688
+				},
+				"dark": {
+					"src": "/product/preview-notebook-dark.webp",
+					"width": 2828,
+					"height": 1764,
+					"bytes": 93082
+				}
+			}
+		},
+		{
+			"name": "preview-font",
+			"chapter": 9,
+			"title": "字体样张",
+			"caption": "字体文件显示样张与字形",
+			"source": "Oryn web 自带的 JetBrains Mono woff2（@fontsource-variable/jetbrains-mono）",
+			"cssWidth": 1414,
+			"cssHeight": 882,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/preview-font-light.webp",
+					"width": 2828,
+					"height": 1764,
+					"bytes": 191782
+				},
+				"dark": {
+					"src": "/product/preview-font-dark.webp",
+					"width": 2828,
+					"height": 1764,
+					"bytes": 177252
+				}
+			}
+		},
+		{
+			"name": "preview-3d",
+			"chapter": 9,
+			"title": "3D 模型",
+			"caption": "STL / OBJ / PLY / glTF 可交互查看",
+			"source": "采集脚本生成的圆环 STL",
+			"cssWidth": 1414,
+			"cssHeight": 882,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/preview-3d-light.webp",
+					"width": 2828,
+					"height": 1764,
+					"bytes": 54388
+				},
+				"dark": {
+					"src": "/product/preview-3d-dark.webp",
+					"width": 2828,
+					"height": 1764,
+					"bytes": 52820
+				}
+			}
+		},
+		{
+			"name": "inbox",
+			"chapter": 10,
+			"title": "收件箱分诊台",
+			"caption": "按「等你处理 → 出错 → 已完成未读 → 运行中」排列，每行写明在等你什么",
+			"source": "readme-shots.ts demoThreads()（awaiting_input / 运行中线程）",
+			"cssWidth": 800,
+			"cssHeight": 733,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/inbox-light.webp",
+					"width": 1600,
+					"height": 1466,
+					"bytes": 111796
+				},
+				"dark": {
+					"src": "/product/inbox-dark.webp",
+					"width": 1600,
+					"height": 1466,
+					"bytes": 105874
+				}
+			}
+		},
+		{
+			"name": "palette",
+			"chapter": 10,
+			"title": "命令面板 ⌘K",
+			"caption": "跳转线程、项目与设置，全文搜索对话正文",
+			"source": "readme-shots.ts projectPalette（搜索「快照」）",
+			"cssWidth": 576,
+			"cssHeight": 516,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/palette-light.webp",
+					"width": 1152,
+					"height": 1032,
+					"bytes": 76436
+				},
+				"dark": {
+					"src": "/product/palette-dark.webp",
+					"width": 1152,
+					"height": 1032,
+					"bytes": 71988
+				}
+			}
+		},
+		{
+			"name": "projects-overview",
+			"chapter": 11,
+			"title": "项目总览",
+			"caption": "每个项目一行：徽标、描述、近 14 天活动曲线、线程数与最后活跃",
+			"source": "fixtures.ts projects + mock 统计",
+			"cssWidth": 1024,
+			"cssHeight": 194,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/projects-overview-light.webp",
+					"width": 2048,
+					"height": 388,
+					"bytes": 31358
+				},
+				"dark": {
+					"src": "/product/projects-overview-dark.webp",
+					"width": 2048,
+					"height": 388,
+					"bytes": 28288
+				}
+			}
+		},
+		{
+			"name": "project-home",
+			"chapter": 11,
+			"title": "项目主页",
+			"caption": "状态条：等你回复、工作中、PR 与 CI、setup 失败与近 7 天成本；最近线程与提交",
+			"source": "fixtures.ts projects[0]（prj_…ORYN）+ mock/repo.ts",
+			"cssWidth": 1040,
+			"cssHeight": 390,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/project-home-light.webp",
+					"width": 2080,
+					"height": 780,
+					"bytes": 80708
+				},
+				"dark": {
+					"src": "/product/project-home-dark.webp",
+					"width": 2080,
+					"height": 780,
+					"bytes": 75502
+				}
+			}
+		},
+		{
+			"name": "memory",
+			"chapter": 12,
+			"title": "记忆管理",
+			"caption": "浏览、搜索、按线程遗忘、审核候选、查看用量与导出",
+			"source": "fixtures.ts memoryFixtures() + mock/memory.ts",
+			"cssWidth": 768,
+			"cssHeight": 823,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/memory-light.webp",
+					"width": 1536,
+					"height": 1646,
+					"bytes": 58700
+				},
+				"dark": {
+					"src": "/product/memory-dark.webp",
+					"width": 1536,
+					"height": 1646,
+					"bytes": 52722
+				}
+			}
+		},
+		{
+			"name": "thread-header-pr",
+			"chapter": 12,
+			"title": "PR 胶囊",
+			"caption": "线程页头显示 PR 状态与 CI，合并即标「已交付」",
+			"source": "readme-shots.ts demoThreads()（T.fc 的 pulls：oryn-dev/oryn#214）",
+			"cssWidth": 706,
+			"cssHeight": 56,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/thread-header-pr-light.webp",
+					"width": 1412,
+					"height": 112,
+					"bytes": 11740
+				},
+				"dark": {
+					"src": "/product/thread-header-pr-dark.webp",
+					"width": 1412,
+					"height": 112,
+					"bytes": 11046
+				}
+			}
+		},
+		{
+			"name": "ssh",
+			"chapter": 12,
+			"title": "SSH 主机与审计",
+			"caption": "登记一次，经控制面网关连接；每条命令记审计",
+			"source": "mock/ssh.ts（readme-shots 去掉了离线主机与失败审计）",
+			"cssWidth": 768,
+			"cssHeight": 723,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/ssh-light.webp",
+					"width": 1536,
+					"height": 1446,
+					"bytes": 117876
+				},
+				"dark": {
+					"src": "/product/ssh-dark.webp",
+					"width": 1536,
+					"height": 1446,
+					"bytes": 109346
+				}
+			}
+		},
+		{
+			"name": "orb-card",
+			"chapter": 13,
+			"title": "orb 卡",
+			"caption": "就绪、运行时长、规格与后端，CPU 采样与内存",
+			"source": "readme-shots.ts fcOrb（fc-kvm、medium、4 核 8 GB）",
+			"cssWidth": 394,
+			"cssHeight": 399,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/orb-card-light.webp",
+					"width": 788,
+					"height": 798,
+					"bytes": 29882
+				},
+				"dark": {
+					"src": "/product/orb-card-dark.webp",
+					"width": 788,
+					"height": 798,
+					"bytes": 27810
+				}
+			}
+		},
+		{
+			"name": "sandbox",
+			"chapter": 14,
+			"title": "沙箱区块",
+			"caption": "运行中联网沙箱的剩余空闲与到期时间，已回收的保留记录",
+			"source": "fixtures.ts sandboxFixtures()（ZOO_SANDBOX_IDS：ready+egress 与 destroyed）",
+			"cssWidth": 394,
+			"cssHeight": 131,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/sandbox-light.webp",
+					"width": 788,
+					"height": 262,
+					"bytes": 12434
+				},
+				"dark": {
+					"src": "/product/sandbox-dark.webp",
+					"width": 788,
+					"height": 262,
+					"bytes": 11286
+				}
+			}
+		},
+		{
+			"name": "box-detail",
+			"chapter": 15,
+			"title": "单台 box",
+			"caption": "每个应用独立地址、密钥、日志与回滚；运行时段与用量",
+			"source": "mock/boxes.ts box_01JDBX00000000000WORKBENCH（bug-tracker / team-wiki / tiny-crm）",
+			"cssWidth": 1024,
+			"cssHeight": 508,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/box-detail-light.webp",
+					"width": 2048,
+					"height": 1016,
+					"bytes": 85524
+				},
+				"dark": {
+					"src": "/product/box-detail-dark.webp",
+					"width": 2048,
+					"height": 1016,
+					"bytes": 79900
+				}
+			}
+		},
+		{
+			"name": "boxes",
+			"chapter": 15,
+			"title": "Boxes 总览",
+			"caption": "常驻机器与上面的应用，按运行时段启停",
+			"source": "mock/boxes.ts",
+			"cssWidth": 768,
+			"cssHeight": 102,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/boxes-light.webp",
+					"width": 1536,
+					"height": 204,
+					"bytes": 9054
+				},
+				"dark": {
+					"src": "/product/boxes-dark.webp",
+					"width": 1536,
+					"height": 204,
+					"bytes": 8164
+				}
+			}
+		},
+		{
+			"name": "model-roles",
+			"chapter": 16,
+			"title": "模型角色",
+			"caption": "轮换顺序、别名与每个角色的模型和思考档位",
+			"source": "readme-shots.ts CONFIG_YML（modelRoles）",
+			"cssWidth": 768,
+			"cssHeight": 900,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/model-roles-light.webp",
+					"width": 1536,
+					"height": 1800,
+					"bytes": 95776
+				},
+				"dark": {
+					"src": "/product/model-roles-dark.webp",
+					"width": 1536,
+					"height": 1800,
+					"bytes": 89324
+				}
+			}
+		},
+		{
+			"name": "avatar-picker",
+			"chapter": 16,
+			"title": "头像选图",
+			"caption": "约 7500 个 Nerd Font / Material 图标与全部 emoji，可模糊搜索",
+			"source": "components/settings/GlyphPicker.tsx",
+			"cssWidth": 350,
+			"cssHeight": 375,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/avatar-picker-light.webp",
+					"width": 700,
+					"height": 750,
+					"bytes": 55522
+				},
+				"dark": {
+					"src": "/product/avatar-picker-dark.webp",
+					"width": 700,
+					"height": 750,
+					"bytes": 57440
+				}
+			}
+		},
+		{
+			"name": "desktop-app",
+			"chapter": 17,
+			"title": "桌面 App",
+			"caption": "Tauri 2，无系统标题栏，macOS 保留原生红绿灯（红绿灯为占位圆点）",
+			"source": "readme-shots.ts macosShell()（__ORYN_HOST__ 桌面壳布局）",
+			"cssWidth": 1280,
+			"cssHeight": 800,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/desktop-app-light.webp",
+					"width": 2560,
+					"height": 1600,
+					"bytes": 241822
+				},
+				"dark": {
+					"src": "/product/desktop-app-dark.webp",
+					"width": 2560,
+					"height": 1600,
+					"bytes": 230524
+				}
+			}
+		},
+		{
+			"name": "mobile-web",
+			"chapter": 17,
+			"title": "手机网页 / PWA",
+			"caption": "同一份 Web UI，在手机浏览器里直接用",
+			"source": "readme-shots.ts 演示数据，390×844 视口",
+			"cssWidth": 390,
+			"cssHeight": 844,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/mobile-web-light.webp",
+					"width": 780,
+					"height": 1688,
+					"bytes": 95172
+				},
+				"dark": {
+					"src": "/product/mobile-web-dark.webp",
+					"width": 780,
+					"height": 1688,
+					"bytes": 89138
+				}
+			}
+		}
+	],
+	"recipes": [
+		{
+			"name": "bash-pseudo",
+			"chapter": 2,
+			"title": "bash Pseudo 视图（DOM 重排）",
+			"note": "滚动驱动执行：行首 › 逐行下移，× 标红，变量终值淡入；最后合上成一行意图",
+			"sources": [
+				"Oryn/web/scripts/readme-shots.ts BASH_CALL / BASH_ARGS（约 399 行）与 bashLiveFrames()（约 408 行）：演示用 bash 调用与执行轨迹帧",
+				"Oryn/web/src/mock/fixtures.ts buildMainTranscript()（1557 行起）：夹具主线程的 bash 调用",
+				"渲染：Oryn/web/src/components/transcript 下的 bash Pseudo 视图（data-testid=bash-pseudo）"
+			]
+		},
+		{
+			"name": "terminal-attach",
+			"chapter": 17,
+			"title": "终端 oryn thread attach（DOM 重排）",
+			"note": "CLI 在终端内流式查看转录并引导、作答；Oryn web 里没有对应界面，需按 CLI 输出格式重排",
+			"sources": [
+				"Oryn/cli（oryn thread attach）输出；mock 无此界面",
+				"转录内容可复用 readme-shots.ts fcTranscript()"
+			]
+		},
+		{
+			"name": "credential-proxy",
+			"chapter": 18,
+			"title": "出站代理凭据隔离（DOM 动画）",
+			"note": "orb 里只有 oryn-ph-… 占位符，出站代理按上游主机注入真值，回显时再脱敏",
+			"sources": [
+				"Oryn README 架构图（mermaid）与 docs/features.md「安全边界」"
+			]
+		}
+	],
+	"unavailable": [
+		{
+			"name": "artifact-prototype",
+			"chapter": 6,
+			"reason": "原型模式与设备外壳只在 TSX 设计画布（M29）上出现，mock 的 artifacts 夹具里没有设计画布（验收脚本 m29-design-accept.ts 是对真实 orynd 建的）"
+		},
+		{
+			"name": "mobile-ios",
+			"chapter": 17,
+			"reason": "iOS 原生液态玻璃底栏由 UIKit 绘制，只能在 iOS 模拟器里截（readme-ios-shots 工作流）；本机没有模拟器，改截 390 宽的手机网页"
+		},
+		{
+			"name": "android-notification",
+			"chapter": 17,
+			"reason": "通知上直接作答是系统通知，浏览器 mock 里没有"
+		}
+	],
+	"live": {
+		"src": "/product/live/index.html",
+		"test": "/product/live-test.html",
+		"generator": "scripts/capture/build-live.ts",
+		"builtAt": "2026-11-27T11:38:47.051Z",
+		"size": "28M",
+		"gzipBytes": 12739006,
+		"nativeViewport": {
+			"width": 1440,
+			"height": 900
+		},
+		"params": {
+			"route": "应用内路由，缺省工作台线程",
+			"theme": "light | dark | system",
+			"sidebar": "0 = 侧栏收起",
+			"reveal": "CSS 选择器：加载后滚进视野"
+		},
+		"routes": {
+			"workbench": "/t/T-0193a1b2-0000-7000-8000-00000000a001",
+			"views": "/t/T-0193a1b2-0000-7000-8000-00000000a0aa",
+			"assistant": "/assistant/T-0193a1b2-0000-7000-8000-00000000b011",
+			"inbox": "/inbox",
+			"stats": "/stats"
+		},
+		"notes": [
+			"纯静态，无需服务端；演示数据在浏览器内 mock，刷新即复原",
+			"每个 iframe 用内存 localStorage，不互相串、不写官网存储",
+			"应用路由不带 basename：iframe 内地址被改成站点根下的 /t/…，iframe 内刷新会落到官网的 404/首页；用 src 重新加载即可",
+			"缺省删掉 office/ 与 pdfjs/（Office、PDF 预览不可用）；--full 保留"
+		]
+	}
+}

@@ -1,0 +1,1 @@
+function e(e){let t;for(let n of e){let e=n.lastSetup;e&&(!t||e.finishedAt>t.lastSetup.finishedAt)&&(t={...n,lastSetup:e})}return t}var t=e=>Math.max(e.lastUserInteractionAt??0,e.lastAgentActivityAt??0,e.stateChangedAt);export{t as n,e as t};

@@ -1,0 +1,1 @@
+import{RefsPage as e}from"./BranchesPage-DIiBee9o.js";import{i as t}from"./useTranslation-ekf0EcLk.js";var n=t();function r(){return(0,n.jsx)(e,{kind:`tag`})}export{r as TagsPage};
