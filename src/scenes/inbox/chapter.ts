@@ -7,6 +7,7 @@ import { pinVitrine, project, readScale, setStyle } from '../assistant/g5-util';
 import { NightLake, type NightLook } from '../assistant/night-lake';
 import { ascentCamera, skyCamera } from '../assistant/night-path';
 import { SAY, SAY_REST, SPIN, WARM, topicDir } from '../mainline/orrery';
+import { STONES } from '../overview/roster';
 
 /** Constellation of the inbox: screen layout (NDC of the settled gaze) and status. */
 const STARS: ReadonlyArray<{ x: number; y: number; need: boolean }> = [
@@ -34,10 +35,8 @@ const GROUP: Record<string, string> = {
   orb: '晶与暴', sandbox: '晶与暴', boxes: '晶与暴', config: '晶与暴', security: '晶与暴',
   assistant: '夜与轨道', mainline: '夜与轨道', inbox: '夜与轨道', clients: '夜与轨道', finale: '夜与轨道',
 };
-const NUM: Record<string, number> = {
-  workbench: 1, transcript: 2, assistant: 3, mainline: 4, views: 5, artifacts: 6, takeover: 7, selection: 8, files: 9,
-  inbox: 10, projects: 11, memory: 12, orb: 13, sandbox: 14, boxes: 15, config: 16, clients: 17, security: 18,
-};
+// 章节编号 = 碑林罗盘上的顺序（也是滚动顺序），与各章 kicker 一致
+const NUM: Record<string, number> = Object.fromEntries(STONES.map((s, i) => [s.id, i + 1]));
 const isChapter = (e: TimelineEntry): e is ChapterDef => !('transition' in e);
 
 function buildPalette(list: HTMLElement): HTMLAnchorElement[] {
