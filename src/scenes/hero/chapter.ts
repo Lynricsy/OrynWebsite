@@ -91,7 +91,9 @@ const create: ChapterFactory = ctx => {
   // the product category stays through the lift-off (brand + landscape alone don't say what this is), growing a
   // little once it stands alone, then rises away
   T.add(gsap.fromTo(q('.hero-cat'), { '--cat-k': 0 }, { '--cat-k': 1, ease: 'power1.inOut' }), 0.02, 0.08);
-  T.add(gsap.fromTo(q('.hero-cat'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -18, ease: 'power1.in' }), 0.16, 0.21);
+  // 主文案让位后，中文品类行接在英文注记下方浮现，一直留到镜头进入碑林（约 0.4）
+  T.add(gsap.fromTo(q('.hero-cat-zh'), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, ease: 'power2.out' }), 0.05, 0.09);
+  T.add(gsap.fromTo(q('.hero-cat'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -18, ease: 'power1.in' }), 0.36, 0.42);
   T.add(gsap.fromTo(q('.hero-breadth'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 24, ease: 'power1.in' }), 0.004, 0.05);
   T.add(gsap.fromTo(q('.hero-skip'), { autoAlpha: 1 }, { autoAlpha: 0 }), 0, 0.02);
   T.add(gsap.fromTo(sec.querySelectorAll('.hero-dist'), { autoAlpha: 0 }, { autoAlpha: 1 }), 0.02, 0.06);

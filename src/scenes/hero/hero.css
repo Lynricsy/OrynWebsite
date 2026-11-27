@@ -32,8 +32,22 @@
   --cat-grow: 0.3;
 }
 [data-chapter='hero'] .hero-cat-in {
+  position: relative;
   transform-origin: 0 50%;
   scale: calc(1 + var(--cat-k, 0) * var(--cat-grow));
+}
+/* 中文品类行：叠在原标题位置（标题此时已淡出），不占文档流，首屏布局不变 */
+[data-chapter='hero'] .hero-cat-zh {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  font-family: var(--sc);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--ink);
+  text-shadow: 0 1px 12px rgb(250 246 238 / 0.7);
 }
 [data-chapter='hero'] .hero-kicker {
   font-family: var(--mono);
@@ -180,14 +194,13 @@
     width: 16px;
   }
   [data-chapter='hero'] .hero-hud {
-    bottom: 22px;
-  }
-  [data-chapter='hero'] .hero-breadth {
-    display: none;
-  }
+.static [data-chapter='hero'] {
+  --st-tone: 239 234 225;
+  --st-a: 0.5;
+  justify-content: flex-start;
+  gap: 40px;
+  padding-top: calc(55vh + 72px);
 }
-/* portrait tablets: the right-hand note would sit on the CTAs; the copy already says it */
-@media (max-aspect-ratio: 4/5) {
   :root:not(.static) [data-chapter='hero'] .hero-breadth {
     display: none;
   }
