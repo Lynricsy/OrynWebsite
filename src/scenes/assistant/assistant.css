@@ -292,13 +292,13 @@
   color: #8d949b;
 }
 
-/* static fallback */
+/* static fallback: the page in the column, the assistant's computer and the file library beside it */
+.static [data-chapter='assistant'] {
+  --st-tone: 3 5 9;
+  --st-a: 0.84;
+  --st-col: 460px;
+  --st-rows: 1;
+}
 .static [data-chapter='assistant'] .as-page {
-  position: static;
-  transform: none;
-  width: auto;
-  max-width: 560px;
-  margin: 0 var(--pad);
-  padding: 28px;
-  background: rgb(7 10 18 / 0.72);
+  grid-row: 2;
 }

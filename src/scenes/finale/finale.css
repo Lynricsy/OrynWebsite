@@ -136,15 +136,18 @@
   pointer-events: auto;
 }
 
-.static [data-chapter='finale'] .fi-copy,
-.static [data-chapter='finale'] .fi-card {
-  position: static;
-  width: auto;
-  max-width: 620px;
-  margin: 0 auto 24px;
+/* static fallback: copy on the left over a dark scrim (off the corona), the quick start card beside it */
+.static [data-chapter='finale'] {
+  --st-tone: 12 9 7;
+  --st-a: 0.76;
+  --st-col: 600px;
 }
-/* relative (not static) so the card's glass layer stays inside it; offsets reset so it stays in flow */
-.static [data-chapter='finale'] .fi-card {
-  position: relative;
-  inset: auto;
+@media (min-width: 1100px) {
+  .static [data-chapter='finale'] {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 580px);
+    align-content: center;
+    align-items: center;
+    column-gap: clamp(40px, 5vw, 88px);
+  }
 }

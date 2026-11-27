@@ -408,9 +408,21 @@
   box-shadow: 0 0 0 1.5px #c4532a;
 }
 
+/* static fallback: the text page in the column (every row lit), the real variants view beside it */
+.static [data-chapter='artifacts'] {
+  --st-veil: 1;
+  --st-col: 420px;
+  --st-rows: 1;
+}
+.static [data-chapter='artifacts'] .kicker i {
+  color: #e3a27e;
+}
 .static [data-chapter='artifacts'] .ar-page {
-  position: static;
-  translate: none;
-  width: auto;
-  margin: 24px var(--pad);
+  grid-row: 2;
+}
+.static [data-chapter='artifacts'] .ar-list li {
+  color: rgb(232 228 220 / 0.84);
+}
+.static [data-chapter='artifacts'] .ar-list li b {
+  color: var(--ar-gold);
 }

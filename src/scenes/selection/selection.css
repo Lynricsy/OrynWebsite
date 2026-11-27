@@ -272,13 +272,26 @@
   background: color-mix(in oklab, #2f6fdb 30%, transparent);
 }
 
-.static [data-chapter='selection'] .se-head,
-.static [data-chapter='selection'] .se-cache,
+/* static fallback: heading, cache readout and Esc Esc on the left, the real explain card beside them */
+.static [data-chapter='selection'] {
+  --st-tone: 239 234 225;
+  --st-a: 0.74;
+  --st-veil: 1;
+  --st-col: 500px;
+  --st-rows: 3;
+}
+.static [data-chapter='selection'] .se-head {
+  grid-row: 2;
+  text-align: left;
+}
+.static [data-chapter='selection'] .se-head .kicker {
+  justify-content: flex-start;
+}
+.static [data-chapter='selection'] .se-cache {
+  grid-row: 3;
+}
 .static [data-chapter='selection'] .se-esc {
-  position: static;
-  transform: none;
-  width: auto;
-  margin: 24px var(--pad);
+  grid-row: 4;
 }
 @media (max-aspect-ratio: 13 / 10) {
   [data-chapter='selection'] .se-cache,

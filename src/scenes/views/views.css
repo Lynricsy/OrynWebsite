@@ -232,14 +232,24 @@
   border: 1px solid oklch(0.45 0.06 205);
 }
 
-.static [data-chapter='views'] .vw-head,
-.static [data-chapter='views'] .vw-head2 {
-  position: static;
-  width: auto;
-  margin: 24px var(--pad);
+/* static fallback: the two headings and the callout list in the column, the real dashboard and form side by side below */
+.static [data-chapter='views'] {
+  --st-col: 640px;
+  --st-fig: 1180px;
+}
+/* the rust numeral is too dim on the dark gallery without the 3D glow; a lit copper keeps ≥ 4.5:1 */
+.static [data-chapter='views'] .kicker i {
+  color: #e3a27e;
+}
+.static [data-chapter='views'] .vw-head2 h3 br {
+  display: none;
 }
 .static [data-chapter='views'] .vw-callouts {
-  margin: 0 var(--pad);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 24px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(255 241 207 / 0.18);
 }
 .static [data-chapter='views'] .vw-callout,
 .static [data-chapter='views'] .vw-callout-in {
@@ -248,4 +258,19 @@
   width: auto;
   height: auto;
   white-space: normal;
+}
+.static [data-chapter='views'] .vw-callout-in {
+  padding: 0 0 0 14px;
+  text-indent: -14px;
+}
+.static [data-chapter='views'] .vw-callout-in::before {
+  content: '·';
+  display: inline-block;
+  width: 14px;
+  text-indent: 0;
+  color: #e3a27e;
+}
+.static [data-chapter='views'] .vw-static {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
 }

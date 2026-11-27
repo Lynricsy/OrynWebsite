@@ -176,12 +176,27 @@
   color: var(--g4-dim);
 }
 
-.static [data-chapter='boxes'] :is(.bx-title, .bx-floor, .bx-mid, .bx-roll) {
-  position: static;
-  transform: none;
-  width: min(760px, 90vw);
-  margin: 28px auto;
+/* static fallback: title, floor inscription, the two notes in the left column; the lit tower stays in the poster.
+   The lamps are hover-only hotspots on the tower windows, so they go. */
+.static [data-chapter='boxes'] {
+  --st-col: 640px;
+}
+.static [data-chapter='boxes'] .bx-h {
+  font-size: clamp(38px, 4.2vw, 60px);
+}
+.static [data-chapter='boxes'] .bx-floor {
   white-space: normal;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  padding-top: 12px;
+  border-top: 1px solid var(--g4-hair);
+}
+.static [data-chapter='boxes'] .bx-floor span {
+  margin: 0 6px;
+}
+.static [data-chapter='boxes'] .bx-roll h3 {
+  white-space: normal;
+  font-size: clamp(28px, 2.6vw, 38px);
 }
 .static [data-chapter='boxes'] .bx-lamps {
   display: none;

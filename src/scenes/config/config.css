@@ -115,9 +115,26 @@
   color: #8fc9d1;
 }
 
-.static [data-chapter='config'] :is(.cf-top, .cf-notes, .cf-save) {
-  position: static;
-  transform: none;
-  width: min(640px, 90vw);
-  margin: 24px auto;
+/* static fallback: heading, the five notes as a two-column list, then the save button and its note */
+.static [data-chapter='config'] {
+  --st-col: 720px;
+}
+.static [data-chapter='config'] .cf-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 32px;
+}
+.static [data-chapter='config'] .cf-notes-r {
+  margin-top: -10px;
+}
+.static [data-chapter='config'] .cf-notes-r li {
+  grid-column: 1;
+}
+.static [data-chapter='config'] .cf-save {
+  will-change: auto;
+}
+@media (max-width: 760px) {
+  .static [data-chapter='config'] .cf-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

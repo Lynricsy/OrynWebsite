@@ -189,9 +189,10 @@
   color: var(--fi-gold);
 }
 
-.static [data-chapter='files'] .fi-spec {
-  position: static;
-  width: auto;
-  max-width: 560px;
-  margin: 24px var(--pad);
+/* static fallback: the spec table in the column over a dark scrim; the gear and the specimens stay in the poster */
+.static [data-chapter='files'] {
+  --st-col: 520px;
+}
+.static [data-chapter='files'] .kicker i {
+  color: #e3a27e;
 }

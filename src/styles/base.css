@@ -340,7 +340,13 @@ figure.vitrine {
   outline-offset: 3px;
 }
 
-/* ---- static fallback (no WebGL / reduced motion): sections in reading order ---- */
+/*
+ * ---- static fallback (no WebGL / reduced motion): sections in reading order ----
+ * 每章约一屏：左侧一条安全文字栏（--st-col），海报作氛围背景。
+ * ::before 是文字栏一侧的局部压暗 / 提亮：--st-tone 取海报的明暗（暗场压黑，亮场设成盐白），--st-a 是文字边的浓度。
+ * 海报里本身画着产品界面的章节设 --st-veil: 1：海报虚化成色场（::after），真实产品图用
+ * figure[data-static-only] 放进文档流完整显示，不与文字重叠，也不和海报里的界面重复。
+ */
 :root:not(.static) [data-static-only] {
   display: none !important;
 }
@@ -356,16 +362,114 @@ figure.vitrine {
   overflow: visible;
 }
 .static .chapter {
+  --st-tone: 9 11 13;
+  --st-a: 0.78;
+  --st-col: 620px;
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   visibility: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
   min-height: 100vh;
-  padding: 120px 0 80px;
-  background: #e9e4dc center / cover no-repeat;
+  padding: 120px var(--pad) 88px;
+  background: #0b0d0f center / cover no-repeat;
+}
+.static .chapter::before,
+.static .chapter::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.static .chapter::before {
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--st-tone) / var(--st-a)) 0,
+    rgb(var(--st-tone) / calc(var(--st-a) * 0.9)) calc(var(--pad) + var(--st-col)),
+    rgb(var(--st-tone) / 0) calc(var(--pad) + var(--st-col) + 28vw)
+  );
+}
+.static .chapter::after {
+  inset: -96px;
+  z-index: -2;
+  background: inherit;
+  filter: blur(56px) saturate(1.1);
+  opacity: var(--st-veil, 0);
+}
+/* 动态版的绝对定位一律回到文档流；relative 让玻璃底板（::before）留在各自块里 */
+.static .chapter > [data-beat] {
+  position: relative;
+  inset: auto;
+  transform: none;
+  translate: none;
+  width: auto;
+  max-width: var(--st-col);
+  margin: 0;
 }
 .static .chapter [data-beat] {
   visibility: visible !important;
   opacity: 1 !important;
   transform: none !important;
+}
+.static .chapter :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+.static .chapter > figure[data-static-only] {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--st-fig, 1120px);
+  margin: 12px 0 0;
+}
+.static .chapter > figure[data-static-only] img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--ui-r-lg);
+  box-shadow: var(--ui-sh-lift), 0 0 0 1px var(--ui-glass-line);
+}
+/*
+ * 侧图版式（figure.st-side）：宽屏时产品图放在文字栏右侧，文字组与图垂直居中。
+ * 首尾两条 1fr 轨道把文字组夹在中间：章节把 --st-rows 设成文字块个数，并给文字块写 grid-row: 2 … N+1。
+ * 窄屏退回上下排列。
+ */
+@media (min-width: 1100px) {
+  .static .chapter:has(> .st-side) {
+    display: grid;
+    grid-template-columns: minmax(0, var(--st-col)) minmax(0, 1fr);
+    grid-template-rows: 1fr repeat(var(--st-rows, 3), auto) 1fr;
+    column-gap: clamp(40px, 4.4vw, 72px);
+    row-gap: 22px;
+  }
+  .static .chapter:has(> .st-side) > [data-beat] {
+    grid-column: 1;
+  }
+  .static .chapter > figure.st-side {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin: 0;
+  }
+}
+@media (max-width: 1099px) {
+  .static .chapter:has(> .st-side) {
+    --st-col: 640px;
+  }
+}
+@media (max-width: 760px) {
+  .static .chapter {
+    padding: 96px var(--pad) 64px;
+  }
+  .static .chapter::before {
+    background: rgb(var(--st-tone) / calc(var(--st-a) * 0.85));
+  }
+  /* 并排的产品图在窄屏一律单列 */
+  .static .chapter > figure[data-static-only] {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---- dev chapter jump bar ---- */

@@ -184,13 +184,20 @@
   display: block;
 }
 
-.static [data-chapter='mainline'] .ml-say,
-.static [data-chapter='mainline'] .ml-spec {
-  position: static;
-  transform: none;
-  margin: 0 auto 24px;
-  max-width: 720px;
+/* static fallback: the line and the spec in the column, the real mainline message beside them */
+.static [data-chapter='mainline'] {
+  --st-col: 460px;
+  --st-rows: 2;
+}
+.static [data-chapter='mainline'] .ml-say {
+  grid-row: 2;
+  text-align: left;
+}
+.static [data-chapter='mainline'] .ml-say .kicker {
+  justify-content: flex-start;
 }
 .static [data-chapter='mainline'] .ml-spec {
+  grid-row: 3;
   grid-template-columns: 1fr;
+  gap: 12px;
 }

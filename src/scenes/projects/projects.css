@@ -121,21 +121,16 @@
   box-shadow: 0 0 0 1px rgb(200 250 246 / 0.35), 0 0 22px rgb(120 230 225 / 0.16);
 }
 
-/* ---- static fallback ---- */
+/* ---- static fallback: heading and inscription, then the projects list and a project home below.
+   The poster's own panels are veiled so the product shows once. ---- */
 .static [data-chapter='projects'] {
-  background: linear-gradient(180deg, #2f7f8c 0%, #0c262b 100%);
+  --st-tone: 2 18 21;
+  --st-a: 0.78;
+  --st-veil: 1;
+  --st-col: 860px;
+  --st-fig: 1040px;
 }
-.static [data-chapter='projects'] .pj-title,
 .static [data-chapter='projects'] .pj-ins {
-  position: static;
-  margin: 24px var(--pad);
-}
-.static [data-chapter='projects'] .pj-static {
-  display: grid;
-  gap: 16px;
-  margin: 24px var(--pad);
-  max-width: 1040px;
-}
-.static [data-chapter='projects'] .pj-static img {
-  border-radius: 10px;
+  font-size: 13px;
+  color: rgb(214 244 242 / 0.86);
 }

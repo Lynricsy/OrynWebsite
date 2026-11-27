@@ -371,18 +371,25 @@
   opacity: 0.55;
 }
 
-/* ---- static fallback ---- */
+/* ---- static fallback: caption, state pill and footnote on the left; the real takeover screenshot beside them.
+   The poster's own desktop screen is veiled so the desk shows once. ---- */
 .static [data-chapter='takeover'] {
-  background: radial-gradient(ellipse at 50% 0%, #e8b95a 0%, #5a3a12 55%, #140c04 100%);
+  --st-tone: 20 13 5;
+  --st-a: 0.74;
+  --st-veil: 1;
+  --st-col: 420px;
+  --st-rows: 3;
 }
-.static [data-chapter='takeover'] .tk-cap,
-.static [data-chapter='takeover'] .tk-bar,
-.static [data-chapter='takeover'] .tk-foot {
-  position: static;
-  margin: 24px var(--pad);
+.static [data-chapter='takeover'] .tk-cap {
+  grid-row: 2;
+  text-align: left;
+}
+.static [data-chapter='takeover'] .tk-cap .kicker {
+  justify-content: flex-start;
 }
 .static [data-chapter='takeover'] .tk-lines {
   height: auto;
+  margin-top: 14px;
 }
 .static [data-chapter='takeover'] .tk-line {
   position: static;
@@ -392,12 +399,21 @@
   background: none;
   -webkit-mask-image: none;
   mask-image: none;
+  width: auto;
+  min-width: 0;
+  white-space: normal;
 }
-.static [data-chapter='takeover'] .tk-static {
-  margin: 24px var(--pad);
-  max-width: 1100px;
+.static [data-chapter='takeover'] .tk-bar {
+  grid-row: 3;
+  align-items: flex-start;
 }
-.static [data-chapter='takeover'] .tk-static img {
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.4);
+.static [data-chapter='takeover'] .tk-bar::before {
+  display: none;
+}
+.static [data-chapter='takeover'] .tk-foot {
+  grid-row: 4;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgb(255 246 228 / 0.8);
 }

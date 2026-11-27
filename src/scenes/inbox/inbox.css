@@ -254,13 +254,29 @@
   color: #8d949b;
 }
 
-.static [data-chapter='inbox'] .ib-head,
-.static [data-chapter='inbox'] .ib-notes,
-.static [data-chapter='inbox'] .ib-note,
-.static [data-chapter='inbox'] .ib-pal-wrap {
-  position: static;
-  transform: none;
+/* static fallback: heading, the four notes as a two-column list, then the real ⌘K palette */
+.static [data-chapter='inbox'] {
+  --st-col: 720px;
+}
+.static [data-chapter='inbox'] .ib-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 36px;
+  pointer-events: auto;
+}
+.static [data-chapter='inbox'] .ib-note {
+  position: relative;
+  inset: auto;
   width: auto;
-  max-width: 640px;
-  margin: 0 auto 20px;
+}
+.static [data-chapter='inbox'] .ib-pal-cap {
+  text-align: left;
+}
+.static [data-chapter='inbox'] .ib-pal {
+  max-width: 600px;
+}
+@media (max-width: 760px) {
+  .static [data-chapter='inbox'] .ib-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

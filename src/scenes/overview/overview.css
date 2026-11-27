@@ -176,31 +176,58 @@
   color: var(--salt);
 }
 
-/* ---- static fallback: title, line, then the compass as a list ---- */
+/* ---- static fallback: title, line, then the compass as a two-column list on a salt-white scrim ---- */
 .static [data-chapter='overview'] {
-  padding: 96px var(--pad) 80px;
+  --st-tone: 239 234 225;
+  --st-a: 0.86;
+  --st-col: 780px;
+  gap: 22px;
 }
-.static [data-chapter='overview'] .ov-head,
-.static [data-chapter='overview'] .ov-compass-head {
-  position: static;
+.static [data-chapter='overview'] .ov-head {
   display: block;
-  margin-bottom: 20px;
+}
+.static [data-chapter='overview'] .ov-head .kicker {
+  margin-bottom: 14px;
+  color: #5b4a3e;
+}
+.static [data-chapter='overview'] .ov-title {
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 250;
+  color: var(--ink);
+  text-shadow: none;
 }
 .static [data-chapter='overview'] .ov-line {
-  position: static;
-  margin-bottom: 36px;
   font-family: var(--sc);
   font-size: 17px;
+  letter-spacing: 0.02em;
+  color: rgb(17 22 26 / 0.86);
+}
+.static [data-chapter='overview'] .ov-compass-head {
+  position: static;
+  margin-bottom: 14px;
+}
+.static [data-chapter='overview'] .ov-hint {
+  display: none;
 }
 .static [data-chapter='overview'] .ov-marks {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 8px 10px;
 }
 .static [data-chapter='overview'] .ov-marks li {
   position: static;
   visibility: visible;
 }
+.static [data-chapter='overview'] .ov-mark {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2px 6px;
+  height: 100%;
+  padding: 8px 12px 9px;
+}
 .static [data-chapter='overview'] .ov-mark small {
   display: block;
+  grid-column: 2;
+  color: rgb(17 22 26 / 0.72);
 }

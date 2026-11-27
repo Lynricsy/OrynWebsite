@@ -169,9 +169,11 @@
   color: var(--g4-dim);
 }
 
-.static [data-chapter='sandbox'] :is(.sb-col, .sb-cmd) {
-  position: static;
-  transform: none;
-  width: min(640px, 90vw);
-  margin: 32px auto;
+/* static fallback: the page and the command inscription in the left column; the bubble stays in the poster */
+.static [data-chapter='sandbox'] {
+  --st-col: 560px;
+}
+.static [data-chapter='sandbox'] .sb-cmd {
+  padding-top: 14px;
+  border-top: 1px solid var(--g4-hair);
 }

@@ -216,14 +216,21 @@
   color: rgb(232 228 220 / 0.55);
 }
 
-.static [data-chapter='security'] :is(.sec-title, .sec-spec) {
-  position: static;
-  transform: none;
-  width: min(680px, 90vw);
-  margin: 28px auto;
+/* static fallback: title on the left over a warm scrim, the spec glass beside it (stacked on narrow screens) */
+.static [data-chapter='security'] {
+  --st-tone: 34 13 6;
+  --st-a: 0.72;
+  --st-col: 560px;
 }
-/* relative (not static): the title scrim and the spec's glass layer stay inside; offsets reset so they stay in flow */
-.static [data-chapter='security'] :is(.sec-title, .sec-spec) {
-  position: relative;
-  inset: auto;
+.static [data-chapter='security'] .sec-h {
+  font-size: clamp(34px, 3.4vw, 52px);
+}
+@media (min-width: 1100px) {
+  .static [data-chapter='security'] {
+    display: grid;
+    grid-template-columns: minmax(0, 500px) minmax(0, 600px);
+    align-content: center;
+    align-items: center;
+    column-gap: clamp(40px, 5vw, 88px);
+  }
 }

@@ -243,23 +243,27 @@ html:not(.static) [data-chapter='memory'] .mm-head::before {
   color: rgb(207 246 242 / 0.6);
 }
 
-/* ---- static fallback ---- */
+/* ---- static fallback: heading and spec on the left; the PR capsule over the memory and SSH pages beside them.
+   The poster's own plates are veiled so the product shows once. ---- */
 .static [data-chapter='memory'] {
-  background: linear-gradient(180deg, #2f7f8c 0%, #0c262b 100%);
+  --st-tone: 2 18 21;
+  --st-a: 0.8;
+  --st-veil: 1;
+  --st-col: 460px;
+  --st-rows: 2;
 }
-.static [data-chapter='memory'] .mm-head,
+.static [data-chapter='memory'] .mm-head {
+  grid-row: 2;
+}
 .static [data-chapter='memory'] .mm-spec {
-  position: static;
-  width: auto;
-  max-width: 640px;
-  margin: 24px var(--pad);
+  grid-row: 3;
 }
 .static [data-chapter='memory'] .mm-static {
-  display: grid;
-  gap: 16px;
-  margin: 24px var(--pad);
-  max-width: 780px;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
 }
-.static [data-chapter='memory'] .mm-static img {
-  border-radius: 10px;
+.static [data-chapter='memory'] .mm-static img:first-child {
+  grid-column: 1 / -1;
+  width: auto;
+  border-radius: var(--ui-r);
 }

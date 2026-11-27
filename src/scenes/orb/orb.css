@@ -163,19 +163,52 @@
   font-size: 11.5px;
 }
 
-.static [data-chapter='orb'] :is(.orb-a, .orb-life, .orb-b, .orb-c) {
-  position: static;
-  transform: none;
-  margin: 32px auto;
+/* static fallback: one left column — title, lifecycle, then each section heading with its plaques in a row */
+.static [data-chapter='orb'] {
+  --st-col: 900px;
+  gap: 24px;
+}
+.static [data-chapter='orb'] :is(.orb-a, .orb-b, .orb-c) {
+  text-align: left;
+}
+.static [data-chapter='orb'] :is(.orb-a, .orb-b, .orb-c) .kicker {
+  justify-content: flex-start;
+}
+.static [data-chapter='orb'] .orb-h {
+  font-size: clamp(40px, 4.6vw, 68px);
+}
+.static [data-chapter='orb'] :is(.orb-b, .orb-c) {
+  margin-top: 20px;
+}
+.static [data-chapter='orb'] :is(.orb-b, .orb-c) h3 {
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 250;
+}
+.static [data-chapter='orb'] .orb-c p:not(.kicker) {
+  margin-left: 0;
+  max-width: none;
+}
+.static [data-chapter='orb'] .orb-c p.orb-c-note {
+  white-space: normal;
+}
+.static [data-chapter='orb'] .orb-life li {
+  opacity: 1;
 }
 .static [data-chapter='orb'] .orb-tags {
-  position: static;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 24px;
-  width: min(980px, 90vw);
-  margin: 24px auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
 }
 .static [data-chapter='orb'] .orb-tag {
   position: relative;
+  width: auto;
+  will-change: auto;
+}
+@media (max-width: 760px) {
+  .static [data-chapter='orb'] .orb-tags {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .static [data-chapter='orb'] .orb-tag.orb-plate span {
+    white-space: normal;
+  }
 }
