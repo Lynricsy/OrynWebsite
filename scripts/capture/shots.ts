@@ -323,6 +323,22 @@ export const SHOTS: Shot[] = [
 			return { content: page.locator("[data-testid=computer-overview]").first() };
 		},
 	},
+	{
+		name: "assistant-library",
+		chapter: 3,
+		title: "助手文件库",
+		caption: "附件、生图结果、从线程或电脑取回的文件与 artifact 导出物收在一处，可预览、下载、切换共享",
+		source: "AssistantPage 文件库按钮 → Dialog(LibraryPanel)",
+		page: { collapsed: true },
+		run: async (page, l) => {
+			await go(page, `/assistant/${l.T.main}`, "[data-testid=transcript]", 1_000);
+			await page.getByRole("button", { name: "文件库" }).first().click();
+			const dialog = page.getByRole("dialog").first();
+			await dialog.waitFor({ timeout: 20_000 });
+			await settle(page, 1_200);
+			return { content: dialog };
+		},
+	},
 	// 4 主线、研究、Space 与自动化
 	{
 		name: "follow-ups",

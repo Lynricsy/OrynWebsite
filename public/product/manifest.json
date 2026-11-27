@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-11-27T11:41:59.849Z",
+	"generatedAt": "2026-11-27T11:47:57.965Z",
 	"generator": "scripts/capture/capture.ts",
 	"note": "Oryn web mock 模式（VITE_MOCK=1）的真实界面局部特写，演示数据来自 Oryn 仓库 web/scripts/readme-shots.ts 与 src/mock/fixtures.ts；图中的耗时、成本等数字是演示数据，不是实测。",
 	"viewport": {
@@ -197,6 +197,30 @@
 					"width": 2046,
 					"height": 830,
 					"bytes": 43516
+				}
+			}
+		},
+		{
+			"name": "assistant-library",
+			"chapter": 3,
+			"title": "助手文件库",
+			"caption": "附件、生图结果、从线程或电脑取回的文件与 artifact 导出物收在一处，可预览、下载、切换共享",
+			"source": "AssistantPage 文件库按钮 → Dialog(LibraryPanel)",
+			"cssWidth": 732,
+			"cssHeight": 190,
+			"dpr": 2,
+			"images": {
+				"light": {
+					"src": "/product/assistant-library-light.webp",
+					"width": 1464,
+					"height": 380,
+					"bytes": 34126
+				},
+				"dark": {
+					"src": "/product/assistant-library-dark.webp",
+					"width": 1464,
+					"height": 380,
+					"bytes": 31450
 				}
 			}
 		},
