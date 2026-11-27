@@ -116,11 +116,23 @@
   color: rgb(255 241 207 / 0.6);
 }
 
-/* panels inlaid in the steles (S form): 1px corona-gold edge, whites held under #E8E4DC */
+/* panels inlaid in the steles (S form): 1px corona-gold edge, whites held under #E8E4DC. The slab of
+   screen grows down with the blocks already in place (--vw-fill), so a held frame never shows an empty
+   panel waiting for its rows. */
 [data-chapter='views'] .vw-frame {
-  background: #10161b;
-  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.4), 0 0 22px rgb(255 214 160 / 0.12);
+  background: none;
   overflow: hidden;
+}
+[data-chapter='views'] .vw-frame::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--vw-fill, 100%);
+  border-radius: inherit;
+  background: #10161b;
+  box-shadow: inset 0 0 0 1px rgb(255 241 207 / 0.4), inset 0 0 18px rgb(255 214 160 / 0.06);
 }
 [data-chapter='views'] .vw-panel {
   position: absolute;
@@ -146,7 +158,7 @@
 }
 /* quick replies: dark-glass buttons on the dark panel; the first (default) reply is a light-glass one */
 [data-chapter='views'] .vw-replies button {
-  --ui-glass: oklch(0.21 0.012 235 / 0.82);
+  --ui-glass: oklch(0.21 0.012 235 / 0.95);
   --ui-glass-line: oklch(0.36 0.012 235 / 0.8);
   --ui-glass-hi: rgb(255 255 255 / 0.08);
   --ui-fg: oklch(0.94 0.006 235);
@@ -160,7 +172,7 @@
   transition: translate 0.25s var(--ui-ease), scale 0.15s var(--ui-ease), box-shadow 0.25s var(--ui-ease), opacity 0.2s;
 }
 [data-chapter='views'] .vw-replies button:first-child {
-  --ui-glass: oklch(0.92 0.006 235 / 0.94);
+  --ui-glass: oklch(0.92 0.006 235 / 0.97);
   --ui-glass-line: rgb(255 255 255 / 0.4);
   --ui-glass-hi: rgb(255 255 255 / 0.7);
   --ui-fg: oklch(0.21 0.015 235);

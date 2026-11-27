@@ -344,9 +344,8 @@
   font-size: 15.2px;
   line-height: 1.75;
   letter-spacing: 0.005em;
-  opacity: calc(var(--reveal) * (1 - var(--rw, 0)));
-  translate: 0 calc((1 - var(--reveal)) * 10px - var(--rw, 0) * 90px);
-  filter: blur(calc(var(--rw, 0) * 7px));
+  opacity: var(--reveal);
+  translate: 0 calc((1 - var(--reveal)) * 10px);
 }
 /* scripted selection sweep (selection chapter): grows along reading order across line breaks */
 :is([data-chapter='transcript'], [data-chapter='selection']) .tr-sel-target {
@@ -365,20 +364,23 @@
   border: 1px solid var(--line);
 }
 
-/* Esc Esc: the turn rolls back up into the past — card, thinking and reply lift, blur and go */
-:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card,
-:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think {
-  translate: 0 calc(var(--rw, 0) * -90px);
-  filter: blur(calc(var(--rw, 0) * 7px));
+/* Esc Esc: the turn unwinds in reverse reading order — the newest lines lift and fade first, one block at
+   a time, while everything not yet being undone stays perfectly crisp (no blur, no whole-page fade) */
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-reply p:last-child { --rw-a: 0; }
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-reply p:first-child { --rw-a: 0.25; }
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think { --rw-a: 0.5; }
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card { --rw-a: 0.7; }
+:is([data-chapter='transcript'], [data-chapter='selection']) :is(.tr-reply p, .tr-think, .tr-card) {
+  --rw-k: clamp(0, calc((var(--rw, 0) - var(--rw-a)) / 0.3), 1);
+  translate: 0 calc(var(--rw-k) * -14px);
 }
-:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card,
-:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think:not([data-open='off']) {
-  opacity: calc(1 - var(--rw, 0));
+:is([data-chapter='transcript'], [data-chapter='selection']) :is(.tr-reply p, .tr-card, .tr-think:not([data-open='off'])) {
+  opacity: calc(1 - var(--rw-k));
 }
 
 /* composer, at its captured place under the conversation: a light-glass slab floating over the column */
 :is([data-chapter='transcript'], [data-chapter='selection']) .tr-composer {
-  --ui-glass: oklch(0.985 0.004 235 / 0.86);
+  --ui-glass: oklch(0.985 0.004 235 / 0.96);
   --ui-glass-line: var(--line);
   position: absolute;
   left: 21.5px;
@@ -510,7 +512,7 @@
 }
 /* rewind toast: a dark-glass strip; its undo is a small glass button */
 :is([data-chapter='transcript'], [data-chapter='selection']) .tr-toast {
-  --ui-glass: oklch(0.24 0.015 235 / 0.88);
+  --ui-glass: oklch(0.24 0.015 235 / 0.95);
   --ui-fg: oklch(0.985 0.003 235);
   position: absolute;
   left: 50%;

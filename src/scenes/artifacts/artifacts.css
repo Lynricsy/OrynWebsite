@@ -110,7 +110,7 @@
 }
 /* 「选定此方案」: dark-glass button, sized for the 2x panel */
 [data-chapter='artifacts'] .ar-pick {
-  --ui-glass: oklch(0.24 0.013 235 / 0.78);
+  --ui-glass: oklch(0.24 0.013 235 / 0.94);
   --ui-glass-line: oklch(0.42 0.014 235 / 0.9);
   --ui-sh: 0 3px 8px rgb(0 0 0 / 0.22), 0 18px 40px -12px rgb(0 0 0 / 0.5);
   --ui-sh-lift: 0 6px 14px rgb(0 0 0 / 0.26), 0 28px 56px -16px rgb(0 0 0 / 0.6);
@@ -146,12 +146,12 @@
   transition: opacity 0.5s;
 }
 [data-chapter='artifacts'] .ar-alt {
-  --ui-glass: rgb(15 20 24 / 0.72);
+  --ui-glass: rgb(15 20 24 / 0.92);
   --ui-glass-line: oklch(0.42 0.014 235 / 0.9);
   color: oklch(0.8 0.012 235);
 }
 [data-chapter='artifacts'] .ar-chosen {
-  --ui-glass: oklch(0.3 0.05 205 / 0.82);
+  --ui-glass: oklch(0.3 0.05 205 / 0.95);
   --ui-glass-line: oklch(0.6 0.08 205 / 0.6);
   color: oklch(0.9 0.08 205);
 }
@@ -226,7 +226,7 @@
 }
 /* 「恢复」: a small dark-glass button on the history rows */
 [data-chapter='artifacts'] .ar-ver .ui-btn {
-  --ui-glass: oklch(0.24 0.013 235 / 0.8);
+  --ui-glass: oklch(0.24 0.013 235 / 0.94);
   --ui-glass-line: oklch(0.42 0.014 235 / 0.8);
   --ui-glass-hi: rgb(255 255 255 / 0.08);
   min-height: 0;

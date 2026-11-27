@@ -28,11 +28,14 @@ const DASH_BLOCKS: readonly Block[] = [
   [17.5, 453.5, 733, 52, 0.36],
 ];
 /** Second stele: the diagram (actions capture), live quick replies, then the form rows (offset FORM_Y). */
-const ACT_BLOCKS: readonly Block[] = [[0, 0, COL2_W, 172, 0.56]];
+const ACT_BLOCKS: readonly Block[] = [[0, 0, COL2_W, 172, 0.535]];
+/** The quick-reply row (positioned by views.css: top 176, 46 high). */
+const REPLY_BLOCK: Block = [0, 176, COL2_W, 46, 0.55];
 const FORM_Y = 232;
+/** Assembled while the camera settles in front of the stele, so the reading hold starts on a whole form. */
 const FORM_BLOCKS: readonly Block[] = [
-  [0, 0, COL2_W, 48, 0.63], [0, 48, COL2_W, 52, 0.65], [0, 100, COL2_W, 76, 0.67], [0, 178, COL2_W, 58, 0.69],
-  [0, 238, COL2_W, 80, 0.71], [0, 320, COL2_W, 116, 0.73], [0, 436, COL2_W, 55, 0.75],
+  [0, 0, COL2_W, 48, 0.56], [0, 48, COL2_W, 52, 0.567], [0, 100, COL2_W, 76, 0.574], [0, 178, COL2_W, 58, 0.581],
+  [0, 238, COL2_W, 80, 0.588], [0, 320, COL2_W, 116, 0.595], [0, 436, COL2_W, 55, 0.602],
 ];
 const REPLIES = ['就按这个改', '先只做 Web', '再想想'] as const;
 
@@ -148,14 +151,23 @@ const create: ChapterFactory = ctx => {
   const yawK = monotone([[0, 0], [0.15, S1.yaw], [0.45, S1.yaw], [0.56, S2.yaw], [0.93, S2.yaw], [0.995, 0], [1, 0]]);
   const pitchK = monotone([[0, Math.atan2(A.look[1] - A.pos[1], -(A.look[2] - A.pos[2]))], [0.15, 0], [0.93, 0], [1, Math.atan2(B.look[1] - B.pos[1], -(B.look[2] - B.pos[2]))]]);
 
-  const reveal = (els: HTMLElement[], blocks: readonly Block[], u: number) => {
+  /** Fades each block in at its time; returns how far down the panel (px) the assembled blocks reach. */
+  const reveal = (els: HTMLElement[], blocks: readonly Block[], u: number, oy = 0) => {
+    let fill = 0;
     els.forEach((el, i) => {
-      const at = blocks[i]![4];
-      const k = ss(at - 0.025, at + 0.01, u) * (1 - ss(0.9, 0.935, u));
+      const [, y, , h, at] = blocks[i]!;
+      const kIn = ss(at - 0.025, at + 0.01, u);
+      const k = kIn * (1 - ss(0.9, 0.935, u));
       el.style.opacity = k.toFixed(3);
       el.style.transform = k >= 1 ? '' : `scale(${(1 + 0.05 * (1 - k)).toFixed(4)})`;
       el.style.filter = k >= 1 ? '' : `blur(${(5 * (1 - k)).toFixed(2)}px) brightness(${(1 + 1.6 * (1 - k)).toFixed(3)})`;
+      if (kIn > 0) fill = Math.max(fill, oy + y + h * kIn);
     });
+    return fill;
+  };
+  const setFill = (el: HTMLElement, px: number) => {
+    const v = `${Math.max(24, px).toFixed(1)}px`;
+    if (el.style.getPropertyValue('--vw-fill') !== v) el.style.setProperty('--vw-fill', v);
   };
 
   return {
@@ -181,10 +193,12 @@ const create: ChapterFactory = ctx => {
       // each panel only exists while its stele is in view (DOM draws over the stone otherwise)
       P.v1.setOpacity(ss(0.1, 0.15, u) * (1 - ss(0.5, 0.54, u)));
       P.v2.setOpacity(ss(0.5, 0.55, u) * (1 - ss(0.92, 0.94, u)));
-      reveal(P.dashBlocks, DASH_BLOCKS, u);
-      reveal(P.actBlocks, ACT_BLOCKS, u);
-      reveal([P.replies], [[0, 0, 0, 0, 0.59]], u);
-      reveal(P.formBlocks, FORM_BLOCKS, u);
+      setFill(P.v1.el, reveal(P.dashBlocks, DASH_BLOCKS, u));
+      setFill(P.v2.el, Math.max(
+        reveal(P.actBlocks, ACT_BLOCKS, u),
+        reveal([P.replies], [REPLY_BLOCK], u),
+        reveal(P.formBlocks, FORM_BLOCKS, u, FORM_Y),
+      ));
       // a reader who only scrolls still sees the round trip: once the form is up the default reply is
       // sent for them, and the answered view holds in frame before it sinks back into the wall
       const choice = picked >= 0 ? picked : u > 0.77 ? 0 : -1;

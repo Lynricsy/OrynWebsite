@@ -28,13 +28,16 @@ const TABLE = { top: 0.94, r: 1.02 } as const;
 const TH = 0.38;
 const EYE = 1.82;
 const FOV = 38;
-/** Specimen crops: 2x capture px, 840 × 440 each, shown at 420 × 220 CSS px above a 30 px caption. */
+/**
+ * Specimens: each a dark shell holding one or more crops of a real capture (2x px boxes x, y, w, h), every
+ * crop scaled to the shell's inner width. The notebook pairs its plotting cell with the chart it drew.
+ */
 const SPECS = [
-  { url: '/product/preview-pdf-dark.webp', x: 740, y: 520, tag: 'PDF', note: '可缩放 · 可选文字' },
-  { url: '/product/preview-notebook-dark.webp', x: 640, y: 960, tag: 'ipynb', note: '预览 / 源码' },
-  { url: '/product/preview-font-dark.webp', x: 590, y: 262, tag: 'WOFF2', note: '样张与字形' },
+  { url: '/product/preview-pdf-dark.webp', crops: [[760, 455, 1000, 525]], tag: 'PDF', note: '可缩放 · 可选文字' },
+  { url: '/product/preview-notebook-dark.webp', crops: [[700, 1090, 840, 100], [720, 1236, 1323, 516]], tag: 'ipynb', note: '预览 / 源码' },
+  { url: '/product/preview-font-dark.webp', crops: [[590, 262, 840, 441]], tag: 'WOFF2', note: '样张与字形' },
 ] as const;
-const CARD = { w: 420, h: 250, srcW: 2828, srcH: 1764 } as const;
+const CARD = { w: 420, h: 250, srcW: 2828, srcH: 1764, inner: 400 } as const;
 const CARD_W = 0.76;   // m
 const CARD_D = 3.2;    // distance in front of the hold camera
 
@@ -50,8 +53,12 @@ function cardEl(i: number): HTMLElement {
   const s = SPECS[i]!;
   const el = document.createElement('div');
   el.className = 'fi-card';
+  const tiles = s.crops.map(([x, y, w, h]) => {
+    const k = CARD.inner / w;
+    return `<i style="height:${(h * k).toFixed(1)}px;background-image:url(${s.url});background-size:${CARD.srcW * k}px ${CARD.srcH * k}px;background-position:${-x * k}px ${-y * k}px"></i>`;
+  }).join('');
   el.innerHTML = /* html */`
-    <div class="fi-card-img" style="background-image:url(${s.url});background-size:${CARD.srcW / 2}px ${CARD.srcH / 2}px;background-position:${-s.x / 2}px ${-s.y / 2}px"></div>
+    <div class="fi-card-img">${tiles}</div>
     <p class="fi-card-cap"><b>${s.tag}</b><span>${s.note}</span></p>`;
   return el;
 }
