@@ -121,12 +121,13 @@ const create: ChapterFactory = ctx => {
   T.band('.mm-spec', 0.18, 0.95, { y: 10 });
   T.band('.mm-hint', 0.24, 0.9, { y: 0 });
   const beats: [number, number][] = [[0.14, 0.46], [0.42, 0.7], [0.66, 0.97]];
+  // the row in focus lights its marker (--on); unselected rows only let the marker recede, never the body text
   T.q('.mm-row').forEach((row, i) => {
     const [a, b] = beats[i]!;
     T.add(gsap.timeline()
-      .fromTo(row, { opacity: 0.34 }, { opacity: 1, duration: 0.15, ease: 'none' })
-      .to(row, { opacity: 1, duration: 0.7 })
-      .to(row, { opacity: i === 2 ? 1 : 0.34, duration: 0.15, ease: 'none' }), a, b);
+      .fromTo(row, { '--on': 0 }, { '--on': 1, duration: 0.15, ease: 'none' })
+      .to(row, { '--on': 1, duration: 0.7 })
+      .to(row, { '--on': i === 2 ? 1 : 0, duration: 0.15, ease: 'none' }), a, b);
   });
 
   const layout = (v: Viewport) => {

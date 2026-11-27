@@ -39,7 +39,25 @@
   width: min(440px, 40vw);
   border-top: 1px solid rgb(180 240 238 / 0.24);
 }
+/* a fixed dark scrim behind the whole left column (heading + spec table), so the small mono markers and body
+ * text keep ≥ 4.5:1 over the teal reflections; it lives on .mm-head (painted first) so it sits under both.
+ * WebGL mode only: the static fallback lays these blocks out as a normal document. */
+html:not(.static) [data-chapter='memory'] .mm-head::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -48px;
+  left: calc(-1 * var(--pad));
+  width: calc(100% + var(--pad) + 180px);
+  height: 640px;
+  background: linear-gradient(90deg, rgb(2 16 18 / 0.78) 0%, rgb(2 16 18 / 0.7) 55%, rgb(2 16 18 / 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 64px, #000 calc(100% - 72px), transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 64px, #000 calc(100% - 72px), transparent);
+  pointer-events: none;
+}
+/* --on (0..1) is driven by the chapter per beat: only the marker of an unselected row recedes, the body never dims */
 [data-chapter='memory'] .mm-row {
+  --on: 0;
   display: grid;
   grid-template-columns: 112px 1fr;
   gap: 16px;
@@ -50,6 +68,7 @@
   font: 500 11.5px/1.6 var(--mono);
   letter-spacing: 0.06em;
   color: #9fe9e6;
+  opacity: calc(0.72 + 0.28 * var(--on));
 }
 [data-chapter='memory'] .mm-row dd {
   font: 400 13.5px/1.75 var(--sc);
