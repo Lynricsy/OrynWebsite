@@ -79,7 +79,8 @@
   flex: 1;
   overflow: hidden;
   border: 1px solid rgb(239 107 94 / 0.35);
-  border-radius: 12px;
+  border-radius: var(--ui-r);
+  corner-shape: superellipse(1.6);
   background: rgb(23 29 34 / 0.6);
 }
 [data-chapter='memory'] .mm-card header {
@@ -91,14 +92,17 @@
   border-bottom: 1px solid rgb(239 107 94 / 0.2);
   background: rgb(16 22 27 / 0.4);
 }
+/* source chip: coral-tinted glass, superellipse, a small float shadow sized to the 26px chip */
 [data-chapter='memory'] .mm-chip {
+  --ui-glass: rgb(239 107 94 / 0.14);
+  --ui-glass-line: rgb(239 107 94 / 0.34);
+  --ui-glass-hi: rgb(255 200 190 / 0.18);
+  --ui-sh: 0 1px 3px rgb(0 0 0 / 0.3), 0 6px 14px -6px rgb(0 0 0 / 0.5);
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  border: 1px solid rgb(239 107 94 / 0.25);
-  background: rgb(239 107 94 / 0.1);
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
   color: #ef6b5e;
 }
 [data-chapter='memory'] .mm-chip svg {

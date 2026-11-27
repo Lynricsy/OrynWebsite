@@ -65,7 +65,7 @@ function buildPanels(layer: VitrineLayer) {
   const actBlocks = ACT_BLOCKS.map(b => col.appendChild(blockEl(ACTS.url, ACTS.w, ACTS.h, b)));
   const replies = document.createElement('div');
   replies.className = 'vw-replies vw-block';
-  replies.innerHTML = REPLIES.map((r, i) => `<button type="button" data-i="${i}">${r}</button>`).join('')
+  replies.innerHTML = REPLIES.map((r, i) => `<button type="button" class="ui-glass ui-btn" data-i="${i}">${r}</button>`).join('')
     + '<p class="vw-sent" role="status"><span class="vw-bubble"></span><span class="vw-tag">来自视图</span></p>';
   col.appendChild(replies);
   const formBlocks = FORM_BLOCKS.map(b => col.appendChild(blockEl(FORM.url, FORM.w, FORM.h, b, FORM_Y)));

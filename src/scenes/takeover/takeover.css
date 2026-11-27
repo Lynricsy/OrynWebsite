@@ -32,28 +32,29 @@
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
   pointer-events: none;
 }
+/* state bar: a warm dark-glass capsule; the lit state is a small gold pill floating inside it */
 [data-chapter='takeover'] .tk-states {
+  --ui-glass: rgb(18 12 4 / 0.5);
+  --ui-glass-line: rgb(255 241 207 / 0.22);
+  --ui-glass-hi: rgb(255 241 207 / 0.16);
   list-style: none;
   display: flex;
   gap: 2px;
   padding: 3px;
-  border: 1px solid rgb(255 241 207 / 0.22);
-  border-radius: 999px;
-  background: rgb(18 12 4 / 0.46);
-  backdrop-filter: blur(8px);
   font: 500 12.5px/1 var(--mono);
   letter-spacing: 0.04em;
 }
 [data-chapter='takeover'] .tk-states li {
   padding: 8px 14px;
   border-radius: 999px;
-  color: rgb(247 236 214 / 0.62);
-  transition: background-color 0.35s, color 0.35s;
+  color: rgb(247 236 214 / 0.66);
+  transition: background-color 0.35s, color 0.35s, box-shadow 0.35s;
   white-space: nowrap;
 }
 [data-chapter='takeover'] .tk-states li.is-on {
   color: #1c1306;
   background: var(--gold);
+  box-shadow: 0 2px 8px -2px rgb(30 14 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.45);
 }
 [data-chapter='takeover'] .tk-states li.is-on[data-s='user'],
 [data-chapter='takeover'] .tk-states li.is-on[data-s='ask'] {
@@ -162,7 +163,8 @@
   padding: 0 10px 0 14px;
   background: #171d22;
   border: 1px solid #232a2f;
-  border-radius: 8px;
+  border-radius: var(--ui-r-sm);
+  corner-shape: superellipse(1.6);
 }
 [data-chapter='takeover'] .tk-desk[data-state='agent'] [data-for='agent'],
 [data-chapter='takeover'] .tk-desk[data-state='user'] [data-for='user'],
@@ -213,21 +215,21 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* desk actions: dark-glass buttons (teal glass for the primary), Oryn's superellipse corner and float shadow */
 [data-chapter='takeover'] .tk-btn {
+  --ui-glass: rgb(15 21 25 / 0.82);
+  --ui-glass-line: rgb(255 255 255 / 0.12);
+  --ui-glass-hi: rgb(255 255 255 / 0.08);
   pointer-events: auto;
-  cursor: pointer;
   flex: none;
-  display: inline-flex;
-  align-items: center;
   gap: 6px;
+  min-height: 0;
   height: 30px;
   padding: 0 13px;
-  border-radius: 7px;
-  border: 1px solid #2b3338;
-  background: #0f1519;
+  border-radius: var(--ui-r-sm);
   color: #e9edf0;
   font: 500 13.5px/1 var(--sc);
-  transition: filter 0.2s, transform 0.2s;
+  letter-spacing: 0.02em;
 }
 [data-chapter='takeover'] .tk-btn svg {
   width: 13px;
@@ -239,15 +241,22 @@
   stroke-linecap: round;
 }
 [data-chapter='takeover'] .tk-btn.is-primary {
-  background: #5ec2d4;
-  border-color: transparent;
+  --ui-glass: color-mix(in oklab, #5ec2d4 92%, transparent);
+  --ui-glass-line: rgb(200 245 252 / 0.4);
+  --ui-glass-hi: rgb(255 255 255 / 0.4);
   color: #06161a;
 }
-[data-chapter='takeover'] .tk-btn:hover {
-  filter: brightness(1.12);
+[data-chapter='takeover'] .tk-btn.is-primary:hover {
+  --ui-glass: color-mix(in oklab, #74d0e0 94%, transparent);
+}
+[data-chapter='takeover'] .tk-btn:not(.is-primary):hover {
+  --ui-glass: rgb(30 38 44 / 0.86);
 }
 [data-chapter='takeover'] .tk-btn[data-act='take'] {
-  box-shadow: 0 0 0 3px rgb(94 194 212 / 0.22);
+  box-shadow: 0 0 0 3px rgb(94 194 212 / 0.22), var(--ui-sh), inset 0 1px 0 var(--ui-glass-hi);
+}
+[data-chapter='takeover'] .tk-btn[data-act='take']:hover {
+  box-shadow: 0 0 0 3px rgb(94 194 212 / 0.3), var(--ui-sh-lift), inset 0 1px 0 var(--ui-glass-hi);
 }
 
 [data-chapter='takeover'] .tk-stage {
@@ -275,19 +284,20 @@
   height: 76px;
   background-position: -176px -806px;
 }
+/* "Agent 正在操作" floats over the remote screen as a dark-glass capsule */
 [data-chapter='takeover'] .tk-pill {
+  --ui-glass: rgb(23 29 34 / 0.66);
+  --ui-glass-line: rgb(255 255 255 / 0.14);
+  --ui-glass-hi: rgb(255 255 255 / 0.1);
   position: absolute;
   top: 18px;
   left: 18px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgb(23 29 34 / 0.88);
-  color: #9aa4ab;
+  padding: 5px 10px;
+  color: #c3cbd1;
   font: 500 11.5px/1 var(--sc);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
   transition: opacity 0.3s;
 }
 [data-chapter='takeover'] .tk-pill svg {

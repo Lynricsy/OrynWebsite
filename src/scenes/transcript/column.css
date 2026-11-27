@@ -221,26 +221,30 @@
 }
 :is([data-chapter='transcript'], [data-chapter='selection']) .tv-badge {
   font-size: 11.5px;
-  padding: 1px 6px;
+  padding: 1px 7px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 7px;
+  corner-shape: superellipse(1.6);
   color: var(--muted);
 }
 :is([data-chapter='transcript'], [data-chapter='selection']) .tv-viewswitch {
   display: flex;
   padding: 2px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 9px;
+  corner-shape: superellipse(1.6);
   font-size: 11.5px;
   color: var(--muted);
 }
 :is([data-chapter='transcript'], [data-chapter='selection']) .tv-viewswitch span {
-  padding: 2px 6px;
-  border-radius: 6px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  corner-shape: superellipse(1.6);
 }
 :is([data-chapter='transcript'], [data-chapter='selection']) .tv-viewswitch .on {
-  background: var(--inset);
+  background: var(--panel);
   color: var(--text);
+  box-shadow: 0 0 0 1px var(--line), 0 2px 5px -2px rgb(17 22 26 / 0.18);
 }
 :is([data-chapter='transcript'], [data-chapter='selection']) .tv-well {
   margin: 0;
@@ -372,17 +376,16 @@
   opacity: calc(1 - var(--rw, 0));
 }
 
-/* composer, at its captured place under the conversation */
+/* composer, at its captured place under the conversation: a light-glass slab floating over the column */
 :is([data-chapter='transcript'], [data-chapter='selection']) .tr-composer {
+  --ui-glass: oklch(0.985 0.004 235 / 0.86);
+  --ui-glass-line: var(--line);
   position: absolute;
   left: 21.5px;
   top: 741.5px;
   width: 656.5px;
   height: 127.5px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: oklch(0.972 0.005 235);
-  box-shadow: 0 8px 24px -16px rgb(17 22 26 / 0.35);
+  border-radius: var(--ui-r-lg);
   font-family: var(--o-sans);
 }
 :is([data-chapter='transcript'], [data-chapter='selection']) .tr-input {
@@ -466,8 +469,10 @@
   width: 32px;
   height: 32px;
   border-radius: 12px;
+  corner-shape: superellipse(1.6);
   background: oklch(0.66 0.08 205);
   color: #fff;
+  box-shadow: 0 2px 6px -1px oklch(0.53 0.105 205 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.3);
 }
 :is([data-chapter='transcript'], [data-chapter='selection']) .tr-status {
   display: flex;
@@ -503,18 +508,18 @@
 :is([data-chapter='transcript'], [data-chapter='selection']) .tr-cache .arc {
   stroke: var(--good);
 }
+/* rewind toast: a dark-glass strip; its undo is a small glass button */
 :is([data-chapter='transcript'], [data-chapter='selection']) .tr-toast {
+  --ui-glass: oklch(0.24 0.015 235 / 0.88);
+  --ui-fg: oklch(0.985 0.003 235);
   position: absolute;
   left: 50%;
   top: 690px;
-  translate: -50% 0;
   display: flex;
   gap: 14px;
   align-items: center;
-  padding: 8px 10px 8px 14px;
-  border-radius: 10px;
-  background: oklch(0.24 0.015 235);
-  color: oklch(0.985 0.003 235);
+  padding: 6px 6px 6px 14px;
+  border-radius: var(--ui-r);
   font-family: var(--o-sans);
   font-size: 13px;
   white-space: nowrap;
@@ -523,8 +528,13 @@
   transition: opacity 0.3s, translate 0.3s;
 }
 :is([data-chapter='transcript'], [data-chapter='selection']) .tr-toast b {
+  padding: 4px 10px;
+  border-radius: var(--ui-r-sm);
+  corner-shape: superellipse(1.6);
   font-weight: 600;
-  color: oklch(0.78 0.105 205);
+  color: oklch(0.82 0.1 205);
+  background: var(--ui-hover);
+  box-shadow: inset 0 0 0 1px var(--ui-glass-line), inset 0 1px 0 var(--ui-glass-hi);
 }
 :is([data-chapter='transcript'], [data-chapter='selection']) .rewound .tr-toast {
   opacity: 1;

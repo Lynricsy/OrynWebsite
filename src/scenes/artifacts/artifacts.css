@@ -102,51 +102,58 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 9px;
+  border-radius: 12px;
+  corner-shape: superellipse(1.6);
   font-size: 24px;
   color: oklch(0.82 0.1 205);
   background: oklch(0.3 0.05 205);
 }
+/* 「选定此方案」: dark-glass button, sized for the 2x panel */
 [data-chapter='artifacts'] .ar-pick {
+  --ui-glass: oklch(0.24 0.013 235 / 0.78);
+  --ui-glass-line: oklch(0.42 0.014 235 / 0.9);
+  --ui-sh: 0 3px 8px rgb(0 0 0 / 0.22), 0 18px 40px -12px rgb(0 0 0 / 0.5);
+  --ui-sh-lift: 0 6px 14px rgb(0 0 0 / 0.26), 0 28px 56px -16px rgb(0 0 0 / 0.6);
   margin-left: auto;
+  min-height: 0;
+  padding: 9px 20px;
+  border-radius: 20px;
   font: inherit;
   font-size: 24px;
-  padding: 8px 18px;
-  border-radius: 12px;
-  border: 1.5px solid oklch(0.36 0.014 235);
-  background: oklch(0.225 0.013 235);
-  color: #e3e0d9;
-  cursor: pointer;
-  transition: transform 0.15s, border-color 0.15s;
+  letter-spacing: 0.02em;
+  color: #ece9e2;
 }
 [data-chapter='artifacts'] .ar-var.live .ar-pick:hover {
-  transform: translateY(-3px);
-  border-color: oklch(0.78 0.105 205);
+  --ui-glass-line: oklch(0.78 0.105 205);
+  translate: 0 -2px;
 }
 [data-chapter='artifacts'] .ar-var-img {
   height: 410px;
   margin: 0;
   filter: brightness(0.93);
 }
+/* status tags floating over the variant: glass chips */
 [data-chapter='artifacts'] .ar-alt,
 [data-chapter='artifacts'] .ar-chosen {
+  --ui-sh: 0 3px 8px rgb(0 0 0 / 0.22), 0 18px 40px -12px rgb(0 0 0 / 0.5);
   position: absolute;
   right: 18px;
   bottom: 16px;
-  padding: 6px 14px;
-  border-radius: 9px;
+  padding: 6px 16px;
+  border-radius: 18px;
   font-size: 24px;
   opacity: 0;
   transition: opacity 0.5s;
 }
 [data-chapter='artifacts'] .ar-alt {
-  background: rgb(15 20 24 / 0.9);
-  border: 1.5px solid oklch(0.36 0.014 235);
-  color: oklch(0.74 0.012 235);
+  --ui-glass: rgb(15 20 24 / 0.72);
+  --ui-glass-line: oklch(0.42 0.014 235 / 0.9);
+  color: oklch(0.8 0.012 235);
 }
 [data-chapter='artifacts'] .ar-chosen {
-  background: oklch(0.3 0.05 205);
-  color: oklch(0.88 0.08 205);
+  --ui-glass: oklch(0.3 0.05 205 / 0.82);
+  --ui-glass-line: oklch(0.6 0.08 205 / 0.6);
+  color: oklch(0.9 0.08 205);
 }
 [data-chapter='artifacts'] .ar-var.lost {
   filter: saturate(0.4) brightness(0.7);
@@ -190,7 +197,8 @@
   gap: 14px;
   height: 86px;
   padding: 0 12px 0 8px;
-  border-radius: 10px;
+  border-radius: 14px;
+  corner-shape: superellipse(1.6);
   font-size: 17px;
 }
 [data-chapter='artifacts'] .ar-ver.cur {
@@ -215,6 +223,17 @@
 [data-chapter='artifacts'] .ar-ver span {
   color: oklch(0.82 0.1 205);
   font-size: 15px;
+}
+/* 「恢复」: a small dark-glass button on the history rows */
+[data-chapter='artifacts'] .ar-ver .ui-btn {
+  --ui-glass: oklch(0.24 0.013 235 / 0.8);
+  --ui-glass-line: oklch(0.42 0.014 235 / 0.8);
+  --ui-glass-hi: rgb(255 255 255 / 0.08);
+  min-height: 0;
+  padding: 5px 13px;
+  border-radius: var(--ui-r-sm);
+  font-family: inherit;
+  letter-spacing: 0.02em;
 }
 [data-chapter='artifacts'] .ar-ver time {
   margin-left: auto;

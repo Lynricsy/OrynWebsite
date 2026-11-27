@@ -144,36 +144,45 @@
   padding: 0 17px;
   font-family: 'Mona Sans Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
 }
+/* quick replies: dark-glass buttons on the dark panel; the first (default) reply is a light-glass one */
 [data-chapter='views'] .vw-replies button {
+  --ui-glass: oklch(0.21 0.012 235 / 0.82);
+  --ui-glass-line: oklch(0.36 0.012 235 / 0.8);
+  --ui-glass-hi: rgb(255 255 255 / 0.08);
+  --ui-fg: oklch(0.94 0.006 235);
+  min-height: 0;
+  padding: 7px 13px;
+  border-radius: var(--ui-r-sm);
   font: inherit;
   font-size: 13.5px;
-  padding: 7px 12px;
-  border-radius: 8px;
-  border: 1px solid oklch(0.28 0.012 235);
-  background: oklch(0.195 0.012 235);
-  color: oklch(0.94 0.006 235);
-  cursor: pointer;
-  transition: transform 0.15s, border-color 0.15s, opacity 0.2s;
+  letter-spacing: 0;
+  gap: 5px;
+  transition: translate 0.25s var(--ui-ease), scale 0.15s var(--ui-ease), box-shadow 0.25s var(--ui-ease), opacity 0.2s;
 }
 [data-chapter='views'] .vw-replies button:first-child {
-  background: oklch(0.92 0.006 235);
-  border-color: transparent;
-  color: oklch(0.21 0.015 235);
+  --ui-glass: oklch(0.92 0.006 235 / 0.94);
+  --ui-glass-line: rgb(255 255 255 / 0.4);
+  --ui-glass-hi: rgb(255 255 255 / 0.7);
+  --ui-fg: oklch(0.21 0.015 235);
 }
 [data-chapter='views'] .vw-replies.live:not(.locked) button:hover {
-  transform: translateY(-2px);
-  border-color: oklch(0.78 0.105 205);
+  --ui-glass-line: oklch(0.78 0.105 205);
 }
 [data-chapter='views'] .vw-replies.locked button {
   cursor: default;
   opacity: 0.38;
+  translate: 0;
+  scale: 1;
+  box-shadow: var(--ui-sh), inset 0 1px 0 var(--ui-glass-hi);
 }
 [data-chapter='views'] .vw-replies.locked button.chosen {
   opacity: 1;
-  box-shadow: 0 0 0 1.5px oklch(0.78 0.105 205);
+  box-shadow: 0 0 0 1.5px oklch(0.78 0.105 205), var(--ui-sh), inset 0 1px 0 var(--ui-glass-hi);
 }
-[data-chapter='views'] .vw-replies.locked button.chosen::before {
-  content: '✓ ';
+/* ::before is the glass layer; the check rides on ::after, ordered first in the flex row */
+[data-chapter='views'] .vw-replies.locked button.chosen::after {
+  content: '✓';
+  order: -1;
 }
 [data-chapter='views'] .vw-sent {
   margin-left: auto;
@@ -204,8 +213,9 @@
 }
 [data-chapter='views'] .vw-tag {
   font-size: 11px;
-  padding: 2px 6px;
-  border-radius: 5px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  corner-shape: superellipse(1.6);
   color: oklch(0.82 0.08 205);
   border: 1px solid oklch(0.45 0.06 205);
 }

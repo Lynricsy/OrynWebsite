@@ -46,12 +46,33 @@
   gap: 14px;
   padding: 8px 0 8px 12px;
   border-bottom: 1px solid rgb(255 241 207 / 0.1);
-  transition: background-color 0.3s;
 }
-[data-chapter='files'] .fi-row[data-k] {
+/* hoverable rows carry the glass syntax but stay clear (no blur, no edge) until lit: then they float as a warm-glass strip */
+[data-chapter='files'] .fi-row.ui-glass {
+  --ui-glass: transparent;
+  --ui-glass-line: transparent;
+  --ui-glass-hi: transparent;
+  --ui-blur: none;
+  border-radius: 0;
+  border-width: 0 0 1px;
+  border-color: rgb(255 241 207 / 0.1);
+  box-shadow: none;
   cursor: default;
+  transition: box-shadow 0.3s, translate 0.3s var(--ui-ease);
 }
-[data-chapter='files'] .fi-row::before {
+[data-chapter='files'] .fi-row.ui-glass.on {
+  --ui-glass: rgb(34 28 20 / 0.62);
+  --ui-glass-line: rgb(255 241 207 / 0.24);
+  --ui-glass-hi: rgb(255 241 207 / 0.14);
+  --ui-blur: blur(18px) saturate(1.5);
+  border-radius: var(--ui-r-sm);
+  border-width: 1px;
+  border-color: var(--ui-glass-line);
+  box-shadow: var(--ui-sh), inset 0 1px 0 var(--ui-glass-hi);
+  translate: 0 -1px;
+}
+/* the gold tick rides on ::after (::before is the glass layer) */
+[data-chapter='files'] .fi-row::after {
   content: '';
   position: absolute;
   left: 0;
@@ -77,11 +98,9 @@
   color: rgb(232 228 220 / 0.66);
   transition: color 0.3s;
 }
-[data-chapter='files'] .fi-row.on {
-  background: linear-gradient(90deg, rgb(255 241 207 / 0.07), transparent 80%);
-}
-[data-chapter='files'] .fi-row.on::before {
+[data-chapter='files'] .fi-row.on::after {
   opacity: 0.9;
+  left: 4px;
 }
 [data-chapter='files'] .fi-row.on dt {
   color: var(--fi-gold);
@@ -106,15 +125,20 @@
 [data-chapter='files'].is-live .fi-drag {
   visibility: visible;
 }
+/* drag hint: a dark-glass pill under the model */
 [data-chapter='files'] .fi-hint {
+  --ui-glass: rgb(24 20 14 / 0.5);
+  --ui-glass-line: rgb(255 241 207 / 0.2);
+  --ui-glass-hi: rgb(255 241 207 / 0.12);
   position: absolute;
   left: 0;
   top: 0;
+  padding: 7px 14px;
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.06em;
   white-space: nowrap;
-  color: rgb(255 241 207 / 0.62);
+  color: rgb(255 241 207 / 0.86);
 }
 
 /* specimens: 2x crops of the real previews, S form (1px corona edge) */

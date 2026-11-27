@@ -55,10 +55,10 @@ function variantEl(i: number): HTMLElement {
   const el = document.createElement('div');
   el.className = 'ar-var';
   el.innerHTML = /* html */`
-    <div class="ar-var-h"><b>${v.key}</b><span>${v.name}</span><button type="button" class="ar-pick" data-i="${i}">选定此方案</button></div>
+    <div class="ar-var-h"><b>${v.key}</b><span>${v.name}</span><button type="button" class="ar-pick ui-glass ui-btn" data-i="${i}">选定此方案</button></div>
     <div class="ar-var-img" style="${crop(v.x, v.y, 640, 640)}"></div>
-    <span class="ar-alt">备选方案</span>
-    <span class="ar-chosen">已选定</span>`;
+    <span class="ar-alt ui-glass">备选方案</span>
+    <span class="ar-chosen ui-glass">已选定</span>`;
   return el;
 }
 
@@ -135,7 +135,7 @@ const create: ChapterFactory = ctx => {
   const verEl = document.createElement('div');
   verEl.className = 'ar-vers';
   verEl.innerHTML = `<p class="ar-vers-h">版本历史<span>按 agent 回合折叠</span></p>` + VERSIONS.map(([n, tag, t], i) =>
-    `<p class="ar-ver${i === 0 ? ' cur' : ''}"><i class="ar-thumb"></i><b>${n}</b><span>${tag}</span><time>${t}</time></p>`).join('') +
+    `<p class="ar-ver${i === 0 ? ' cur' : ''}"><i class="ar-thumb"></i><b>${n}</b><span${i === 0 ? '' : ' class="ui-glass ui-btn"'}>${tag}</span><time>${t}</time></p>`).join('') +
     `<p class="ar-vers-f">删除进「最近删除」· 保留 30 天</p>`;
   const thumbs = [...verEl.querySelectorAll<HTMLElement>('.ar-thumb')];
   let thumbsOf = -1;

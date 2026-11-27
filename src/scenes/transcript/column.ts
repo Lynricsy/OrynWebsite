@@ -81,7 +81,7 @@ export const COLUMN_HTML = /* html */`
     <div class="tr-think-body"><span class="tr-think-text"></span></div>
   </div>
   <div class="tr-reply">${REPLY_HTML}</div>
-  <div class="tr-composer">
+  <div class="tr-composer ui-glass ui-light">
     <div class="tr-input"><span class="tr-ph">引导正在进行的回合…</span><span class="tr-msg">${USER_MSG}</span></div>
     <div class="tr-tools">
       <span class="tr-ic">${ICON_CLIP}</span><i class="tr-sep"></i><span class="tr-ic">${ICON_LIST}</span><span class="tr-ic">${ICON_TARGET}</span><span class="tr-ic">${ICON_BOLT}</span><span class="tr-ic">${ICON_PLAY}</span><span class="tr-ic">${ICON_CLOCK}</span><span class="tr-ic">${ICON_PAUSE}</span>
@@ -93,7 +93,7 @@ export const COLUMN_HTML = /* html */`
       <span>$0.39</span><span>78 tok/s</span>
     </div>
   </div>
-  <div class="tr-toast" role="status"><span>已回退，原文已放回输入框</span><b>撤销</b></div>
+  <div class="tr-toast ui-glass" role="status"><span>已回退，原文已放回输入框</span><b>撤销</b></div>
 </div>`;
 
 export const CACHE_TTL = 300;

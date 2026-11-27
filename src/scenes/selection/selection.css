@@ -114,23 +114,25 @@
   gap: 10px;
   margin-bottom: 12px;
 }
+/* keycaps: light glass, a faint lower lip so they still read as keys */
 [data-chapter='selection'] kbd {
+  --ui-glass: rgb(252 252 251 / 0.72);
   display: inline-grid;
   place-items: center;
   min-width: 58px;
   height: 40px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--ui-r-sm);
   font-family: var(--mono);
   font-size: 15px;
   color: #2a3136;
-  background: linear-gradient(#ffffff, #eef1f3);
-  box-shadow: 0 0 0 1px rgb(17 22 26 / 0.12), 0 3px 0 rgb(17 22 26 / 0.12), 0 10px 18px -12px rgb(17 22 26 / 0.5);
-  transition: transform 0.08s, box-shadow 0.08s;
+  box-shadow: var(--ui-sh), inset 0 1px 0 var(--ui-glass-hi), inset 0 -2px 0 rgb(17 22 26 / 0.06);
+  transition: translate 0.08s, box-shadow 0.08s;
 }
 [data-chapter='selection'] kbd.down {
-  transform: translateY(2px);
-  box-shadow: 0 0 0 1px rgb(47 127 140 / 0.5), 0 1px 0 rgb(17 22 26 / 0.12);
+  --ui-glass-line: rgb(47 127 140 / 0.5);
+  translate: 0 2px;
+  box-shadow: 0 1px 3px rgb(40 30 20 / 0.1), inset 0 1px 0 var(--ui-glass-hi);
   color: var(--teal);
 }
 
@@ -148,23 +150,23 @@
 }
 [data-chapter='selection'] .se-try kbd {
   min-width: 0;
-  height: 20px;
-  padding: 0 6px;
+  height: 22px;
+  padding: 0 7px;
   font-size: 11px;
-  border-radius: 4px;
+  border-radius: 7px;
 }
 [data-chapter='selection'] .se-undo {
   display: none;
+  min-height: 28px;
   margin-left: 12px;
+  padding: 0 12px;
   font: inherit;
-  color: var(--teal);
-  background: none;
-  border: 0;
-  border-bottom: 1px solid currentColor;
-  cursor: pointer;
+  letter-spacing: 0.04em;
+  color: #1f5f69;
+  vertical-align: middle;
 }
 [data-chapter='selection'] .se-try.rw .se-undo {
-  display: inline;
+  display: inline-flex;
 }
 [data-chapter='selection']:not(.is-live) .se-try {
   visibility: hidden;
@@ -181,13 +183,11 @@
   color: oklch(0.21 0.015 235);
 }
 [data-chapter='selection'] .se-menu {
+  --ui-glass: oklch(0.992 0.003 235 / 0.8);
   display: flex;
   gap: 2px;
   padding: 4px;
-  border-radius: 12px;
-  background: oklch(0.992 0.003 235 / 0.94);
-  box-shadow: 0 0 0 1px oklch(0.905 0.008 235), 0 12px 28px -14px rgb(17 22 26 / 0.45);
-  backdrop-filter: blur(10px);
+  border-radius: var(--ui-r);
 }
 [data-chapter='selection'] .se-menu button {
   font: inherit;
@@ -195,20 +195,21 @@
   color: inherit;
   background: none;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--ui-r-sm);
+  corner-shape: superellipse(1.6);
   padding: 6px 10px;
   cursor: pointer;
+  transition: background-color 0.15s;
 }
 [data-chapter='selection'] .se-menu button:hover,
 [data-chapter='selection'] .se-menu.pressing .se-act-explain {
-  background: oklch(0.935 0.008 235);
+  background: rgb(17 22 26 / 0.07);
 }
 [data-chapter='selection'] .se-card {
+  --ui-glass: oklch(0.992 0.003 235 / 0.84);
   width: 460px;
   padding: 13px 16px 12px;
-  border-radius: 16px;
-  background: oklch(0.992 0.003 235 / 0.97);
-  box-shadow: 0 0 0 1px oklch(0.905 0.008 235), 0 24px 48px -22px rgb(17 22 26 / 0.5);
+  border-radius: var(--ui-r-lg);
   font-size: 14.5px;
   line-height: 1.7;
 }
@@ -239,18 +240,22 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 6px 6px 6px 12px;
-  border-radius: 10px;
+  padding: 5px 5px 5px 12px;
+  border-radius: var(--ui-r);
+  corner-shape: superellipse(1.6);
   border: 1px solid oklch(0.905 0.008 235);
+  background: rgb(255 255 255 / 0.5);
   font-size: 13.5px;
-  color: oklch(0.49 0.012 235);
+  color: oklch(0.45 0.012 235);
 }
 [data-chapter='selection'] .se-card-copy {
-  padding: 2px 10px;
-  border-radius: 7px;
+  min-height: 28px;
+  padding: 0 11px;
+  border-radius: var(--ui-r-sm);
+  font-family: inherit;
   font-size: 13px;
-  color: oklch(0.42 0.015 235);
-  background: oklch(0.955 0.005 235);
+  letter-spacing: 0;
+  color: oklch(0.36 0.015 235);
 }
 
 /* the reply on the canvas becomes selectable while the chapter is live */

@@ -80,6 +80,7 @@
   width: 66px;
   height: 66px;
   border-radius: 14px;
+  corner-shape: superellipse(1.6);
   display: grid;
   place-items: center;
   font: 600 38px/1 var(--sans);
