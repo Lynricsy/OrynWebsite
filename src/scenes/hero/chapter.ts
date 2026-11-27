@@ -87,7 +87,11 @@ const create: ChapterFactory = ctx => {
   const brand = ctx.chrome.nav.querySelector<HTMLElement>('.brand');
 
   // scroll-scrubbed: furniture leaves as the lift-off begins (outer wrappers only; the opening owns the inner ones)
-  T.add(gsap.fromTo(q('.hero-copy'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 30, ease: 'power1.in' }), 0.008, 0.06);
+  T.add(gsap.fromTo(q('.hero-copy-main'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 30, ease: 'power1.in' }), 0.008, 0.06);
+  // the product category stays through the lift-off (brand + landscape alone don't say what this is), growing a
+  // little once it stands alone, then rises away
+  T.add(gsap.fromTo(q('.hero-cat'), { '--cat-k': 0 }, { '--cat-k': 1, ease: 'power1.inOut' }), 0.02, 0.08);
+  T.add(gsap.fromTo(q('.hero-cat'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -18, ease: 'power1.in' }), 0.16, 0.21);
   T.add(gsap.fromTo(q('.hero-breadth'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 24, ease: 'power1.in' }), 0.004, 0.05);
   T.add(gsap.fromTo(q('.hero-skip'), { autoAlpha: 1 }, { autoAlpha: 0 }), 0, 0.02);
   T.add(gsap.fromTo(sec.querySelectorAll('.hero-dist'), { autoAlpha: 0 }, { autoAlpha: 1 }), 0.02, 0.06);
@@ -171,14 +175,19 @@ const create: ChapterFactory = ctx => {
       const k = flyK(u);
       const x = lerp(START.x, GATE_POSE.x, k);
       const z = lerp(START.z, GATE_POSE.z, k);
-      camera.fov = 30 - 1.2 * (1 - ss(0, 2.6, it));
+      // portrait screens: widen, tilt down and yaw toward the sun so eclipse + slab sit centred with room below
+      // the horizon for the copy; eased out during the lift so the glide still lands on the overview's pose
+      const nar = ss(1.0, 0.6, vp.width / vp.height) * (1 - ss(LIFT, 0.35, u));
+      camera.fov = 30 + 12 * nar - 1.2 * (1 - ss(0, 2.6, it));
       camera.updateProjectionMatrix();
       // aim at the slab (pitch rising a little as we lift), then hand over to the overview's opening look target
-      const pitch = (1.9 + 1.6 * ss(LIFT, 0.5, u)) * DEG;
-      const ay = EYE + Math.tan(pitch) * Math.hypot(SLAB.x - x, SLAB.z - z);
+      const pitch = (1.9 + 1.6 * ss(LIFT, 0.5, u) - 6.3 * nar) * DEG;
+      const reach = Math.hypot(SLAB.x - x, SLAB.z - z);
+      const ay = EYE + Math.tan(pitch) * reach;
+      const ax = SLAB.x - Math.tan(1.5 * DEG) * reach * nar;
       const land = ss(0.7, 1, u);
       camera.position.set(x, flyY(u), z);
-      camera.lookAt(lerp(SLAB.x, GATE_POSE.lookX, land), lerp(ay, GATE_POSE.lookY, land), lerp(SLAB.z, GATE_POSE.lookZ, land));
+      camera.lookAt(lerp(ax, GATE_POSE.lookX, land), lerp(ay, GATE_POSE.lookY, land), lerp(SLAB.z, GATE_POSE.lookZ, land));
       camera.updateMatrixWorld();
 
       /* light */
@@ -200,7 +209,7 @@ const create: ChapterFactory = ctx => {
         }
         const [sl] = project(SLAB.x - SLAB.w / 2, 0, SLAB.z + SLAB.d / 2);
         const [sr] = project(SLAB.x + SLAB.w / 2, 0, SLAB.z + SLAB.d / 2);
-        const fs = clamp(vp.width * 0.18, 112, 262);
+        const fs = clamp(vp.width * 0.18, 84, 262);
         // the slab splits the wordmark: halves part, then the mark retreats into the header brand
         const part = ss(0.012, 0.1, u);
         const gap = fs * 0.075 + part * vp.width * 0.16;

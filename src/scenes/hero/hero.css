@@ -26,13 +26,22 @@
   bottom: max(64px, calc(100% - var(--hy) - 340px));
   width: min(600px, 88vw);
 }
+/* the category line outlives the rest of the copy during the lift-off; --cat-k (0..1) is scrubbed by the chapter on
+   .hero-cat (gsap owns that element's transform, so the growth lives on the inner wrapper) */
+[data-chapter='hero'] .hero-cat {
+  --cat-grow: 0.3;
+}
+[data-chapter='hero'] .hero-cat-in {
+  transform-origin: 0 50%;
+  scale: calc(1 + var(--cat-k, 0) * var(--cat-grow));
+}
 [data-chapter='hero'] .hero-kicker {
   font-family: var(--mono);
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(17 22 26 / 0.62);
+  color: rgb(17 22 26 / 0.74);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -155,13 +164,31 @@
 
 @media (max-width: 760px) {
   [data-chapter='hero'] .hero-copy {
-    top: auto;
     bottom: 96px;
+  }
+  [data-chapter='hero'] .hero-cat {
+    --cat-grow: 0;
+  }
+  /* one line, under the wordmark's reflection rather than across it */
+  [data-chapter='hero'] .hero-kicker {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    gap: 8px;
+  }
+  [data-chapter='hero'] .hero-kicker::before {
+    width: 16px;
   }
   [data-chapter='hero'] .hero-hud {
     bottom: 22px;
   }
   [data-chapter='hero'] .hero-breadth {
+    display: none;
+  }
+}
+/* portrait tablets: the right-hand note would sit on the CTAs; the copy already says it */
+@media (max-aspect-ratio: 4/5) {
+  :root:not(.static) [data-chapter='hero'] .hero-breadth {
     display: none;
   }
 }
