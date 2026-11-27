@@ -10,6 +10,8 @@ export function mountStatic(entries: readonly TimelineEntry[], textRoot: HTMLEle
     if ('transition' in def) continue;
     const section = document.createElement('section');
     section.className = 'chapter';
+    // 页头导航在静态模式下走普通锚点（动态模式由 boot.ts 的 data-goto 接管）
+    section.id = `ch-${def.id}`;
     section.dataset['chapter'] = def.id;
     section.dataset['state'] = 'ready';
     section.setAttribute('aria-label', def.title);
