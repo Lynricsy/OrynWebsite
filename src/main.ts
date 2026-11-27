@@ -5,8 +5,13 @@ import '@fontsource-variable/jetbrains-mono/wght.css';
 import './styles/base.css';
 import { timeline } from './chapters';
 import { boot } from './engine/boot';
+import { mountPalette } from './scenes/inbox/palette';
 
-void boot(timeline);
+void boot(timeline).then(() => {
+  // 静态降级不跑章节工厂：⌘K 面板的列表与筛选在这里挂上
+  const inbox = document.querySelector<HTMLElement>('.static [data-chapter="inbox"]');
+  if (inbox) mountPalette(inbox);
+});
 
 /*
  * ⌘K / Ctrl K：在任何章节都能唤起收件箱章的章节面板（碑林罗盘上也标着 ⌘K）。

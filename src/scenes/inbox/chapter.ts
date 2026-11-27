@@ -1,13 +1,11 @@
 import { Color, PerspectiveCamera, Vector3 } from 'three';
-import { timeline } from '../../chapters';
-import type { TimelineEntry } from '../../engine/director';
+import { mountPalette } from './palette';
 import { bump, easeOutCubic, ss } from '../../engine/math';
-import type { ChapterDef, ChapterFactory, Viewport } from '../../engine/types';
+import type { ChapterFactory, Viewport } from '../../engine/types';
 import { pinVitrine, project, readScale, setStyle } from '../assistant/g5-util';
 import { NightLake, type NightLook } from '../assistant/night-lake';
 import { ascentCamera, skyCamera } from '../assistant/night-path';
 import { SAY, SAY_REST, SPIN, WARM, topicDir } from '../mainline/orrery';
-import { STONES } from '../overview/roster';
 
 /** Constellation of the inbox: screen layout (NDC of the settled gaze) and status. */
 const STARS: ReadonlyArray<{ x: number; y: number; need: boolean }> = [
@@ -26,44 +24,6 @@ const TARGETS: readonly number[] = [64, 225, 268, 612];
 const ROWS: Readonly<Record<number, number>> = { 1: 165, 3: 331 };
 /** Gap between the desk's right edge and the dots / leader ends (desk px). */
 const EDGE = 16;
-
-/** Chapter grouping + feature-map numbers for the palette. */
-const GROUP: Record<string, string> = {
-  hero: '盐原', overview: '盐原',
-  workbench: '碑内', transcript: '碑内', selection: '碑内', views: '碑内', artifacts: '碑内', files: '碑内',
-  takeover: '金与镜', projects: '金与镜', memory: '金与镜',
-  orb: '晶与暴', sandbox: '晶与暴', boxes: '晶与暴', config: '晶与暴', security: '晶与暴',
-  assistant: '夜与轨道', mainline: '夜与轨道', inbox: '夜与轨道', clients: '夜与轨道', finale: '夜与轨道',
-};
-// 章节编号 = 碑林罗盘上的顺序（也是滚动顺序），与各章 kicker 一致
-const NUM: Record<string, number> = Object.fromEntries(STONES.map((s, i) => [s.id, i + 1]));
-const isChapter = (e: TimelineEntry): e is ChapterDef => !('transition' in e);
-
-function buildPalette(list: HTMLElement): HTMLAnchorElement[] {
-  // 章节离场会被卸载、回来时重建：先清空，避免列表越叠越多
-  list.replaceChildren();
-  const items: HTMLAnchorElement[] = [];
-  let group = '';
-  for (const def of timeline.filter(isChapter)) {
-    const g = GROUP[def.id] ?? '其它';
-    if (g !== group) {
-      group = g;
-      const h = document.createElement('h4');
-      h.textContent = g;
-      list.appendChild(h);
-    }
-    const a = document.createElement('a');
-    a.href = `#ch-${def.id}`;
-    a.dataset['goto'] = `${def.id}:${def.id === 'hero' ? 0 : 0.5}`;
-    a.dataset['q'] = `${def.title} ${def.id}`.toLowerCase();
-    const n = NUM[def.id];
-    a.innerHTML = `<i>${n === undefined ? '◐' : String(n).padStart(2, '0')}</i><span></span><small>${def.id}</small>`;
-    a.querySelector('span')!.textContent = def.title;
-    list.appendChild(a);
-    items.push(a);
-  }
-  return items;
-}
 
 /** S18 · inbox: the "needs you" constellation, the /inbox triage desk, and ⌘K — which is also this site's chapter navigation. */
 const create: ChapterFactory = ctx => {
@@ -123,38 +83,8 @@ const create: ChapterFactory = ctx => {
   const local = new Vector3();
   const pt = { x: 0, y: 0, z: 0 };
 
-  /* palette */
-  const input = q<HTMLInputElement>('.ib-pal-in input');
-  const items = buildPalette(q<HTMLElement>('.ib-pal-list'));
-  /* 选中项始终是一个元素（或空），方向键只在当前可见项里移动；筛空时清选择，Enter 不跳 */
-  const visible = () => items.filter(a => !a.hidden);
-  let cur: HTMLAnchorElement | null = null;
-  const select = (a: HTMLAnchorElement | null) => {
-    cur = a;
-    for (const it of items) it.setAttribute('aria-selected', String(it === a));
-    a?.scrollIntoView({ block: 'nearest' });
-  };
-  input.value = '';
-  select(items.find(a => a.dataset['goto']?.startsWith('inbox:')) ?? items[0] ?? null);
-  const onInput = () => {
-    const s = input.value.trim().toLowerCase();
-    for (const a of items) a.hidden = !!s && !a.dataset['q']!.includes(s);
-    select(visible()[0] ?? null);
-  };
-  const step = (d: 1 | -1) => {
-    const vis = visible();
-    if (!vis.length) return;
-    const at = cur ? vis.indexOf(cur) : -1;
-    select(at < 0 ? vis[d > 0 ? 0 : vis.length - 1]! : vis[(at + d + vis.length) % vis.length]!);
-  };
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); step(1); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
-    else if (e.key === 'Enter') { e.preventDefault(); if (cur && !cur.hidden) cur.click(); }
-    else if (e.key === 'Escape') { input.blur(); }
-  };
-  input.addEventListener('input', onInput);
-  input.addEventListener('keydown', onKey);
+  /* palette（与静态降级共用，见 palette.ts） */
+  const unmountPalette = mountPalette(sec);
 
   T.band('.ib-line', 0, 0.17, { y: 8, blur: 6, fadeIn: 0.03 });
   T.band('.ib-head .kicker', 0.2, 0.62);
@@ -288,8 +218,7 @@ const create: ChapterFactory = ctx => {
     },
 
     dispose() {
-      input.removeEventListener('input', onInput);
-      input.removeEventListener('keydown', onKey);
+      unmountPalette();
     },
   };
 };
