@@ -191,6 +191,8 @@
 [data-chapter='clients'] .cl-main {
   flex: 1;
   min-width: 0;
+  /* in the browser shell this is a column item: let it shrink so the feed anchors to its newest line */
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
@@ -454,6 +456,42 @@
 [data-chapter='clients'] .o:not(.on) {
   display: none;
 }
+/* the line that just arrived flashes in all four shells at the same moment (--flash, set per frame) */
+[data-chapter='clients'] .o.fresh {
+  background: rgb(92 200 214 / calc(0.22 * var(--flash, 0)));
+  box-shadow: inset 2px 0 0 rgb(92 200 214 / calc(0.9 * var(--flash, 0)));
+  color: color-mix(in oklab, #e8fbfd calc(100% * var(--flash, 0)), currentColor);
+}
+/* device name above each shell; its sync tick lights with the same flash */
+[data-chapter='clients'] .cl-name {
+  position: absolute;
+  left: 2px;
+  bottom: 100%;
+  margin-bottom: 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 12.5px/1 var(--sc);
+  letter-spacing: 0.08em;
+  color: var(--g5-ink);
+  white-space: nowrap;
+  text-shadow: 0 0 10px rgb(0 0 0 / 0.8);
+}
+[data-chapter='clients'] .cl-name i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5cc8d6;
+  opacity: calc(0.45 + 0.55 * var(--flash, 0));
+  box-shadow: 0 0 calc(12px * var(--flash, 0)) #5cc8d6;
+}
+[data-chapter='clients'] .cl-name em {
+  font: 400 11px/1 var(--mono);
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: #5cc8d6;
+  opacity: var(--flash, 0);
+}
 [data-chapter='clients'] .f-work {
   margin: 6px 0 4px;
   font: 400 12px var(--sc);
@@ -474,11 +512,7 @@
   transform: rotate(var(--spin, 0deg));
 }
 
-.static [data-chapter='clients'] .cl-say {
-  position: static;
-  transform: none;
-  margin: 0 auto;
-}
-.static [data-chapter='clients'] .cl-plat {
-  flex-wrap: wrap;
+/* static fallback: the sentence and the four shells in the column over the night side; the lit limb stays below */
+.static [data-chapter='clients'] {
+  --st-col: 620px;
 }

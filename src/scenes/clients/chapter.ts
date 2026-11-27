@@ -48,7 +48,7 @@ const SHELLS = [
     html: `<div class="cl-shell cl-phone"><div class="cl-notch"><i></i></div><div class="cl-pill ui-glass ui-pill">${TITLE}<small>Oryn · 就绪</small></div><div class="cl-view">${FEED}</div>${COMPOSER}</div>`,
   },
   {
-    key: 'desk', w: 610, h: 384, x: 0.479, y: 0.36, d: 3.0, k: 1, label: '桌面 App',
+    key: 'desk', w: 610, h: 384, x: 0.479, y: 0.36, d: 3.0, k: 1, label: '桌面',
     html: /* html */`<div class="cl-shell cl-desk">
       <aside class="cl-side"><div class="cl-dots"><i></i><i></i><i></i></div><div class="cl-brand">${LOGO}Oryn</div>
         <p class="sec">需要你 · 2</p><p class="need">审查出站代理 git smart-HTTP 仓库路径边界</p><p class="need">Sysbox DinD 内层容器镜像缓存与快照</p>
@@ -89,7 +89,10 @@ const create: ChapterFactory = ctx => {
 
   const shells: { v: Vitrine; def: (typeof SHELLS)[number] }[] = SHELLS.map(def => ({
     def,
-    v: layer.panel(def.html, { width: 1, pxWidth: def.w, pxHeight: def.h, radius: 0, className: 'cl-v' }),
+    // device name above each shell; its "已同步" tick flashes in all four at the same moment
+    v: layer.panel(`<span class="cl-name"><i></i>${def.label}<em>已同步</em></span>${def.html}`, {
+      width: 1, pxWidth: def.w, pxHeight: def.h, radius: 0, className: 'cl-v',
+    }),
   }));
   for (const s of shells) s.v.el.setAttribute('aria-label', `${s.def.label}：同一条线程`);
   // panels join the CSS3D layer's DOM only on first render: query the shell elements themselves
@@ -154,12 +157,19 @@ const create: ChapterFactory = ctx => {
       camera.updateMatrixWorld();
       look.time = f.time;
 
-      /* the thread streams: same line, same moment, every shell */
-      const s = Math.floor(1 + 4.999 * ss(0.22, 0.78, u));
+      /* the thread streams: same line, same moment, every shell -- the new line flashes in all four at once */
+      const flow = 4.999 * ss(0.22, 0.78, u);
+      const s = Math.floor(1 + flow);
       if (s !== step) {
         step = s;
-        for (const o of outs) o.classList.toggle('on', Number(o.dataset['s']) <= s);
+        for (const o of outs) {
+          const n = Number(o.dataset['s']);
+          o.classList.toggle('on', n <= s);
+          o.classList.toggle('fresh', n === s && s > 1);
+        }
       }
+      const flash = (s > 1 ? 1 - ss(0, 0.4, flow - Math.floor(flow)) : 0).toFixed(3);
+      for (const sh of shells) setStyle(sh.v.el, '--flash', flash);
       const spin = `${((f.time * 300) % 360).toFixed(0)}deg`;
       for (const el of spins) setStyle(el, '--spin', spin);
       shells.forEach((sh, i) => sh.v.setOpacity(ss(0.02 + i * 0.03, 0.08 + i * 0.03, u) * (1 - ss(0.95, 0.99, u))));
