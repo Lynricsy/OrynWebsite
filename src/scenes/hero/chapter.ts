@@ -2,37 +2,39 @@ import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 import { AdditiveBlending, PerspectiveCamera, ShaderMaterial, Vector2, Vector3 } from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { clamp, lerp, monotone, sine, ss } from '../../engine/math';
+import { clamp, DEG, lerp, monotone, ss } from '../../engine/math';
 import type { ChapterFactory, FrameCtx, Viewport } from '../../engine/types';
-import { EYE, SaltFlat, SLAB, SUN_DIR, SUN_R, SUN_RIGHT, aimAtSlab } from './salt-flat';
+import { GATE_POSE } from '../overview/layout';
+import { StoneField } from '../overview/stones';
+import { EYE, SaltFlat, SLAB, SUN_DIR, SUN_R, SUN_RIGHT, type FlatLook } from './salt-flat';
 
 gsap.registerPlugin(SplitText);
 
-/* ---- opening: total eclipse → diamond ring flash → high-key day (seconds) ---- */
-const INTRO_END = 4.7;
-const HOLD = 0.5;
+/* ---- opening (seconds): black → totality (corona, horizon dusk) → Baily's beads → diamond ring → day ---- */
+const HOLD = 0.2;
+const INTRO_END = 3.7;
 
 function introState(tb: number) {
   const t = Math.max(0, tb - HOLD);
-  const slide1 = ss(0.25, 1.25, t) * 0.045;
-  const slide2 = 1 - Math.pow(1 - clamp((t - 1.25) / 2.2), 2.2);
+  const slide1 = ss(0.0, 1.0, t) * 0.05;
+  const slide2 = 1 - Math.pow(1 - clamp((t - 1.0) / 1.7), 2.2);
   return {
-    moonD: SUN_R * (t < 1.25 ? slide1 : lerp(0.045, 0.82, slide2)),
-    bead: Math.exp(-Math.pow((t - 1.42) / 0.26, 2)) * ss(1.05, 1.3, t),
-    flash: ss(1.28, 1.46, t) * (1 - ss(1.46, 1.88, t)),
-    day: ss(1.35, 3.0, t),
-    sweepY: clamp((t - 1.45) / 0.95),
-    sweepI: t > 1.45 && t < 2.4 ? Math.sin(Math.PI * clamp((t - 1.45) / 0.95)) : 0,
-    black: 1 - ss(0.0, 0.7, tb),
-    rise: ss(1.9, 3.1, t),
+    moonD: SUN_R * (t < 1.0 ? slide1 : lerp(0.05, 0.82, slide2)),
+    bead: Math.exp(-Math.pow((t - 1.1) / 0.2, 2)) * ss(0.7, 1.0, t),
+    flash: ss(1.0, 1.13, t) * (1 - ss(1.13, 1.5, t)),
+    day: ss(1.06, 2.4, t),
+    sweepY: clamp((t - 1.12) / 0.8),
+    sweepI: t > 1.12 && t < 1.92 ? Math.sin(Math.PI * clamp((t - 1.12) / 0.8)) : 0,
+    black: 1 - ss(0.0, 0.55, tb),
+    rise: ss(1.45, 2.5, t),
   };
 }
 
-/* ---- walk: local progress → distance travelled toward the slab (camera z) ---- */
-const walkZ = monotone([[0, 0], [0.05, -3], [0.2, -60], [0.55, -300], [0.85, -500], [1, -560]]);
-/** Gentle lateral arc so the slab drifts in frame while walking. */
-const walkX = (z: number) => -14 * Math.sin(Math.PI * clamp(-z / 560));
-const EXIT_Z = SLAB.z + SLAB.d / 2 + 0.6;
+/* ---- scroll: the first screen holds, then the camera lifts off and glides ~490 m into the stone ring ---- */
+const LIFT = 0.05;
+const flyK = monotone([[0, 0], [LIFT, 0], [0.2, 0.06], [0.75, 0.86], [1, 1]]);
+const flyY = monotone([[0, EYE], [0.2, 3.2], [0.55, 7.5], [0.85, 3.0], [1, GATE_POSE.y]]);
+const START = { x: 0, z: 0 };
 
 const STAR_FS = /* glsl */`
   uniform vec2 uBead, uRes; uniform float uI; varying vec2 vUv;
@@ -46,11 +48,17 @@ const STAR_FS = /* glsl */`
 
 const create: ChapterFactory = ctx => {
   const flat = ctx.shared('salt-flat', () => new SaltFlat(ctx.renderer));
+  const field = ctx.shared('stone-field', () => new StoneField(flat));
   const camera = new PerspectiveCamera(30, 16 / 9, 0.1, 9000);
   const vp = ctx.viewport;
   const p = ctx.params;
   const T = ctx.text;
   const sec = ctx.section;
+  const look: FlatLook = {
+    light: { day: 1, corona: 1, moonOffset: SUN_R * 0.82, bead: 0, sweepY: 0, sweepI: 0, time: 0 },
+    horizon: 0.5,
+    slit: [0, 0.09],
+  };
 
   /* diamond-ring starburst, screen space, added on top of the HDR frame */
   const starMat = new ShaderMaterial({
@@ -66,6 +74,7 @@ const create: ChapterFactory = ctx => {
   const qa = (s: string) => [...sec.querySelectorAll<SVGTextElement>(s)];
   const wm = {
     svg: q<SVGSVGElement>('.hero-wm'),
+    split: q<SVGGElement>('.wm-split'),
     l: qa('.wm-l'), r: qa('.wm-r'),
     rise: [...sec.querySelectorAll<SVGGElement>('.wm-rise')],
     mirror: q<SVGGElement>('.wm-mirror'),
@@ -74,36 +83,46 @@ const create: ChapterFactory = ctx => {
     reflGrad: q<SVGLinearGradientElement>('.wm-refl-grad'),
   };
   const distEl = q('.hero-dist-v');
+  const altEl = q('.hero-alt-v');
+  const brand = ctx.chrome.nav.querySelector<HTMLElement>('.brand');
 
-  // scroll-scrubbed: hero furniture leaves as the walk begins (outer wrappers only; the opening owns the inner ones)
-  T.add(gsap.fromTo(q('.hero-copy'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 30, ease: 'power1.in' }), 0.01, 0.07);
-  T.add(gsap.fromTo(q('.hero-breadth'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 24, ease: 'power1.in' }), 0.004, 0.06);
-  T.add(gsap.fromTo(wm.svg, { autoAlpha: 1 }, { autoAlpha: 0, ease: 'power1.in' }), 0.03, 0.11);
+  // scroll-scrubbed: furniture leaves as the lift-off begins (outer wrappers only; the opening owns the inner ones)
+  T.add(gsap.fromTo(q('.hero-copy'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 30, ease: 'power1.in' }), 0.008, 0.06);
+  T.add(gsap.fromTo(q('.hero-breadth'), { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: 24, ease: 'power1.in' }), 0.004, 0.05);
   T.add(gsap.fromTo(q('.hero-skip'), { autoAlpha: 1 }, { autoAlpha: 0 }), 0, 0.02);
-  T.add(gsap.fromTo(sec.querySelectorAll('.hero-dist'), { autoAlpha: 0 }, { autoAlpha: 1 }), 0.02, 0.05);
-  T.add(gsap.fromTo(q('.hero-hud'), { autoAlpha: 1 }, { autoAlpha: 0 }), 0.9, 0.97);
-  T.band('.hero-seam', 0.8, 1, { y: 10, fadeIn: 0.06, blur: 6 });
+  T.add(gsap.fromTo(sec.querySelectorAll('.hero-dist'), { autoAlpha: 0 }, { autoAlpha: 1 }), 0.02, 0.06);
+  T.add(gsap.fromTo(q('.hero-hud'), { autoAlpha: 1 }, { autoAlpha: 0 }), 0.88, 0.97);
 
   // time-based opening (nav, title glyphs, sub, CTAs, breadth, HUD). Built only when it plays,
   // so preloading the hero (e.g. while scrolled further down) never hides the nav.
   let split: SplitText | null = null;
   let itl: gsap.core.Timeline | null = null;
+  let delayed: gsap.core.Tween | null = null;
   const buildIntro = (): gsap.core.Timeline => {
     split = SplitText.create(q('.hero-title'), { type: 'chars' });
     return gsap.timeline({ paused: true })
-      .from(ctx.chrome.nav, { autoAlpha: 0, y: -10, duration: 0.9, ease: 'power2.out' }, 2.3)
-      .from(split.chars, { autoAlpha: 0, filter: 'blur(10px)', y: 10, duration: 0.9, stagger: 0.035, ease: 'power2.out' }, 2.55)
-      .from(q('.hero-sub'), { autoAlpha: 0, y: 10, duration: 0.8 }, 3.0)
-      .from(q('.hero-ctas'), { autoAlpha: 0, y: 12, duration: 0.8 }, 3.15)
-      .from(q('.hero-breadth-in'), { autoAlpha: 0, y: 10, duration: 0.9 }, 3.25)
-      .from(q('.hero-hud dl'), { autoAlpha: 0, duration: 0.9 }, 3.3)
-      .from(q('.hero-skip span'), { autoAlpha: 0, duration: 0.9 }, 3.6)
+      .from(ctx.chrome.nav, { autoAlpha: 0, y: -10, duration: 0.8, ease: 'power2.out' }, 1.75)
+      .from(q('.hero-kicker'), { autoAlpha: 0, y: 8, duration: 0.7 }, 1.9)
+      .from(split.chars, { autoAlpha: 0, filter: 'blur(10px)', y: 10, duration: 0.8, stagger: 0.028, ease: 'power2.out' }, 1.95)
+      .from(q('.hero-sub'), { autoAlpha: 0, y: 10, duration: 0.7 }, 2.35)
+      .from(q('.hero-ctas'), { autoAlpha: 0, y: 12, duration: 0.7 }, 2.5)
+      .from(q('.hero-breadth-in'), { autoAlpha: 0, y: 10, duration: 0.8 }, 2.6)
+      .from(q('.hero-hud dl'), { autoAlpha: 0, duration: 0.8 }, 2.7)
+      .from(q('.hero-skip span'), { autoAlpha: 0, duration: 0.8 }, 2.9)
       .set({}, {}, INTRO_END);
   };
 
-  /* opening clock: frozen with ?t=, skipped when deterministic or not first seen at the top */
+  /* opening clock: frozen with ?t=, skipped when deterministic / not first seen at the top / on any input */
   let introStart: number | null = null;
   let introFixed: number | null = null;
+  const skipEvents = ['wheel', 'keydown', 'pointerdown', 'touchstart'] as const;
+  const skip = () => {
+    if (introFixed !== null) return;
+    introFixed = 99;
+    delayed?.kill();
+    itl?.progress(1);
+    for (const e of skipEvents) window.removeEventListener(e, skip);
+  };
   const introTime = (f: FrameCtx): number => {
     if (introFixed === null && introStart === null) {
       if (p.t !== null) {
@@ -114,9 +133,11 @@ const create: ChapterFactory = ctx => {
       } else {
         introStart = f.time;
         const tl = (itl = buildIntro());
-        gsap.delayedCall(HOLD, () => tl.play(0));
+        delayed = gsap.delayedCall(HOLD, () => tl.play(0));
+        for (const e of skipEvents) window.addEventListener(e, skip, { passive: true });
       }
     }
+    if (introFixed === null && f.local > 0.004) skip();
     return introFixed ?? f.time - introStart!;
   };
 
@@ -125,7 +146,9 @@ const create: ChapterFactory = ctx => {
     v3.set(x, y, z).project(camera);
     return [(v3.x * 0.5 + 0.5) * vp.width, (-v3.y * 0.5 + 0.5) * vp.height];
   };
-  let lastDist = '';
+  let lastDist = '', lastAlt = '';
+  /** The 18 stones rise from the salt during the glide (the first screen is the bare flat and the slab). */
+  let rise = 0;
   let lastVbW = 0, lastVbH = 0;
 
   return {
@@ -144,34 +167,33 @@ const create: ChapterFactory = ctx => {
       const it = introTime(f);
       const I = introState(it);
 
-      /* camera: walk, then (exit) push into the seam */
-      let z = walkZ(u);
-      let pitch = 1.9 + 2.4 * sine(u);
-      if (f.exit > 0) {
-        const k = sine(clamp(f.exit / 0.9));
-        z = lerp(-560, EXIT_Z, Math.pow(k, 1.25));
-        pitch = lerp(4.3, 0, ss(0, 0.4, f.exit));
-      }
-      camera.fov = 30 - 1.2 * (1 - ss(0, 3.6, it));
+      /* camera: first-screen frame, then lift off and glide into the ring, landing on the overview's first pose */
+      const k = flyK(u);
+      const x = lerp(START.x, GATE_POSE.x, k);
+      const z = lerp(START.z, GATE_POSE.z, k);
+      camera.fov = 30 - 1.2 * (1 - ss(0, 2.6, it));
       camera.updateProjectionMatrix();
-      aimAtSlab(camera, walkX(z), z, pitch);
+      // aim at the slab (pitch rising a little as we lift), then hand over to the overview's opening look target
+      const pitch = (1.9 + 1.6 * ss(LIFT, 0.5, u)) * DEG;
+      const ay = EYE + Math.tan(pitch) * Math.hypot(SLAB.x - x, SLAB.z - z);
+      const land = ss(0.7, 1, u);
+      camera.position.set(x, flyY(u), z);
+      camera.lookAt(lerp(SLAB.x, GATE_POSE.lookX, land), lerp(ay, GATE_POSE.lookY, land), lerp(SLAB.z, GATE_POSE.lookZ, land));
       camera.updateMatrixWorld();
 
-      /* light: the flat sinks into the slab's shadow as the camera enters the seam */
-      const dim = ss(0, 0.4, f.exit);
-      flat.setLight({
-        day: lerp(I.day, 0.1, dim), corona: lerp(3.2, 0.6, I.day), moonOffset: I.moonD, bead: I.bead,
-        sweepY: I.sweepY, sweepI: I.sweepI, time: f.time,
-      });
-      flat.slitUniforms.uI.value = ss(0.84, 1, u) * 0.45 + ss(0, 0.4, f.exit) * 1.4;
-      flat.slitUniforms.uW.value = lerp(0.09, 0.55, ss(0.05, 0.45, f.exit));
+      /* light */
+      const L = look.light;
+      L.day = I.day; L.corona = lerp(1.25, 0.6, I.day); L.moonOffset = I.moonD; L.bead = I.bead;
+      L.sweepY = I.sweepY; L.sweepI = I.sweepI; L.time = f.time;
+      look.slit = [0.3 * ss(0.4, 1, u), 0.09];
+      rise = ss(0.1, 0.66, u);
 
       /* horizon + wordmark (screen space, baseline locked to the horizon) */
       const cp = camera.position;
-      const [, hy] = project(cp.x + (SLAB.x - cp.x) * 50, EYE, cp.z + (SLAB.z - cp.z) * 50);
+      const [, hy] = project(cp.x + (SLAB.x - cp.x) * 50, cp.y, cp.z + (SLAB.z - cp.z) * 50);
       sec.style.setProperty('--hy', `${hy.toFixed(1)}px`);
-      flat.setHorizon(hy / vp.height);
-      if (u < 0.12) {
+      look.horizon = hy / vp.height;
+      if (u < 0.16) {
         if (vp.width !== lastVbW || vp.height !== lastVbH) {
           wm.svg.setAttribute('viewBox', `0 0 ${vp.width} ${vp.height}`);
           lastVbW = vp.width; lastVbH = vp.height;
@@ -179,7 +201,9 @@ const create: ChapterFactory = ctx => {
         const [sl] = project(SLAB.x - SLAB.w / 2, 0, SLAB.z + SLAB.d / 2);
         const [sr] = project(SLAB.x + SLAB.w / 2, 0, SLAB.z + SLAB.d / 2);
         const fs = clamp(vp.width * 0.18, 112, 262);
-        const gap = fs * 0.075 + ss(0, 0.11, u) * vp.width * 0.12;
+        // the slab splits the wordmark: halves part, then the mark retreats into the header brand
+        const part = ss(0.012, 0.1, u);
+        const gap = fs * 0.075 + part * vp.width * 0.16;
         for (const t of wm.l) { t.setAttribute('x', `${sl - gap}`); t.setAttribute('y', `${hy}`); t.style.fontSize = `${fs}px`; }
         for (const t of wm.r) { t.setAttribute('x', `${sr + gap}`); t.setAttribute('y', `${hy}`); t.style.fontSize = `${fs}px`; }
         const riseY = ((1 - I.rise) * fs * 0.9).toFixed(1);
@@ -190,9 +214,16 @@ const create: ChapterFactory = ctx => {
         wm.reflRect.setAttribute('height', (fs * 0.75).toFixed(1));
         wm.reflGrad.setAttribute('y1', hy.toFixed(1));
         wm.reflGrad.setAttribute('y2', (hy + fs * 0.75).toFixed(1));
+        // scale about the header brand so the mark visibly shrinks back into it
+        const sc = lerp(1, 0.12, ss(0.05, 0.14, u));
+        const bx = brand ? brand.offsetLeft + 40 : 60, by = brand ? brand.offsetTop + 38 : 38;
+        wm.split.setAttribute('transform', `translate(${(bx * (1 - sc)).toFixed(1)} ${(by * (1 - sc)).toFixed(1)}) scale(${sc.toFixed(3)})`);
       }
-      const dist = `${Math.max(0, Math.round(cp.z - (SLAB.z + SLAB.d / 2)))} m`;
+      wm.svg.style.opacity = (1 - ss(0.07, 0.14, u)).toFixed(3);
+      const dist = `${Math.max(0, Math.round(-(SLAB.z + SLAB.d / 2 - cp.z)))} m`;
       if (dist !== lastDist) { distEl.textContent = dist; lastDist = dist; }
+      const alt = `${cp.y.toFixed(1)} m`;
+      if (alt !== lastAlt) { altEl.textContent = alt; lastAlt = alt; }
 
       /* diamond-ring starburst position */
       v3.copy(SUN_DIR).addScaledVector(SUN_RIGHT, SUN_R * 0.99).multiplyScalar(1000).add(cp).project(camera);
@@ -203,18 +234,25 @@ const create: ChapterFactory = ctx => {
       const post = f.post;
       post.bloomThreshold = 2.0;
       post.bloomStrength = 0.5;
-      post.bloomRadius = 0;
+      post.bloomRadius = 0.2;
       post.halation = 0.1;
       post.flash = I.flash;
       post.black = I.black;
+      post.vignette = 0.26;
+      // a breath of speed in mid-flight
+      post.aberration = 1.2 * ss(0.2, 0.45, u) * (1 - ss(0.65, 0.9, u));
     },
 
     render(r, target) {
-      flat.render(r, camera, target);
+      field.setRise(rise);
+      field.glow.fill(0);
+      field.commitGlow();
+      flat.render(r, camera, target, look);
       if (starMat.uniforms['uI']!.value > 0.001) star.render(r);
     },
 
     dispose() {
+      skip();
       itl?.kill();
       split?.revert();
       star.dispose();
@@ -222,5 +260,6 @@ const create: ChapterFactory = ctx => {
     },
   };
 };
+
 
 export default create;

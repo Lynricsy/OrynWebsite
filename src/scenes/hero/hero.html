@@ -9,23 +9,26 @@
     <mask id="hero-refl-mask" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="20000" height="20000">
       <rect class="wm-refl-rect" x="-5000" y="0" width="20000" height="400" fill="url(#hero-refl-grad)"/>
     </mask>
-    <filter id="hero-refl-blur" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="0.8 2.2"/></filter>
+    <filter id="hero-refl-blur" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur stdDeviation="0.8 2.6"/></filter>
   </defs>
-  <g clip-path="url(#hero-wm-clip)"><g class="wm-rise"><text class="wm-l" text-anchor="end">Or</text><text class="wm-r" text-anchor="start">yn</text></g></g>
-  <g mask="url(#hero-refl-mask)" opacity=".34" filter="url(#hero-refl-blur)">
-    <g class="wm-mirror"><g class="wm-rise"><text class="wm-l" text-anchor="end">Or</text><text class="wm-r" text-anchor="start">yn</text></g></g>
+  <g class="wm-split">
+    <g clip-path="url(#hero-wm-clip)"><g class="wm-rise"><text class="wm-l" text-anchor="end">Or</text><text class="wm-r" text-anchor="start">yn</text></g></g>
+    <g mask="url(#hero-refl-mask)" opacity=".3" filter="url(#hero-refl-blur)">
+      <g class="wm-mirror"><g class="wm-rise"><text class="wm-l" text-anchor="end">Or</text><text class="wm-r" text-anchor="start">yn</text></g></g>
+    </g>
   </g>
 </svg>
 <p class="hero-wm-static" data-static-only aria-hidden="true"><span>Or</span><span>yn</span></p>
 
 <div class="hero-copy" data-beat>
   <div class="hero-copy-in">
+    <p class="hero-kicker">Self-hosted · Coding Agent Workbench</p>
     <h1 class="hero-title">把 Agent 的一切，<br>收进一个工作台。</h1>
-    <p class="hero-sub">自托管的 <b>Coding Agent</b> 工作台</p>
+    <p class="hero-sub">一个线程，一台专属机器。<br>浏览器、桌面、手机、终端，接着同一份活干。</p>
     <div class="hero-ctas">
       <a class="btn-primary" href="#deploy">自托管部署
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
-      <a class="btn-link" href="#story" data-goto="hero:0.55">看它怎么工作 →</a>
+      <a class="btn-link" href="#story" data-goto="overview:0.6">走进 18 块碑 →</a>
     </div>
   </div>
 </div>
@@ -33,19 +36,14 @@
 <div class="hero-breadth" data-beat>
   <div class="hero-breadth-in">
     <p class="kicker"><i><svg viewBox="0 0 32 32" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M20.1 4.52A12 12 0 1 0 20.1 27.48Z"/><path fill="currentColor" d="M24.5 4H25.9A1.1 1.1 0 0 1 27 5.1V26.9A1.1 1.1 0 0 1 25.9 28H24.5A1.1 1.1 0 0 1 23.4 26.9V5.1A1.1 1.1 0 0 1 24.5 4Z"/></svg></i> 全功能 · 自托管</p>
-    <p>每个线程一台独立机器；工具卡转录、远程桌面接管、全局助手与 Space、Artifacts、Boxes——浏览器、桌面、手机与终端里接续同一份工作。</p>
+    <p>工具卡转录、远程桌面接管、全局助手与 Space、Artifacts、Boxes——对话、桌面、定时、记忆都在你自己的服务器上，凭据不出门。</p>
   </div>
 </div>
 
 <div class="hero-hud" data-gl-only>
   <dl aria-label="高度计">
-    <dt>ALT</dt><dd>1.7 m</dd>
-    <dt class="hero-dist">DIST</dt><dd class="hero-dist"><span class="hero-dist-v">600 m</span></dd>
+    <dt>ALT</dt><dd><span class="hero-alt-v">1.7 m</span></dd>
+    <dt class="hero-dist">DIST</dt><dd class="hero-dist"><span class="hero-dist-v">597 m</span></dd>
   </dl>
 </div>
 <div class="hero-skip" data-gl-only><span>SCROLL</span></div>
-
-<div class="hero-seam" data-beat data-gl-only>
-  <p class="kicker">THROUGH THE SEAM</p>
-  <h2>穿过它，就是工作台。</h2>
-</div>
