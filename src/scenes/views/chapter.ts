@@ -128,29 +128,30 @@ const create: ChapterFactory = ctx => {
   const T = ctx.text;
   T.band('.vw-head', 0.13, 0.47, { y: 12 });
   T.rise('.vw-title', 0.14, { out: 0.47, span: 0.07 });
-  T.band('.vw-head2', 0.55, 0.88, { y: 12 });
+  T.band('.vw-head2', 0.55, 0.9, { y: 12 });
   T.band(ctx.text.q('.vw-callout-in').slice(0, 3), 0.25, 0.47, { y: 6, blur: 3 });
-  T.band(ctx.text.q('.vw-callout-in').slice(3), 0.62, 0.88, { y: 6, blur: 3 });
-  T.band('.vw-hint', 0.58, 0.88, { y: 0 });
+  T.band(ctx.text.q('.vw-callout-in').slice(3), 0.62, 0.9, { y: 6, blur: 3 });
+  T.band('.vw-hint', 0.58, 0.76, { y: 0 });
 
   /* camera: a steady push, easing into two reading holds square to each stele. In a hold the camera looks
      straight down the panel's normal (no keystone) and is slid sideways so the panel sits off-centre;
-     the hold itself keeps pushing gently along the normal. */
+     the hold itself keeps pushing gently along the normal. The second hold lasts until the answered
+     form has dissolved back into the stone, so the exit turn never sweeps the panel across the page. */
   const holdPos = (s: Stele, d: number, off: number) => new Vector3(
     s.x + Math.sin(s.yaw) * d + Math.cos(s.yaw) * off, s.cy - 0.04, s.z + Math.cos(s.yaw) * d - Math.sin(s.yaw) * off);
   const h1a = holdPos(S1, 5.45, -1.05), h1b = holdPos(S1, 5.1, -1.0);
   const h2a = holdPos(S2, 5.0, 1.0), h2b = holdPos(S2, 4.7, 0.95);
   const A = HANDOFF.viewsStart, B = HANDOFF.viewsEnd;
   const key = (k: 'x' | 'y' | 'z', a: number, b: number) =>
-    monotone([[0, a], [0.15, h1a[k]], [0.45, h1b[k]], [0.56, h2a[k]], [0.86, h2b[k]], [1, b]]);
+    monotone([[0, a], [0.15, h1a[k]], [0.45, h1b[k]], [0.56, h2a[k]], [0.93, h2b[k]], [1, b]]);
   const px = key('x', A.pos[0], B.pos[0]), py = key('y', A.pos[1], B.pos[1]), pz = key('z', A.pos[2], B.pos[2]);
-  const yawK = monotone([[0, 0], [0.15, S1.yaw], [0.45, S1.yaw], [0.56, S2.yaw], [0.86, S2.yaw], [0.98, 0], [1, 0]]);
-  const pitchK = monotone([[0, Math.atan2(A.look[1] - A.pos[1], -(A.look[2] - A.pos[2]))], [0.15, 0], [0.86, 0], [1, Math.atan2(B.look[1] - B.pos[1], -(B.look[2] - B.pos[2]))]]);
+  const yawK = monotone([[0, 0], [0.15, S1.yaw], [0.45, S1.yaw], [0.56, S2.yaw], [0.93, S2.yaw], [0.995, 0], [1, 0]]);
+  const pitchK = monotone([[0, Math.atan2(A.look[1] - A.pos[1], -(A.look[2] - A.pos[2]))], [0.15, 0], [0.93, 0], [1, Math.atan2(B.look[1] - B.pos[1], -(B.look[2] - B.pos[2]))]]);
 
   const reveal = (els: HTMLElement[], blocks: readonly Block[], u: number) => {
     els.forEach((el, i) => {
       const at = blocks[i]![4];
-      const k = ss(at - 0.025, at + 0.01, u) * (1 - ss(0.9, 0.94, u));
+      const k = ss(at - 0.025, at + 0.01, u) * (1 - ss(0.9, 0.935, u));
       el.style.opacity = k.toFixed(3);
       el.style.transform = k >= 1 ? '' : `scale(${(1 + 0.05 * (1 - k)).toFixed(4)})`;
       el.style.filter = k >= 1 ? '' : `blur(${(5 * (1 - k)).toFixed(2)}px) brightness(${(1 + 1.6 * (1 - k)).toFixed(3)})`;
@@ -179,13 +180,14 @@ const create: ChapterFactory = ctx => {
 
       // each panel only exists while its stele is in view (DOM draws over the stone otherwise)
       P.v1.setOpacity(ss(0.1, 0.15, u) * (1 - ss(0.5, 0.54, u)));
-      P.v2.setOpacity(ss(0.5, 0.55, u) * (1 - ss(0.93, 0.97, u)));
+      P.v2.setOpacity(ss(0.5, 0.55, u) * (1 - ss(0.92, 0.94, u)));
       reveal(P.dashBlocks, DASH_BLOCKS, u);
       reveal(P.actBlocks, ACT_BLOCKS, u);
       reveal([P.replies], [[0, 0, 0, 0, 0.59]], u);
       reveal(P.formBlocks, FORM_BLOCKS, u);
-      // a reader who only scrolls still sees the round trip: past 0.8 the default reply is sent for them
-      const choice = picked >= 0 ? picked : u > 0.8 ? 0 : -1;
+      // a reader who only scrolls still sees the round trip: once the form is up the default reply is
+      // sent for them, and the answered view holds in frame before it sinks back into the wall
+      const choice = picked >= 0 ? picked : u > 0.77 ? 0 : -1;
       if (choice !== shown) {
         shown = choice;
         P.replies.classList.toggle('locked', choice >= 0);
@@ -197,7 +199,7 @@ const create: ChapterFactory = ctx => {
       P.v2.el.classList.toggle('vitrine-interactive', !f.deterministic && u > 0.58 && u < 0.88);
 
       const glow1 = ss(0.14, 0.3, u) * (1 - ss(0.5, 0.56, u));
-      const glow2 = ss(0.54, 0.7, u) * (1 - ss(0.9, 0.96, u));
+      const glow2 = ss(0.54, 0.7, u) * (1 - ss(0.88, 0.93, u));
       fxs[0]!.setOpacity(f.presence * glow1);
       fxs[1]!.setOpacity(f.presence * glow2);
 
@@ -215,7 +217,7 @@ const create: ChapterFactory = ctx => {
         dots[i]!.setAttribute('cy', ay.toFixed(1));
         dots[i]!.setAttribute('r', '3');
       });
-      const lineK = which === 1 ? ss(0.25, 0.29, u) * (1 - ss(0.43, 0.47, u)) : ss(0.62, 0.66, u) * (1 - ss(0.84, 0.88, u));
+      const lineK = which === 1 ? ss(0.25, 0.29, u) * (1 - ss(0.43, 0.47, u)) : ss(0.62, 0.66, u) * (1 - ss(0.86, 0.9, u));
       svg.style.opacity = lineK.toFixed(3);
 
       corridorPost(f.post);

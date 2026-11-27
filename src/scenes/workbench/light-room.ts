@@ -28,14 +28,20 @@ export interface RoomLook {
   lineReach: number;
   /** Frost at the cove edges 0..1 (default 1). */
   frost: number;
+  /**
+   * Floor seams 0..1 along the three line positions, the full depth of the room (t-fall): dark cracks
+   * in the white floor that the gallery's light leaks up through as the room dims.
+   */
+  crack: number;
   /** Shader clock. */
   time: number;
 }
 
-export const defaultLook = (): RoomLook => ({ dim: 0, lines: 0, lineReach: 60, frost: 1, time: 0 });
+export const defaultLook = (): RoomLook => ({ dim: 0, lines: 0, lineReach: 60, frost: 1, crack: 0, time: 0 });
 
-/* Linear colours. Room white sits under paper white so the light screens (≥1) read as the sources. */
-const WALL = new Color('#f4f2ee').convertSRGBToLinear().multiplyScalar(0.94);
+/* Linear colours. Room white sits well under paper white so the light screens (≥1) read as the sources
+   and the light-theme UI in front of them keeps its own contrast instead of melting into the field. */
+const WALL = new Color('#f4f2ee').convertSRGBToLinear().multiplyScalar(0.84);
 const FROST = new Color('#bfd9e2').convertSRGBToLinear();
 
 /** The cove's colour seen in direction d from the room centre (shared by dome and the floor's far fog). */
@@ -66,7 +72,7 @@ const DOME_FS = /* glsl */`
   }`;
 
 const FLOOR_FS = /* glsl */`
-  uniform vec3 uWall, uFrost; uniform float uDim, uLines, uReach, uFrostI, uTime;
+  uniform vec3 uWall, uFrost; uniform float uDim, uLines, uReach, uFrostI, uTime, uCrack;
   uniform float uLx0, uLx1, uLx2;
   varying vec3 vW, vDir;
   ${NOISE_GLSL}
@@ -91,6 +97,19 @@ const FLOOR_FS = /* glsl */`
     // lights out: polished obsidian floor with a cold sheen
     vec3 dark = vec3(0.004, 0.0045, 0.005) * (0.8 + 0.4 * tex);
     c = mix(c, dark, smoothstep(0.0, 1.0, uDim));
+
+    // t-fall: three seams split the floor under the sheets, the whole depth of the room — dark in the
+    // white, then the gallery's warm light leaking up through them as the room goes out
+    if (uCrack > 0.0) {
+      float jag = (fbm(vec2(p.y * 1.6, 3.7)) - 0.5) * 0.05;
+      float cw = 0.016 + dist * 0.0012;
+      float cx = p.x + jag;
+      float seam = line(cx, uLx0, cw) + line(cx, uLx1, cw) + line(cx, uLx2, cw);
+      float zK = smoothstep(9.0, 3.0, p.y);
+      c = mix(c, c * 0.22, seam * zK * uCrack * (1.0 - smoothstep(0.3, 0.7, uDim)));
+      float core = line(cx, uLx0, cw * 0.35) + line(cx, uLx1, cw * 0.35) + line(cx, uLx2, cw * 0.35);
+      c += vec3(1.0, 0.9, 0.74) * core * zK * uCrack * 2.2 * smoothstep(0.08, 0.5, uDim);
+    }
 
     // three fallen screens = three floor lines, warm white, running from the screen feet toward the back
     // lit behind the sheets' feet back to z = -uReach
@@ -123,7 +142,7 @@ export class LightRoom implements Disposable {
     });
     this.floorMat = new ShaderMaterial({
       uniforms: {
-        ...common, uLines: { value: 0 }, uReach: { value: 60 },
+        ...common, uLines: { value: 0 }, uReach: { value: 60 }, uCrack: { value: 0 },
         uLx0: { value: ROOM_LINES_X[0] }, uLx1: { value: ROOM_LINES_X[1] }, uLx2: { value: ROOM_LINES_X[2] },
       },
       vertexShader: VS, fragmentShader: FLOOR_FS,
@@ -153,6 +172,7 @@ export class LightRoom implements Disposable {
     u['uTime']!.value = look.time;
     f['uLines']!.value = look.lines;
     f['uReach']!.value = look.lineReach;
+    f['uCrack']!.value = look.crack;
     if (content) this.scene.add(content);
     r.setRenderTarget(target);
     r.clear();
@@ -176,16 +196,17 @@ export function useLightRoom(ctx: ChapterContext): LightRoom {
 /** House look of the light room. `dim` (0..1) blends toward the dark corridor grade (t-fall). */
 export function lightRoomPost(post: PostParams, dim = 0): void {
   const k = 1 - dim;
-  post.exposure = 1.0 + 0.08 * k;
+  post.exposure = 1.0 + 0.03 * k;
   post.knee = 0.78;
-  post.bloomThreshold = 1.15 + 0.3 * dim;
-  post.bloomStrength = 0.36;
-  post.bloomRadius = 0.85;
+  // bloom only catches the sheets' hot rims, never the faces the UI sits on
+  post.bloomThreshold = 1.4 + 0.05 * dim;
+  post.bloomStrength = 0.2 + 0.16 * dim;
+  post.bloomRadius = 0.6 + 0.25 * dim;
   post.halation = 0.03 + 0.07 * dim;
-  post.vignette = 0.1 + 0.25 * dim;
+  post.vignette = 0.12 + 0.23 * dim;
   post.grain = 0.022 + 0.012 * dim;
   post.saturation = 0.96;
-  post.contrast = 1.0;
+  post.contrast = 1.0 + 0.05 * k;
   post.gain = [0.995, 1.0, 1.012];
 }
 

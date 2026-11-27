@@ -67,7 +67,7 @@ export interface FallDeparture {
 export function fallDeparture(content: Object3D): FallDeparture {
   const screens = ROOM_LINES_X.map((_, i) => {
     const s = i === 1 ? FALL_ROW.mid : FALL_ROW.side;
-    return new LightScreen({ w: s.w, h: s.h, face: i === 1 ? 1.04 : 1.08, rim: i === 1 ? 2.2 : 2.4, radius: i === 1 ? 0.07 : 0.05 });
+    return new LightScreen({ w: s.w, h: s.h, face: i === 1 ? 0.97 : 1.0, rim: i === 1 ? 1.6 : 1.8, radius: i === 1 ? 0.07 : 0.05 });
   }) as unknown as [LightScreen, LightScreen, LightScreen];
   for (const s of screens) content.add(s.group);
   const basePos = new Vector3(), baseQ = new Quaternion(), q = new Quaternion();
@@ -78,12 +78,15 @@ export function fallDeparture(content: Object3D): FallDeparture {
       const e = clamp(exit);
       // gravity: the topple accelerates; sheets go one after another, middle first
       screens.forEach((s, i) => {
-        const k = clamp((e - [0.06, 0, 0.1][i]!) / 0.34);
+        const k = clamp((e - [0.04, 0, 0.07][i]!) / 0.3);
         const fall = k * k;
         const collapse = ss(0.3, 0.55, e);
         const o = (i === 1 ? 1 : sides) * (1 - ss(0.62, 0.8, e));
         s.pose(ROOM_LINES_X[i]!, FALL_ROW.y, FALL_ROW.z, 0, fall, collapse, o);
       });
+      // the floor seams the sheets will fall along: hairlines while the row comes up, open cracks at once
+      // when the fall starts, so the eye always has three lines to follow through the white
+      look.crack = Math.max(look.crack, 0.35 * sides + 0.65 * ss(0, 0.05, e));
       if (e <= 0) return;
       // camera: from wherever the chapter left it onto the shared dolly path
       basePos.copy(camera.position);
@@ -96,9 +99,9 @@ export function fallDeparture(content: Object3D): FallDeparture {
       camera.quaternion.copy(q.slerp(baseQ, b));
       camera.fov = lerp(camera.fov, baseFov, b);
       camera.updateProjectionMatrix();
-      // light drains; the fallen sheets become lines that run off into the dark
-      look.dim = Math.max(look.dim, ss(0.22, 0.8, e));
-      look.lines = Math.max(look.lines, ss(0.36, 0.56, e));
+      // light drains from the first moment of the fall; the fallen sheets become lines that run off into the dark
+      look.dim = Math.max(look.dim, ss(0.03, 0.72, e));
+      look.lines = Math.max(look.lines, ss(0.3, 0.5, e));
       look.lineReach = lerp(-FALL_ROW.z + FALL_ROW.side.h, 80, ss(0.45, 0.95, e));
       look.frost = 1 - 0.5 * ss(0.3, 0.8, e);
     },

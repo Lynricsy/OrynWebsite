@@ -198,13 +198,14 @@ const create: ChapterFactory = ctx => {
       let fov = fovK(u);
       const e = f.exit;
       if (e > 0) {
-        // t-oculus: crane in under the oculus and tilt up until the eclipse sits in the frame centre
+        // t-oculus: crane in under the oculus and tilt up until the eclipse sits in the frame centre; the
+        // tilt leads so the light column fills the frame from the first steps of the transition
         polar(1.25, TH, 2.2, tmp);
-        pos.lerp(tmp, ss(0, 0.45, e));
+        pos.lerp(tmp, ss(0, 0.4, e));
         polar(1.1, TH, 3.4, tmp);
-        pos.lerp(tmp, ss(0.45, 1, e));
-        target.lerp(oculus, ss(0.02, 0.42, e));
-        fov = lerp(fov, 36, ss(0, 0.45, e));
+        pos.lerp(tmp, ss(0.4, 1, e));
+        target.lerp(oculus, ss(0, 0.22, e));
+        fov = lerp(fov, 36, ss(0, 0.4, e));
       }
       camera.fov = fov;
       camera.updateProjectionMatrix();
@@ -248,7 +249,7 @@ const create: ChapterFactory = ctx => {
 
       /* light: the oculus floods during the exit */
       Object.assign(look, defaultCorridorLook());
-      look.oculus = lerp(1.1, 1.5, ss(0.12, 0.7, e));
+      look.oculus = lerp(1.1, 1.5, ss(0, 0.3, e)) + 0.4 * Math.sin(Math.PI * ss(0, 0.5, e));
       look.light = 1 + 0.12 * ss(0.3, 0.85, e);
       look.time = f.time;
       poolMat.uniforms['uI']!.value = 0.3 * look.oculus;

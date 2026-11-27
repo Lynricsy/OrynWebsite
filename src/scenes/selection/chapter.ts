@@ -72,8 +72,8 @@ const create: ChapterFactory = ctx => {
   q('.se-undo').addEventListener('click', () => { userRw = false; userRwAt = clock; });
 
   const T = ctx.text;
-  T.band('.se-head .kicker', 0.06, 0.9);
-  T.rise('.se-title', 0.07, { out: 0.9, span: 0.07 });
+  T.band('.se-head .kicker', 0.06, 0.96);
+  T.rise('.se-title', 0.07, { out: 0.96, span: 0.07 });
   T.band('.se-sub', 0.11, 0.56, { y: 10 });
   T.band(cacheEl, 0.12, 0.9, { y: 12 });
   T.band('.se-esc', 0.58, 0.9, { y: 10 });
@@ -154,6 +154,7 @@ const create: ChapterFactory = ctx => {
       look.time = f.time;
       look.dim = 0;
       look.lines = 0;
+      look.crack = 0;
       fall.update(f.exit, camera, look, ss(0.8, 0.95, u));
       camera.updateMatrixWorld();
       lightRoomPost(f.post, look.dim);

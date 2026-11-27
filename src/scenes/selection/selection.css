@@ -9,7 +9,7 @@
 }
 [data-chapter='selection'] .se-head .kicker {
   justify-content: center;
-  color: #4d5358;
+  color: #2f363b;
 }
 [data-chapter='selection'] .se-title {
   margin-top: 10px;
@@ -17,14 +17,14 @@
   font-weight: 300;
   font-size: clamp(26px, 2.5vw, 36px);
   letter-spacing: 0.03em;
-  color: #1d2328;
+  color: #11161a;
 }
 [data-chapter='selection'] .se-sub {
   margin-top: 10px;
   font-family: var(--sc);
   font-size: 15px;
   line-height: 1.7;
-  color: #3a4146;
+  color: #222930;
 }
 
 /* prompt-cache ring (R): drains with the scroll */
@@ -37,7 +37,7 @@
   align-items: center;
   width: min(250px, 19vw);
   font-family: var(--sc);
-  color: #30373c;
+  color: #1d2328;
 }
 [data-chapter='selection'] .se-ring {
   width: 64px;
@@ -59,7 +59,7 @@
 [data-chapter='selection'] .se-cache-k {
   font-size: 13px;
   letter-spacing: 0.06em;
-  color: #4d5358;
+  color: #2f363b;
 }
 [data-chapter='selection'] .se-cache-k b {
   font-weight: 500;
@@ -71,17 +71,17 @@
   font-size: 26px;
   font-weight: 300;
   font-variant-numeric: tabular-nums;
-  color: #1d2328;
+  color: #11161a;
 }
 [data-chapter='selection'] .se-ttl-u {
   font-family: var(--sc);
   font-size: 13px;
   margin-left: 8px;
-  color: #5b6267;
+  color: #3d4449;
 }
 [data-chapter='selection'] .se-cache-d {
   font-size: 12.5px;
-  color: #5b6267;
+  color: #3d4449;
 }
 [data-chapter='selection'] .se-cache .cold,
 [data-chapter='selection'] .se-cache.cold .warm {
@@ -107,7 +107,7 @@
   font-family: var(--sc);
   font-size: 14px;
   line-height: 1.65;
-  color: #3a4146;
+  color: #262c31;
 }
 [data-chapter='selection'] .se-keys {
   display: flex;
@@ -144,7 +144,7 @@
   font-size: 12px;
   line-height: 1.8;
   letter-spacing: 0.05em;
-  color: rgb(29 35 40 / 0.6);
+  color: rgb(29 35 40 / 0.8);
 }
 [data-chapter='selection'] .se-try kbd {
   min-width: 0;

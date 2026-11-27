@@ -17,5 +17,5 @@ export const g2: TimelineEntry[] = [
   views,
   artifacts,
   files,
-  { transition: tOculus(), length: 180, id: 't-oculus' },
+  { transition: tOculus(), length: 150, id: 't-oculus' },
 ];

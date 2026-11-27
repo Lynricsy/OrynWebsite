@@ -160,49 +160,71 @@
   visibility: hidden;
 }
 
-/* version list beside the fanned sheets */
+/* version history panel: thumbnails of the chosen slab, folded by agent turn */
 [data-chapter='artifacts'] .ar-vers {
   position: absolute;
   inset: 0;
-  padding: 16px 18px;
+  padding: 20px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   font-family: 'Mona Sans Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
   color: #e3e0d9;
 }
 [data-chapter='artifacts'] .ar-vers-h {
-  font-size: 15px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 19px;
   font-weight: 600;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 [data-chapter='artifacts'] .ar-vers-h span {
   font-weight: 400;
-  font-size: 12.5px;
-  margin-left: 6px;
+  font-size: 14px;
   color: oklch(0.74 0.012 235);
 }
 [data-chapter='artifacts'] .ar-ver {
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 40px;
-  padding: 0 10px;
-  border-radius: 8px;
-  font-size: 14px;
+  gap: 14px;
+  height: 86px;
+  padding: 0 12px 0 8px;
+  border-radius: 10px;
+  font-size: 17px;
 }
 [data-chapter='artifacts'] .ar-ver.cur {
   background: oklch(0.255 0.014 235);
+  box-shadow: inset 0 0 0 1.5px oklch(0.78 0.105 205 / 0.55);
+}
+[data-chapter='artifacts'] .ar-thumb {
+  flex: none;
+  width: 112px;
+  height: 72px;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px oklch(0.36 0.014 235);
+}
+[data-chapter='artifacts'] .ar-ver:not(.cur) .ar-thumb {
+  filter: saturate(0.55) brightness(0.78);
 }
 [data-chapter='artifacts'] .ar-ver b {
   font-family: var(--mono);
   font-weight: 500;
-  width: 26px;
+  width: 30px;
 }
 [data-chapter='artifacts'] .ar-ver span {
   color: oklch(0.82 0.1 205);
+  font-size: 15px;
 }
 [data-chapter='artifacts'] .ar-ver time {
   margin-left: auto;
   color: oklch(0.74 0.012 235);
-  font-size: 13px;
+  font-size: 15px;
+}
+[data-chapter='artifacts'] .ar-vers-f {
+  margin-top: auto;
+  font-size: 13.5px;
+  color: oklch(0.7 0.012 235);
 }
 
 /* native files shelf */

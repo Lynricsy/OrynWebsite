@@ -84,7 +84,7 @@ export class WorkbenchScreens {
       img.style.cssText = `position:absolute;left:${-c.x}px;top:${-c.y}px;width:${SHOT.w}px;height:${SHOT.h}px;max-width:none;object-fit:fill`;
       el.appendChild(img);
       const vitrine = layer.panel(el, { width: c.w * PX, pxWidth: c.w, pxHeight: c.h, radius: 16, className: 'wb-pane-frame' });
-      const sheet = new LightScreen({ w: c.w * PX + SHEET_MARGIN * 2, h: c.h * PX + SHEET_MARGIN * 2, face: 1.04, rim: 2.2, radius: 0.07 });
+      const sheet = new LightScreen({ w: c.w * PX + SHEET_MARGIN * 2, h: c.h * PX + SHEET_MARGIN * 2, face: 0.97, rim: 1.6, radius: 0.07 });
       this.group.add(sheet.group);
       panes[n] = { name: n, vitrine, sheet, w: c.w * PX, h: c.h * PX };
     }

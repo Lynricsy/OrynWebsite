@@ -101,7 +101,7 @@ export class LightScreen {
     this.halo = new Mesh(haloGeo, new ShaderMaterial({
       uniforms: {
         uSize: { value: new Vector2(o.w + spread * 2, o.h + spread * 2) }, uPane: { value: size }, uR: { value: r },
-        uI: { value: 0.32 }, uO: { value: 1 },
+        uI: { value: 0.14 }, uO: { value: 1 },
       },
       vertexShader: VS, fragmentShader: HALO_FS, transparent: true, depthWrite: false, blending: AdditiveBlending,
     }));
@@ -150,7 +150,7 @@ export class LightScreen {
   }
 
   /** Face light / rim (e.g. dim the side sheets while the middle one reads). */
-  setLight(face: number, rim: number, halo = 0.32): void {
+  setLight(face: number, rim: number, halo = 0.14): void {
     for (const m of [this.sheet.material, this.refl.material]) {
       m.uniforms['uFace']!.value = face;
       m.uniforms['uRim']!.value = rim;
