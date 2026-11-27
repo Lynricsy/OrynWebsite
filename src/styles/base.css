@@ -404,7 +404,8 @@ figure.vitrine {
 }
 
 @media (max-width: 760px) {
-  .site-nav nav a:not(.gh) {
+  /* 窄屏只收起站内章节跳转，文档与 GitHub 两个外链保留 */
+  .site-nav nav a[data-goto] {
     display: none;
   }
 }
