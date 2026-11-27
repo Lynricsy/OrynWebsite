@@ -42,3 +42,51 @@ function focusWhenShown(selector: string): void {
   };
   requestAnimationFrame(tick);
 }
+
+/*
+ * 复制按钮：<button data-copy="选择器"> 复制所在区块内匹配元素的文字（多个用换行连接）。
+ * 放在站点层是因为静态降级不跑章节工厂；普通 HTTP 下没有 navigator.clipboard，退回 execCommand，
+ * 两者都失败就选中原文，提示手动复制。
+ */
+document.addEventListener('click', e => {
+  const btn = (e.target as Element | null)?.closest<HTMLButtonElement>('button[data-copy]');
+  if (!btn) return;
+  const scope = btn.closest('section') ?? document.body;
+  const nodes = [...scope.querySelectorAll(btn.dataset['copy']!)];
+  if (!nodes.length) return;
+  void copyText(nodes.map(n => n.textContent ?? '').join('\n')).then(ok => {
+    if (!ok) selectNodes(nodes);
+    btn.textContent = ok ? '已复制' : '已选中，按 Ctrl/⌘ C';
+    btn.dataset['done'] = ok ? '1' : 'manual';
+  });
+});
+
+async function copyText(text: string): Promise<boolean> {
+  if (window.isSecureContext && navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch { /* 权限被拒：继续走 execCommand */ }
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch { /* 不支持 */ }
+  ta.remove();
+  return ok;
+}
+
+function selectNodes(nodes: Element[]): void {
+  const range = document.createRange();
+  range.setStartBefore(nodes[0]!);
+  range.setEndAfter(nodes[nodes.length - 1]!);
+  const sel = getSelection();
+  sel?.removeAllRanges();
+  sel?.addRange(range);
+}

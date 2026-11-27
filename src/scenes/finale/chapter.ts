@@ -28,7 +28,6 @@ const DAWN = { day: 0.5, moonOffset: SUN_R * 1.02, corona: 0.9 };
 const create: ChapterFactory = ctx => {
   const flat = ctx.shared('salt-flat', () => new SaltFlat(ctx.renderer));
   const camera = new PerspectiveCamera(30, 16 / 9, 0.1, 9000);
-  const sec = ctx.section;
   const T = ctx.text;
 
   const starMat = new ShaderMaterial({
@@ -38,17 +37,6 @@ const create: ChapterFactory = ctx => {
     transparent: true, depthTest: false, depthWrite: false, blending: AdditiveBlending,
   });
   const star = new FullScreenQuad(starMat);
-
-  /* copy all quick-start commands */
-  const copyBtn = sec.querySelector<HTMLButtonElement>('.fi-copy-btn')!;
-  const cmds = [...sec.querySelectorAll('.fi-card pre code')].map(c => c.textContent ?? '').join('\n');
-  const onCopy = () => {
-    void navigator.clipboard?.writeText(cmds).then(() => {
-      copyBtn.textContent = '已复制';
-      copyBtn.dataset['done'] = '1';
-    });
-  };
-  copyBtn.addEventListener('click', onCopy);
 
   T.band('.fi-copy .kicker', 0.03, 1);
   T.rise('.fi-h', 0.04, { span: 0.1 });
@@ -128,7 +116,6 @@ const create: ChapterFactory = ctx => {
     },
 
     dispose() {
-      copyBtn.removeEventListener('click', onCopy);
       star.dispose();
       starMat.dispose();
     },
