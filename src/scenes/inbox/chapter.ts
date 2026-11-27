@@ -19,8 +19,12 @@ const STARS: ReadonlyArray<{ x: number; y: number; need: boolean }> = [
   { x: 0.08, y: 0.4, need: false },
 ];
 const LINES: ReadonlyArray<readonly [number, number]> = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [2, 6]];
-/** Where each note's leader lands on the triage desk (CSS px of inbox-dark, 800 × 733). */
-const TARGETS: ReadonlyArray<readonly [number, number]> = [[392, 64], [470, 225], [312, 268], [560, 612]];
+/** Where each note's leader lands: y (CSS px of inbox-dark, 800 × 733) on the desk's right edge, just outside it. */
+const TARGETS: readonly number[] = [64, 225, 268, 612];
+/** The two "等你处理" rows (y in desk px): the two need stars fall onto status dots beside them, outside the card. */
+const ROWS: Readonly<Record<number, number>> = { 1: 165, 3: 331 };
+/** Gap between the desk's right edge and the dots / leader ends (desk px). */
+const EDGE = 16;
 
 /** Chapter grouping + feature-map numbers for the palette. */
 const GROUP: Record<string, string> = {
@@ -48,7 +52,7 @@ function buildPalette(list: HTMLElement): HTMLAnchorElement[] {
       list.appendChild(h);
     }
     const a = document.createElement('a');
-    a.href = `#${def.id}`;
+    a.href = `#ch-${def.id}`;
     a.dataset['goto'] = `${def.id}:${def.id === 'hero' ? 0 : 0.5}`;
     a.dataset['q'] = `${def.title} ${def.id}`.toLowerCase();
     const n = NUM[def.id];
@@ -80,7 +84,17 @@ const create: ChapterFactory = ctx => {
 
   /* constellation (sky stars) + their DOM labels */
   const starDirs = STARS.map(() => new Vector3());
+  const starNdc = STARS.map(s => ({ x: s.x, y: s.y }));
+  const landNdc = STARS.map(() => ({ x: 0, y: 0 }));
+  const curNdc = STARS.map(() => ({ x: 0, y: 0 }));
   const starPx = STARS.map(() => ({ x: 0, y: 0 }));
+  /** Nearest need star of each star (the constellation collapses into the two that need you). */
+  const home = STARS.map((s, i) => {
+    if (s.need) return i;
+    let best = 1, bd = Infinity;
+    STARS.forEach((t, j) => { const d = (t.x - s.x) ** 2 + (t.y - s.y) ** 2; if (t.need && d < bd) { bd = d; best = j; } });
+    return best;
+  });
   const sayDir = topicDir(SAY, new Vector3());
   const look: NightLook = {
     dusk: 0, stars: 1, skyAngle: SPIN, win: 0, cool: 1,
@@ -91,12 +105,19 @@ const create: ChapterFactory = ctx => {
   };
   const starEls = [...sec.querySelectorAll<HTMLElement>('.ib-star')];
   const lines = q<SVGPathElement>('.ib-lines');
+  const pair = q<SVGPathElement>('.ib-pair');
   const skySvg = q<SVGSVGElement>('.ib-sky');
   let linesLen = 1;
+  const toPx = (n: { x: number; y: number }, o: { x: number; y: number }) => {
+    o.x = (n.x * 0.5 + 0.5) * vp.width;
+    o.y = (-n.y * 0.5 + 0.5) * vp.height;
+  };
+  const linePath = () => LINES.map(([a, b]) => `M${starPx[a]!.x.toFixed(1)} ${starPx[a]!.y.toFixed(1)}L${starPx[b]!.x.toFixed(1)} ${starPx[b]!.y.toFixed(1)}`).join('');
 
   /* leaders from the notes into the desk */
   const leaderSvg = q<SVGSVGElement>('.ib-leaders');
   const leader = leaderSvg.querySelector('path')!;
+  const scrim = q<HTMLElement>('.ib-scrim');
   const notes = [...sec.querySelectorAll<HTMLElement>('.ib-note')];
   const local = new Vector3();
   const pt = { x: 0, y: 0, z: 0 };
@@ -144,14 +165,14 @@ const create: ChapterFactory = ctx => {
   };
   addEventListener('keydown', onGlobalKey);
 
-  T.band('.ib-line', 0.08, 0.3, { y: 8, blur: 6 });
-  T.band('.ib-head .kicker', 0.32, 0.66);
-  T.rise('.ib-h', 0.325, { span: 0.06, out: 0.66 });
-  T.band('.ib-note[data-k="0"]', 0.4, 0.64, { y: 8 });
-  T.band('.ib-note[data-k="1"]', 0.43, 0.64, { y: 8 });
-  T.band('.ib-note[data-k="2"]', 0.46, 0.64, { y: 8 });
-  T.band('.ib-note[data-k="3"]', 0.49, 0.64, { y: 8 });
-  T.band('.ib-pal-wrap', 0.66, 0.95, { y: 40, fadeIn: 0.06, blur: 4 });
+  T.band('.ib-line', 0, 0.17, { y: 8, blur: 6, fadeIn: 0.03 });
+  T.band('.ib-head .kicker', 0.2, 0.62);
+  T.rise('.ib-h', 0.205, { span: 0.06, out: 0.62 });
+  T.band('.ib-note[data-k="0"]', 0.3, 0.6, { y: 8 });
+  T.band('.ib-note[data-k="1"]', 0.33, 0.6, { y: 8 });
+  T.band('.ib-note[data-k="2"]', 0.36, 0.6, { y: 8 });
+  T.band('.ib-note[data-k="3"]', 0.39, 0.6, { y: 8 });
+  T.band('.ib-pal-wrap', 0.62, 0.98, { y: 40, fadeIn: 0.06, blur: 4 });
 
   return {
     scene: night.scene,
@@ -165,17 +186,14 @@ const create: ChapterFactory = ctx => {
       skyCamera(ref, 1);
       ref.updateMatrixWorld();
       const wide = ref.aspect > 1.3;
-      /* constellation: NDC → world direction → celestial (undo the mainline spin) */
       STARS.forEach((s, i) => {
-        const d = starDirs[i]!.set(wide ? s.x : s.x * 0.7 + 0.1, s.y, 0.5).unproject(ref).sub(ref.position).normalize();
-        night.skyToWorld(-SPIN, d, d);
-        starPx[i]!.x = ((wide ? s.x : s.x * 0.7 + 0.1) * 0.5 + 0.5) * v.width;
-        starPx[i]!.y = (-s.y * 0.5 + 0.5) * v.height;
+        starNdc[i]!.x = wide ? s.x : s.x * 0.7 + 0.1;
+        starNdc[i]!.y = s.y;
+        toPx(starNdc[i]!, starPx[i]!);
       });
       skySvg.setAttribute('viewBox', `0 0 ${v.width} ${v.height}`);
-      lines.setAttribute('d', LINES.map(([a, b]) => `M${starPx[a]!.x.toFixed(1)} ${starPx[a]!.y.toFixed(1)}L${starPx[b]!.x.toFixed(1)} ${starPx[b]!.y.toFixed(1)}`).join(''));
+      lines.setAttribute('d', linePath());
       linesLen = lines.getTotalLength();
-      lines.style.strokeDasharray = `${linesLen.toFixed(1)}`;
       starEls.forEach(el => {
         const p = starPx[Number(el.dataset['i'])]!;
         el.style.transform = `translate(${(p.x + 4).toFixed(1)}px, ${(p.y - 9).toFixed(1)}px)`;
@@ -183,6 +201,14 @@ const create: ChapterFactory = ctx => {
       pinVitrine(desk, ref, wide ? -0.14 : 0, -0.1, 3, v, readScale(v) * 0.78);
       deskRest.copy(desk.object.position);
       deskFrom.copy(deskRest).addScaledVector(desk.object.up.clone().applyQuaternion(desk.object.quaternion), -0.5);
+      /* landing dots for the need stars: beside their rows, just outside the desk's right edge */
+      desk.object.updateMatrixWorld();
+      for (const [i, y] of Object.entries(ROWS)) {
+        local.set(400 + EDGE, 366.5 - y, 0);
+        desk.object.localToWorld(local).project(ref);
+        landNdc[Number(i)]!.x = local.x;
+        landNdc[Number(i)]!.y = local.y;
+      }
       leaderSvg.setAttribute('viewBox', `0 0 ${v.width} ${v.height}`);
     },
 
@@ -191,38 +217,60 @@ const create: ChapterFactory = ctx => {
       else skyCamera(camera, 1);
       camera.updateMatrixWorld();
 
-      /* the constellation lights star by star, then its lines draw */
+      /* the constellation lights star by star and its lines draw; then it collapses into the two stars
+         that need you, and those fall onto status dots beside their rows — outside the card */
       const tp = look.topics!;
+      const fall = easeOutCubic(ss(0.12, 0.24, u));
+      for (const i of [1, 3]) {
+        curNdc[i]!.x = starNdc[i]!.x + (landNdc[i]!.x - starNdc[i]!.x) * fall;
+        curNdc[i]!.y = starNdc[i]!.y + (landNdc[i]!.y - starNdc[i]!.y) * fall;
+      }
       STARS.forEach((s, i) => {
-        const on = ss(0.02 + i * 0.022, 0.06 + i * 0.022, u);
-        tp[i]!.b = on * (s.need ? 1.7 : 0.75);
+        if (!s.need) {
+          const h = curNdc[home[i]!]!;
+          const k = easeOutCubic(ss(0.12, 0.2, u));
+          curNdc[i]!.x = starNdc[i]!.x + (h.x - starNdc[i]!.x) * k;
+          curNdc[i]!.y = starNdc[i]!.y + (h.y - starNdc[i]!.y) * k;
+        }
+        const d = starDirs[i]!.set(curNdc[i]!.x, curNdc[i]!.y, 0.5).unproject(ref).sub(ref.position).normalize();
+        night.skyToWorld(-SPIN, d, d);
+        const on = ss(0.005 + i * 0.012, 0.035 + i * 0.012, u);
+        tp[i]!.b = s.need
+          ? on * 1.7 * (1 - 0.35 * fall) * (1 - ss(0.32, 0.38, u))
+          : on * 0.75 * (1 - ss(0.12, 0.19, u));
+        toPx(curNdc[i]!, starPx[i]!);
       });
-      tp[STARS.length]!.b = SAY_REST * (1 - 0.5 * ss(0, 0.2, u));
-      const draw = ss(0.1, 0.3, u);
-      const linesOn = 1 - ss(0.62, 0.7, u);
-      lines.style.strokeDashoffset = (linesLen * (1 - draw)).toFixed(1);
-      setStyle(skySvg, 'opacity', linesOn.toFixed(3));
+      tp[STARS.length]!.b = SAY_REST * (1 - 0.5 * ss(0, 0.16, u));
+      lines.setAttribute('d', linePath());
+      lines.style.strokeDasharray = u < 0.12 ? linesLen.toFixed(1) : 'none';
+      lines.style.strokeDashoffset = (linesLen * (1 - ss(0.03, 0.12, u))).toFixed(1);
+      setStyle(lines, 'opacity', (1 - ss(0.14, 0.19, u)).toFixed(3));
+      // the two landed dots, bracketed together outside the card's edge
+      const a = starPx[1]!, b = starPx[3]!;
+      pair.setAttribute('d', `M${(a.x + 8).toFixed(1)} ${a.y.toFixed(1)}h10V${b.y.toFixed(1)}h-10`);
+      setStyle(pair, 'opacity', (ss(0.21, 0.25, u) * (1 - ss(0.32, 0.38, u))).toFixed(3));
+      setStyle(skySvg, 'opacity', (u < 0.4 ? 1 : 0).toFixed(0));
       starEls.forEach(el => {
         const i = Number(el.dataset['i']);
         const need = el.classList.contains('ib-need');
-        const o = need ? bump(u, 0.14 + i * 0.02, 0.36, 0.05, 0.04) : bump(u, 0.12, 0.33, 0.05, 0.04) * 0.9;
+        const o = need ? bump(u, 0.03 + i * 0.008, 0.13, 0.03, 0.025) : bump(u, 0.04, 0.12, 0.03, 0.025) * 0.9;
         setStyle(el, 'opacity', o.toFixed(3));
       });
 
       /* the desk rises out of the constellation, then steps back for ⌘K */
-      const k = easeOutCubic(ss(0.33, 0.42, u));
+      const k = easeOutCubic(ss(0.14, 0.24, u));
       desk.object.position.lerpVectors(deskFrom, deskRest, k);
-      desk.setOpacity(ss(0.33, 0.39, u) * (1 - 0.8 * ss(0.63, 0.7, u)) * (1 - ss(0.93, 0.97, u)));
+      desk.setOpacity(ss(0.14, 0.2, u) * (1 - 0.8 * ss(0.58, 0.64, u)) * (1 - ss(0.92, 0.96, u)));
 
-      /* leaders: note → desk */
-      const lo = bump(u, 0.42, 0.64, 0.05, 0.03);
+      /* leaders: note → a dot just outside the desk's right edge, level with what it explains */
+      const lo = bump(u, 0.32, 0.6, 0.04, 0.03);
       setStyle(leaderSvg, 'opacity', lo.toFixed(3));
+      setStyle(scrim, 'opacity', lo.toFixed(3));
       if (lo > 0) {
         desk.object.updateMatrixWorld();
         let d = '';
         notes.forEach((n, i) => {
-          const [tx, ty] = TARGETS[i]!;
-          local.set(tx - 400, 366.5 - ty, 0);
+          local.set(400 + EDGE, 366.5 - TARGETS[i]!, 0);
           desk.object.localToWorld(local);
           project(camera, local, vp, pt);
           const nx = n.offsetLeft - 16, ny = n.offsetTop + 9;
@@ -230,7 +278,7 @@ const create: ChapterFactory = ctx => {
         });
         leader.setAttribute('d', d);
       }
-      palOpen = u > 0.66 && u < 0.95 && f.exit === 0;
+      palOpen = u > 0.62 && u < 0.97 && f.exit === 0;
 
       const p = f.post;
       p.exposure = 1.1;

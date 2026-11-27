@@ -37,13 +37,18 @@ const FEED = /* html */`
 
 const COMPOSER = '<div class="cl-comp"><input type="text" placeholder="引导正在进行的回合…" aria-label="引导正在进行的回合" spellcheck="false"><b aria-hidden="true">↑</b></div>';
 
+/**
+ * Shells tile the right two-thirds of the frame without overlapping each other or the caption (bottom-left):
+ * phone + desktop on top, terminal + browser below and to the right of the caption. `x`/`y` are NDC of the
+ * shell centre in the settled gaze, `k` its reading scale.
+ */
 const SHELLS = [
   {
-    key: 'phone', w: 232, h: 440, x: -0.7, y: 0.22, d: 2.2, label: '手机',
+    key: 'phone', w: 232, h: 440, x: -0.144, y: 0.311, d: 2.2, k: 1, label: '手机',
     html: `<div class="cl-shell cl-phone"><div class="cl-notch"><i></i></div><div class="cl-pill">${TITLE}<small>Oryn · 就绪</small></div><div class="cl-view">${FEED}</div>${COMPOSER}</div>`,
   },
   {
-    key: 'desk', w: 610, h: 384, x: -0.12, y: 0.3, d: 3.0, label: '桌面 App',
+    key: 'desk', w: 610, h: 384, x: 0.479, y: 0.36, d: 3.0, k: 1, label: '桌面 App',
     html: /* html */`<div class="cl-shell cl-desk">
       <aside class="cl-side"><div class="cl-dots"><i></i><i></i><i></i></div><div class="cl-brand">${LOGO}Oryn</div>
         <p class="sec">需要你 · 2</p><p class="need">审查出站代理 git smart-HTTP 仓库路径边界</p><p class="need">Sysbox DinD 内层容器镜像缓存与快照</p>
@@ -52,11 +57,11 @@ const SHELLS = [
     </div>`,
   },
   {
-    key: 'web', w: 450, h: 306, x: 0.62, y: 0.4, d: 3.6, label: '浏览器',
+    key: 'web', w: 400, h: 290, x: 0.703, y: -0.427, d: 3.6, k: 0.9, label: '浏览器',
     html: `<div class="cl-shell cl-web"><div class="cl-chrome"><div class="cl-dots"><i></i><i></i><i></i></div><div class="cl-url">localhost:7600<b>/t/${THREAD_ID.slice(0, 12)}…</b></div></div><div class="cl-main"><div class="cl-view">${FEED}</div>${COMPOSER}</div></div>`,
   },
   {
-    key: 'term', w: 480, h: 246, x: 0.52, y: -0.22, d: 2.6, label: '终端',
+    key: 'term', w: 430, h: 232, x: 0.147, y: -0.471, d: 2.6, k: 0.9, label: '终端',
     html: /* html */`<div class="cl-shell cl-term"><header><div class="cl-dots"><i></i><i></i><i></i></div>oryn thread attach</header>
       <div class="cl-view">
         <div class="t-l t-cmd"><i>$</i> oryn thread attach ${THREAD_ID}</div>
@@ -128,10 +133,10 @@ const create: ChapterFactory = ctx => {
       const wide = ref.aspect > 1.3;
       for (const s of shells) {
         const d = s.def;
-        pinVitrine(s.v, ref, wide ? d.x : d.x * 0.5, d.y, d.d, v, readScale(v) * (d.key === 'web' ? 0.9 : 1));
+        pinVitrine(s.v, ref, wide ? d.x : d.x * 0.5, d.y, d.d, v, readScale(v) * d.k);
       }
-      // the caption marks a night-side point in the clear strip between the phone and the terminal
-      ray.set(wide ? -0.25 : 0.1, -0.33, 0.5).unproject(ref).sub(ref.position).normalize();
+      // the caption marks a night-side point low in the gap between the caption and the browser
+      ray.set(wide ? 0.02 : 0.1, -0.84, 0.5).unproject(ref).sub(ref.position).normalize();
       const b = ref.position.dot(ray);
       const disc = b * b - (ref.position.lengthSq() - 1);
       lightsAt.copy(ref.position).addScaledVector(ray, -b - Math.sqrt(Math.max(0, disc)));
@@ -165,7 +170,7 @@ const create: ChapterFactory = ctx => {
       desk.object.updateMatrixWorld();
       desk.object.localToWorld(corner);
       project(camera, corner, vp, pt);
-      setStyle(hint, 'transform', `translate(${(pt.x + 170).toFixed(1)}px, ${pt.y.toFixed(1)}px)`);
+      setStyle(hint, 'transform', `translate(${pt.x.toFixed(1)}px, ${(pt.y - 8).toFixed(1)}px)`);
       setStyle(hint, 'opacity', (ss(0.3, 0.36, u) * (1 - ss(0.9, 0.94, u))).toFixed(3));
       project(camera, corner.copy(lightsAt), vp, pt);
       setStyle(lights, 'transform', `translate(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px)`);
@@ -173,8 +178,11 @@ const create: ChapterFactory = ctx => {
 
       const p = f.post;
       // the eclipse close-up (telephoto on the corona) is exposed down so the corona keeps its filaments
-      const tele = ss(0.12, 0.28, f.exit) * (1 - ss(0.4, 0.5, f.exit));
+      const tele = ss(0.12, 0.28, f.exit) * (1 - ss(0.39, 0.42, f.exit));
       p.exposure = 1.0 - 0.45 * tele;
+      // the whip from the corona down the axis happens inside the corona's glare (no empty sky on screen)
+      const whip = Math.sin(Math.PI * ss(0.375, 0.445, f.exit));
+      p.flash = 0.75 * whip * whip;
       p.bloomThreshold = 1.4;
       p.bloomStrength = 0.5 - 0.3 * tele;
       p.bloomRadius = 0.6;

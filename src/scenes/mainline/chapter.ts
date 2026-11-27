@@ -40,6 +40,7 @@ const create: ChapterFactory = ctx => {
   const ticks = q<SVGPathElement>('.ml-dial-ticks');
   const labels = q<SVGGElement>('.ml-dial-labels');
   const gate = q<SVGPathElement>('.ml-gate');
+  const lead = q<SVGPathElement>('.ml-lead');
   const gateT = q<SVGTextElement>('.ml-gate-t');
   const dialT = q<SVGTextElement>('.ml-dial-t');
 
@@ -103,9 +104,14 @@ const create: ChapterFactory = ctx => {
     dialT.setAttribute('x', pt.x.toFixed(1));
     dialT.setAttribute('y', (pt.y - 8).toFixed(1));
     gate.setAttribute('d', `M${screenAt(0, RHO - 1.6 * DEG)}L${screenAt(0, RHO + 1.6 * DEG)}`);
-    projSky(ringDir(0, RHO + 2.6 * DEG, w));
-    gateT.setAttribute('x', (pt.x - 18).toFixed(1));
-    gateT.setAttribute('y', pt.y.toFixed(1));
+    // the fixed annotation slot: outside the ring, up and left of the checkpoint, joined by one leader
+    projSky(ringDir(0, RHO + 2.2 * DEG, w));
+    const ax = pt.x, ay = pt.y;
+    gateT.setAttribute('x', (ax + 10).toFixed(1));
+    gateT.setAttribute('y', (ay + 2).toFixed(1));
+    lead.setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)}L${(ax - 30).toFixed(1)} ${(ay - 40).toFixed(1)}L${(ax - 54).toFixed(1)} ${(ay - 40).toFixed(1)}`);
+    setStyle(tagsBox, 'right', `${(vp.width - (ax - 62)).toFixed(1)}px`);
+    setStyle(tagsBox, 'top', `${(ay - 40).toFixed(1)}px`);
   };
 
   const look: NightLook = { dusk: 0, stars: 1, skyAngle: 0, win: 0.55, cool: 1, topics };
@@ -147,14 +153,13 @@ const create: ChapterFactory = ctx => {
           t.b = 0.22;
         }
         if (i !== PAUSED) spent += at;
-        night.skyToWorld(spin, t.dir, w);
-        project(camera, w.multiplyScalar(1000).add(camera.position), vp, pt);
-        const tag = tags[i]!;
-        const vis = i === SAY ? bump(u, c - 0.1, c + 0.14, 0.03, 0.04) : bump(u, c - 0.09, c + 0.07, 0.03, 0.03);
-        setStyle(tag, 'transform', `translate(${(pt.x + 16).toFixed(1)}px, ${(pt.y - 12).toFixed(1)}px)`);
-        setStyle(tag, 'opacity', (pt.z < 1 ? vis : 0).toFixed(3));
-        setStyle(tag, '--v', ss(c - 0.005, c + 0.02, u).toFixed(3));
+        // one topic at a time in the fixed slot: from just before it reaches the checkpoint until the next one comes
+        const next = CROSS[i + 1];
+        const end = next === undefined ? 0.97 : next - 0.035;
+        setStyle(tags[i]!, 'opacity', bump(u, c - 0.035, end, 0.02, 0.02).toFixed(3));
+        setStyle(tags[i]!, '--v', ss(c - 0.005, c + 0.02, u).toFixed(3));
       }
+      setStyle(lead, 'opacity', bump(u, CROSS[0] - 0.035, 0.97, 0.02, 0.02).toFixed(3));
       setStyle(fill, 'stroke-dasharray', `${(dialLen * spent * 0.07).toFixed(1)} 99999`);
       card.setOpacity(ss(CARD_AT, CARD_AT + 0.04, u) * (1 - ss(0.94, 0.98, u)));
 

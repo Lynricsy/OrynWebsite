@@ -70,12 +70,14 @@ export function syzygyCamera(cam: PerspectiveCamera, t: number, umbra: Vector3):
   hp.copy(cam.position);
   cam.getWorldDirection(hd);
   hu.copy(cam.up);
-  const alt = 0.35 * Math.pow(0.004 / 0.35, ss(0.52, 1, t));
+  const alt = 0.35 * Math.pow(0.004 / 0.35, ss(0.46, 1, t));
   axisPt.copy(umbra).addScaledVector(SUN_DIR, alt);
   cam.position.lerpVectors(hp, axisPt, ss(0, 0.3, t));
   // U: the swing direction, perpendicular to the axis, roughly "away from the planet's up"
   U.copy(umbra).addScaledVector(SUN_DIR, -umbra.dot(SUN_DIR)).normalize();
-  const sw = ss(0.4, 0.56, t);
+  // hold the telephoto corona until the whip; the whip (straight down the axis) and the lens opening both
+  // happen inside the corona's glare (flash, see clients chapter), so no empty sky reaches the screen
+  const sw = ss(0.39, 0.43, t);
   if (sw <= 0) {
     const k = ss(0.02, 0.2, t);
     d0.copy(hd).lerp(SUN_DIR, k).normalize();
@@ -86,7 +88,7 @@ export function syzygyCamera(cam: PerspectiveCamera, t: number, umbra: Vector3):
     d0.copy(SUN_DIR).multiplyScalar(Math.cos(th)).addScaledVector(U, Math.sin(th));
     cam.up.copy(SUN_DIR).multiplyScalar(-Math.sin(th)).addScaledVector(U, Math.cos(th));
   }
-  cam.fov = lerp(lerp(FOV_ORBIT, 3.2, ss(0.06, 0.3, t)), 40, ss(0.38, 0.56, t));
+  cam.fov = lerp(lerp(FOV_ORBIT, 3.2, ss(0.06, 0.28, t)), 40, ss(0.395, 0.425, t));
   cam.updateProjectionMatrix();
   cam.lookAt(d0.add(cam.position));
   return alt;

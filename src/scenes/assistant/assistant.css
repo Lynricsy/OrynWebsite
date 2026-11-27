@@ -23,6 +23,20 @@
   transform: translateY(-50%);
   width: min(29vw, 410px);
   font-family: var(--sc);
+  isolation: isolate;
+}
+/* local scrim: the brine and the far shoreline step back behind the column (no solid card) */
+[data-chapter='assistant'] .as-page::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -90px -110px -90px calc(-1 * var(--pad) - 40px);
+  /* the level gaze puts the far shoreline at mid-height: a soft extra band there, so it never reads through the list */
+  background:
+    linear-gradient(to bottom, transparent 43%, rgb(3 5 9 / 0.65) 48.5%, rgb(3 5 9 / 0.65) 52.5%, transparent 58%),
+    rgb(3 5 9 / 0.86);
+  mask-image: radial-gradient(closest-side at 45% 52%, #000 50%, transparent 100%);
+  pointer-events: none;
 }
 [data-chapter='assistant'] .as-h {
   margin-top: 18px;
@@ -293,4 +307,7 @@
   margin: 0 var(--pad);
   padding: 28px;
   background: rgb(7 10 18 / 0.72);
+}
+.static [data-chapter='assistant'] .as-page::before {
+  display: none;
 }

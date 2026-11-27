@@ -9,8 +9,8 @@ import { EYE, POLE, SCREEN, STELE } from './night-lake';
  */
 export const FOV_WALK = 36;
 export const FOV_SKY = 54;
-/** Distance from the stele face during the hold (screen ≈ 830 px wide on a 900 px tall viewport). */
-const HOLD_D = 8.6;
+/** Distance from the stele face during the hold (screen ≈ 810 px wide on a 900 px tall viewport). */
+const HOLD_D = 9.1;
 const FACE_Z = STELE.z + STELE.d / 2;
 const START = { x: -9, z: 0 };
 
@@ -30,8 +30,8 @@ export function aim(cam: PerspectiveCamera, pos: Vector3, target: Vector3, extra
   cam.lookAt(tgt.copy(pos).add(tmp));
 }
 
-/** Lateral offset so the stele sits at 64% of the frame width during the hold. */
-const holdX = (aspect: number) => STELE.x - 0.28 * aspect * HOLD_D * Math.tan((FOV_WALK * DEG) / 2);
+/** Lateral offset so the stele sits at ~67% of the frame width during the hold (clear of the text column). */
+const holdX = (aspect: number) => STELE.x - 0.34 * aspect * HOLD_D * Math.tan((FOV_WALK * DEG) / 2);
 
 const pos = new Vector3();
 const look = new Vector3();
@@ -78,7 +78,7 @@ export function ascentCamera(cam: PerspectiveCamera, t: number): void {
   holdPose(cam.aspect, pos).add(tmp.set(-5, 0, 1.5));
   const alt = EYE + Math.pow(ss(0.02, 1, t), 2.2) * 5200;
   const yaw = skyYaw + 10 * DEG * ss(0, 1, t);
-  const pitch = lerp(SKY_PITCH, -16, ss(0, 0.75, t)) * DEG;
+  const pitch = lerp(SKY_PITCH, -16, ss(0, 0.5, t)) * DEG;
   cam.fov = lerp(FOV_SKY, 62, ss(0.1, 1, t));
   cam.updateProjectionMatrix();
   cam.position.set(pos.x, alt, pos.z);

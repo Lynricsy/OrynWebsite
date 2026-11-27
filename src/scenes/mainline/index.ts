@@ -7,7 +7,7 @@ import './mainline.css';
 export const mainline: ChapterDef = {
   id: 'mainline',
   title: '主线与后台研究',
-  length: 240,
+  length: 210,
   html,
   nav: 'light',
   poster: '/env/g5-night/poster-mainline.jpg',

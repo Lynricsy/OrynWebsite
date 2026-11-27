@@ -11,6 +11,11 @@
   stroke-width: 0.8;
   stroke-linecap: round;
 }
+[data-chapter='inbox'] .ib-pair {
+  fill: none;
+  stroke: rgb(255 207 150 / 0.7);
+  stroke-width: 0.8;
+}
 [data-chapter='inbox'] .ib-star {
   position: absolute;
   left: 0;
@@ -80,6 +85,16 @@
   inset: 0;
   width: 100%;
   height: 100%;
+}
+/* local scrim behind the notes column (follows the leaders in and out) */
+[data-chapter='inbox'] .ib-scrim {
+  position: absolute;
+  left: calc(71% - 60px);
+  right: 0;
+  top: 14%;
+  bottom: 10%;
+  background: radial-gradient(closest-side at 40% 50%, rgb(3 5 9 / 0.78) 0%, rgb(3 5 9 / 0.6) 60%, rgb(3 5 9 / 0) 100%);
+  opacity: 0;
 }
 [data-chapter='inbox'] .ib-leaders path {
   fill: none;

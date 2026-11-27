@@ -88,8 +88,8 @@ const create: ChapterFactory = ctx => {
       night.resize(v);
       assistantCamera(ref, 0.86, 1);
       const k = readScale(v);
-      pinVitrine(lib, ref, 0.24, -0.5, 5.2, v, k * 0.86);
-      pinVitrine(card, ref, 0.2, -0.53, 4.8, v, k);
+      pinVitrine(lib, ref, 0.32, -0.5, 5.2, v, k * 0.86);
+      pinVitrine(card, ref, 0.3, -0.53, 4.8, v, k);
       for (const s of sats) {
         s.rest.copy(s.v.object.position);
         s.from.set(STELE.x - 0.6, 1.2, STELE.z + STELE.d / 2 + 0.2);

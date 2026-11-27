@@ -10,8 +10,8 @@ import { POLE } from '../assistant/night-lake';
 export const RHO = 11 * DEG;
 export const DIAL_RHO = 15 * DEG;
 export const SPIN = 100 * DEG;
-const SPIN_A = 0.22, SPIN_B = 0.92;
-export const CROSS = [0.3, 0.42, 0.55, 0.7, 0.9] as const;
+const SPIN_A = 0.22, SPIN_B = 0.82;
+export const CROSS = [0.3, 0.42, 0.55, 0.66, 0.77] as const;
 export const SAY = 2;
 export const PAUSED = 4;
 

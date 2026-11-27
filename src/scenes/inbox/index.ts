@@ -7,7 +7,7 @@ import './inbox.css';
 export const inbox: ChapterDef = {
   id: 'inbox',
   title: '收件箱与命令面板',
-  length: 230,
+  length: 190,
   html,
   nav: 'light',
   poster: '/env/g5-night/poster-inbox.jpg',
