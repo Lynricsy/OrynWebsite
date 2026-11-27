@@ -120,7 +120,7 @@
 }
 /* keycaps: light glass, a faint lower lip so they still read as keys */
 [data-chapter='selection'] kbd {
-  --ui-glass: rgb(252 252 251 / 0.95);
+  --ui-glass: rgb(252 252 251 / 0.66);
   display: inline-grid;
   place-items: center;
   min-width: 58px;
@@ -160,7 +160,7 @@
   border-radius: 7px;
 }
 [data-chapter='selection'] .se-undo {
-  --ui-glass: rgb(252 252 251 / 0.95);
+  --ui-glass: rgb(252 252 251 / 0.68);
   display: none;
   min-height: 28px;
   margin-left: 12px;
@@ -188,7 +188,7 @@
   color: oklch(0.21 0.015 235);
 }
 [data-chapter='selection'] .se-menu {
-  --ui-glass: oklch(0.992 0.003 235 / 0.96);
+  --ui-glass: oklch(0.992 0.003 235 / 0.84);
   display: flex;
   gap: 2px;
   padding: 4px;
@@ -211,7 +211,7 @@
   background: rgb(17 22 26 / 0.07);
 }
 [data-chapter='selection'] .se-card {
-  --ui-glass: oklch(0.992 0.003 235 / 0.96);
+  --ui-glass: oklch(0.992 0.003 235 / 0.84);
   width: 460px;
   padding: 13px 16px 12px;
   border-radius: var(--ui-r-lg);

@@ -49,14 +49,14 @@
 }
 /* teal glass for the call to action (the light room's accent), dark glass for the way out */
 [data-chapter='workbench'] .wb-try {
-  --ui-glass: color-mix(in oklab, #276e7a 97%, transparent);
+  --ui-glass: color-mix(in oklab, #276e7a 85%, transparent);
   --ui-glass-line: rgb(200 240 245 / 0.3);
   --ui-glass-hi: rgb(255 255 255 / 0.26);
   --ui-fg: #f4f8f9;
   padding: 0 18px 0 20px;
 }
 [data-chapter='workbench'] .wb-try:hover {
-  --ui-glass: color-mix(in oklab, var(--teal) 97%, transparent);
+  --ui-glass: color-mix(in oklab, var(--teal) 88%, transparent);
 }
 [data-chapter='workbench'] .wb-hint {
   font-family: var(--mono);
@@ -66,7 +66,7 @@
 }
 /* dark glass over a light room needs a denser tint to keep the label at ≥ 4.5:1 */
 [data-chapter='workbench'] .wb-close {
-  --ui-glass: rgb(17 22 26 / 0.94);
+  --ui-glass: rgb(12 16 19 / 0.72);
   display: none;
   padding: 0 14px 0 18px;
 }
@@ -164,7 +164,7 @@
 
 /* the info panel's fault line, as Oryn draws it (dot · message · light actions), floated as a light-glass strip */
 [data-chapter='workbench'] .wb-fault {
-  --ui-glass: rgb(252 252 253 / 0.95);
+  --ui-glass: rgb(252 252 253 / 0.82);
   margin-top: 8px;
   display: flex;
   align-items: center;

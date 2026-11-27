@@ -61,7 +61,7 @@
   transition: box-shadow 0.3s, translate 0.3s var(--ui-ease);
 }
 [data-chapter='files'] .fi-row.ui-glass.on {
-  --ui-glass: rgb(34 28 20 / 0.9);
+  --ui-glass: rgb(30 24 17 / 0.68);
   --ui-glass-line: rgb(255 241 207 / 0.24);
   --ui-glass-hi: rgb(255 241 207 / 0.14);
   --ui-blur: blur(18px) saturate(1.5);
@@ -127,7 +127,7 @@
 }
 /* drag hint: a dark-glass pill under the model */
 [data-chapter='files'] .fi-hint {
-  --ui-glass: rgb(24 20 14 / 0.88);
+  --ui-glass: rgb(20 16 11 / 0.62);
   --ui-glass-line: rgb(255 241 207 / 0.2);
   --ui-glass-hi: rgb(255 241 207 / 0.12);
   position: absolute;

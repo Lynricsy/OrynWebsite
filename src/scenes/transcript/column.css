@@ -380,7 +380,7 @@
 
 /* composer, at its captured place under the conversation: a light-glass slab floating over the column */
 :is([data-chapter='transcript'], [data-chapter='selection']) .tr-composer {
-  --ui-glass: oklch(0.985 0.004 235 / 0.96);
+  --ui-glass: oklch(0.985 0.004 235 / 0.84);
   --ui-glass-line: var(--line);
   position: absolute;
   left: 21.5px;
@@ -512,7 +512,7 @@
 }
 /* rewind toast: a dark-glass strip; its undo is a small glass button */
 :is([data-chapter='transcript'], [data-chapter='selection']) .tr-toast {
-  --ui-glass: oklch(0.24 0.015 235 / 0.95);
+  --ui-glass: oklch(0.22 0.015 235 / 0.84);
   --ui-fg: oklch(0.985 0.003 235);
   position: absolute;
   left: 50%;
