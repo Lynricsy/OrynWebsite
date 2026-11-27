@@ -123,7 +123,6 @@ const create: ChapterFactory = ctx => {
   const pt = { x: 0, y: 0, z: 0 };
 
   /* palette */
-  const pal = q<HTMLElement>('.ib-pal');
   const input = q<HTMLInputElement>('.ib-pal-in input');
   const items = buildPalette(q<HTMLElement>('.ib-pal-list'));
   let sel = items.findIndex(a => a.dataset['goto']?.startsWith('inbox:'));
@@ -151,19 +150,6 @@ const create: ChapterFactory = ctx => {
   };
   input.addEventListener('input', onInput);
   input.addEventListener('keydown', onKey);
-  /* ⌘K / Ctrl K anywhere while the night chapters are alive: glide here and focus the palette */
-  const jump = document.createElement('a');
-  jump.dataset['goto'] = 'inbox:0.8';
-  jump.hidden = true;
-  pal.appendChild(jump);
-  let palOpen = false;
-  const onGlobalKey = (e: KeyboardEvent) => {
-    if (e.key.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey)) return;
-    e.preventDefault();
-    if (!palOpen) jump.click();
-    input.focus({ preventScroll: true });
-  };
-  addEventListener('keydown', onGlobalKey);
 
   T.band('.ib-line', 0, 0.17, { y: 8, blur: 6, fadeIn: 0.03 });
   T.band('.ib-head .kicker', 0.2, 0.62);
@@ -278,7 +264,6 @@ const create: ChapterFactory = ctx => {
         });
         leader.setAttribute('d', d);
       }
-      palOpen = u > 0.62 && u < 0.97 && f.exit === 0;
 
       const p = f.post;
       p.exposure = 1.1;
@@ -299,7 +284,6 @@ const create: ChapterFactory = ctx => {
     dispose() {
       input.removeEventListener('input', onInput);
       input.removeEventListener('keydown', onKey);
-      removeEventListener('keydown', onGlobalKey);
     },
   };
 };

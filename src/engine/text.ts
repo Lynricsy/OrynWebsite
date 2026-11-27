@@ -65,6 +65,8 @@ export class TextTrack {
     const to: gsap.TweenVars = { autoAlpha: 1, y: 0, duration: fi, ease: 'power2.out', immediateRender: true };
     if (blur) { from.filter = `blur(${blur}px)`; to.filter = 'blur(0px)'; }
     tl.fromTo(els, from, to, 0);
+    // 入场结束后清掉 filter：残留的 blur(0px) 会让元素成为 backdrop root，里面的毛玻璃就模糊不到背后的画面
+    if (blur) tl.set(els, { filter: 'none' }, fi);
     if (b < 1) tl.to(els, { autoAlpha: 0, y: -y * 0.6, duration: fo, ease: 'power2.in' }, b - a - fo);
     tl.set({}, {}, Math.max(b, 1) - a);
     this.items.push({ a, b: Math.max(b, 1), tl });

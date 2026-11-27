@@ -189,9 +189,13 @@ img {
   inset: 0;
   visibility: hidden;
 }
+/* 文字层与展示物层（#vitrines，3D 浮层）都整体不吃指针，只有控件本身可点 */
 .chapter a,
 .chapter button,
-.chapter [data-interactive] {
+.chapter [data-interactive],
+.vitrine a,
+.vitrine button,
+.vitrine [data-interactive] {
   pointer-events: auto;
 }
 .notext #chapters,

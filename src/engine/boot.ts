@@ -96,6 +96,35 @@ export async function boot(entries: readonly TimelineEntry[]): Promise<void> {
     scroll.scrollTo(p);
   });
 
+  /*
+   * CSS3D 浮层的命中测试在部分机位下会失效（Chromium 对 preserve-3d 里的元素打不中，点击落到画布上，
+   * 实测 assistant 章确认卡的「是 / 否」）。点击落在画布上时，按屏幕矩形找到浮层里可见的按钮/链接代为触发。
+   */
+  const canvas = byId<HTMLCanvasElement>('gl');
+  const vitrines = byId('vitrines');
+  const controlAt = (x: number, y: number): HTMLElement | null => {
+    let best: HTMLElement | null = null;
+    let bestArea = Infinity;
+    for (const el of vitrines.querySelectorAll<HTMLElement>('.vitrine a, .vitrine button')) {
+      const r = el.getBoundingClientRect();
+      if (!r.width || x < r.left || x > r.right || y < r.top || y > r.bottom) continue;
+      if (el.closest('[inert]') || (el as HTMLButtonElement).disabled || getComputedStyle(el).visibility !== 'visible') continue;
+      const area = r.width * r.height;
+      if (area < bestArea) { best = el; bestArea = area; }
+    }
+    return best;
+  };
+  canvas.addEventListener('click', e => controlAt(e.clientX, e.clientY)?.click());
+  let hoverQueued = false;
+  canvas.addEventListener('pointermove', e => {
+    if (hoverQueued) return;
+    hoverQueued = true;
+    requestAnimationFrame(() => {
+      hoverQueued = false;
+      canvas.style.cursor = controlAt(e.clientX, e.clientY) ? 'pointer' : '';
+    });
+  });
+
   const debugTick = params.debug ? mountDebugBar(director, scroll) : null;
 
   /* render loop on the GSAP ticker (shared with Lenis + ScrollTrigger) */
