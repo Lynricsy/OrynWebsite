@@ -9,6 +9,22 @@ import { pinVitrine, project, readScale } from '../orb/g4-util';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 /** Native CSS size of the model-roles crop (rows 新会话 → 轮换顺序 caption). */
 const ROLES = { y: 50, w: 768, h: 392 };
+/** The avatar picker, folded to its top strip (tabs + search): a corner satellite, not a second subject. */
+const PICKER = { w: 350, h: 90 };
+
+/** A crop of a 2x screenshot laid out at native CSS size (no scaling ⇒ crisp). */
+function cropEl(src: string, alt: string, w: number, y: number): HTMLElement {
+  const el = document.createElement('div');
+  el.style.position = 'relative';
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = alt;
+  img.decoding = 'async';
+  img.draggable = false;
+  Object.assign(img.style, { position: 'absolute', left: '0', top: `${-y}px`, width: `${w}px`, height: 'auto', maxWidth: 'none' });
+  el.appendChild(img);
+  return el;
+}
 
 /** S14 · Agent 配置: a form far above the cavern; saving sends a pulse along the lattice to every crystal. */
 const create: ChapterFactory = ctx => {
@@ -20,20 +36,14 @@ const create: ChapterFactory = ctx => {
   const T = ctx.text;
   const layer = ctx.vitrine();
 
-  const rolesEl = document.createElement('div');
-  rolesEl.style.position = 'relative';
-  const img = document.createElement('img');
-  img.src = '/product/model-roles-dark.webp';
-  img.alt = '设置页的模型角色：默认思考档位、轮换顺序里的五个自定义角色与各自的模型和思考档位';
-  img.decoding = 'async';
-  img.draggable = false;
-  Object.assign(img.style, { position: 'absolute', left: '0', top: `${-ROLES.y}px`, width: '768px', height: '900px', maxWidth: 'none' });
-  rolesEl.appendChild(img);
-  const roles = layer.panel(rolesEl, { width: 1, pxWidth: ROLES.w, pxHeight: ROLES.h, radius: 14 });
-  const picker = layer.image('/product/avatar-picker-dark.webp', {
-    alt: '头像选图弹层：图标与表情符号两栏，搜索框支持中英文，常用与笑脸分组',
-    width: 1, pxWidth: 350, pxHeight: 375, radius: 14,
-  });
+  const roles = layer.panel(
+    cropEl('/product/model-roles-dark.webp', '设置页的模型角色：默认思考档位、轮换顺序里的五个自定义角色与各自的模型和思考档位', 768, ROLES.y),
+    { width: 1, pxWidth: ROLES.w, pxHeight: ROLES.h, radius: 14 },
+  );
+  const picker = layer.panel(
+    cropEl('/product/avatar-picker-dark.webp', '头像选图弹层的顶部：图标与表情符号两栏，搜索框支持中英文', PICKER.w, 0),
+    { width: 1, pxWidth: PICKER.w, pxHeight: PICKER.h, radius: 12 },
+  );
 
   /* leader lines: note → a point on a vitrine (vitrine-local CSS px, origin top-left) */
   const targets: [Vitrine, number, number][] = [
@@ -86,16 +96,17 @@ const create: ChapterFactory = ctx => {
       cameraE7(ref, 3.55, refFrame);
       const k = readScale(v);
       const wide = camera.aspect > 1.3;
-      pinVitrine(roles, ref, wide ? 0.16 : 0.1, -0.1, 4.0, v, k);
-      pinVitrine(picker, ref, wide ? 0.62 : 0.6, -0.08, 3.6, v, k);
+      pinVitrine(roles, ref, wide ? 0.1 : 0.05, -0.1, 4.0, v, k);
+      // folded picker peeks over the form's top-right corner
+      pinVitrine(picker, ref, wide ? 0.6 : 0.55, wide ? 0.37 : 0.42, 3.6, v, k);
       roles.object.updateMatrixWorld();
       picker.object.updateMatrixWorld();
-      // line starts: right edge of each left note (left edge for the note below the picker)
+      // line starts: right edge of each left note (bottom of the 头像 note above the picker)
       for (const [i, n] of notes.entries()) {
         const ul = n.parentElement!;
         const right = ul.classList.contains('cf-notes-r');
         lines[i]!.sx = right ? ul.offsetLeft + 40 : ul.offsetLeft + ul.offsetWidth + 14;
-        lines[i]!.sy = right ? ul.offsetTop - 8 : ul.offsetTop + n.offsetTop + 10;
+        lines[i]!.sy = right ? ul.offsetTop + ul.offsetHeight + 8 : ul.offsetTop + n.offsetTop + 10;
       }
     },
     update(u, f) {

@@ -43,9 +43,8 @@
 }
 [data-chapter='config'] .cf-notes-r {
   left: auto;
-  top: auto;
+  top: 13vh;
   right: var(--pad);
-  bottom: 6vh;
   width: min(330px, 24vw);
 }
 [data-chapter='config'] .cf-lines {
