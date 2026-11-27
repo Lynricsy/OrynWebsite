@@ -45,10 +45,32 @@
   margin: 0 0.9em;
   color: var(--rust);
 }
-.static [data-chapter='transcript'] .tr-head,
+/* static fallback: heading and the inscription as a plain line, then the real tool cards below */
+.static [data-chapter='transcript'] {
+  --st-tone: 239 234 225;
+  --st-a: 0.74;
+  --st-veil: 1;
+  --st-col: 820px;
+  --st-fig: 1040px;
+}
+.static [data-chapter='transcript'] .tr-head {
+  display: block;
+}
+.static [data-chapter='transcript'] .tr-head .kicker {
+  margin-bottom: 14px;
+}
+.static [data-chapter='transcript'] .tr-title {
+  text-align: left;
+}
 .static [data-chapter='transcript'] .tr-inscr {
-  position: static;
-  transform: none;
-  margin: 24px var(--pad);
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.04em;
+  color: #1d2328;
+  text-shadow: none;
   white-space: normal;
+  text-align: left;
+}
+.static [data-chapter='transcript'] .tr-inscr i {
+  margin: 0 0.6em;
 }

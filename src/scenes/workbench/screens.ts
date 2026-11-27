@@ -64,6 +64,8 @@ export interface Pane {
 }
 
 const SHEET_MARGIN = 0.028;
+/** CSS px trimmed off the bottom of a pane lifted out as a reading slice (see pose). */
+const SLICE_CUT = 190;
 const _v = new Vector3();
 
 export class WorkbenchScreens {
@@ -84,26 +86,28 @@ export class WorkbenchScreens {
       img.style.cssText = `position:absolute;left:${-c.x}px;top:${-c.y}px;width:${SHOT.w}px;height:${SHOT.h}px;max-width:none;object-fit:fill`;
       el.appendChild(img);
       const vitrine = layer.panel(el, { width: c.w * PX, pxWidth: c.w, pxHeight: c.h, radius: 16, className: 'wb-pane-frame' });
-      const sheet = new LightScreen({ w: c.w * PX + SHEET_MARGIN * 2, h: c.h * PX + SHEET_MARGIN * 2, face: 0.97, rim: 1.6, radius: 0.07 });
+      const sheet = new LightScreen({ w: c.w * PX + SHEET_MARGIN * 2, h: c.h * PX + SHEET_MARGIN * 2, face: 0.97, rim: 1.0, halo: 0.07, radius: 0.07 });
       this.group.add(sheet.group);
       panes[n] = { name: n, vitrine, sheet, w: c.w * PX, h: c.h * PX };
     }
     this.panes = panes;
   }
 
-  /** Place one pane (DOM crop + its sheet); `lift` raises it toward the viewer along its normal (hover/focus). */
-  pose(n: ColName, p: PanePose, opacity = 1, lift = 0): void {
+  /**
+   * Place one pane (DOM crop + its sheet); `lift` raises it toward the viewer along its normal. `slice`
+   * (0..1) lifts it out as a reading slice: its light sheet fades away and its bottom SLICE_CUT px are cut,
+   * so a pane brought close still fits between the page's title and caption.
+   */
+  pose(n: ColName, p: PanePose, opacity = 1, lift = 0, slice = 0): void {
     const pane = this.panes[n];
     const sx = Math.sin(p.yaw), cz = Math.cos(p.yaw);
-    pane.sheet.pose(p.x + sx * lift, p.y - SHEET_MARGIN, p.z + cz * lift, p.yaw, 0, 0, opacity);
+    pane.sheet.pose(p.x + sx * lift, p.y - SHEET_MARGIN, p.z + cz * lift, p.yaw, 0, 0, opacity * (1 - slice));
     const o = pane.vitrine.object;
     o.position.set(p.x + sx * (lift + 0.012), p.y + pane.h / 2, p.z + cz * (lift + 0.012));
     o.rotation.set(0, p.yaw, 0);
     pane.vitrine.setOpacity(opacity);
-  }
-
-  layout(l: Layout, opacity = 1): void {
-    for (const n of COL_NAMES) this.pose(n, l[n], opacity);
+    const clip = slice > 0 ? `inset(-60px -60px ${(SLICE_CUT * slice).toFixed(1)}px -60px round 16px)` : '';
+    if (pane.vitrine.el.style.clipPath !== clip) pane.vitrine.el.style.clipPath = clip;
   }
 
   /** Screen position (CSS px) of a point given in a pane's own CSS px (from its top-left). */

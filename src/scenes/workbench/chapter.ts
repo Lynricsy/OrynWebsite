@@ -4,13 +4,14 @@ import type { ChapterFactory, Viewport } from '../../engine/types';
 import type { Vitrine } from '../../engine/vitrine';
 import { defaultLook, lightRoomPost, useLightRoom } from './light-room';
 import {
-  ARC, ARC_CAMERA, ASSEMBLED, COL_NAMES, mixLayout, PX, SHOT, WINDOW_Y0, WorkbenchScreens, type Layout,
+  ARC, ARC_CAMERA, ASSEMBLED, COL_NAMES, mixLayout, PX, SHOT, WINDOW_Y0, WorkbenchScreens, type ColName, type Layout,
 } from './screens';
 
 /**
  * S2 工作台 · E3 光室.
  *  enter      the seam opens onto white; push toward the assembled window
- *  0.04–0.30  hold 1: the whole workbench, title on top, 「亲手试试」 swaps in the live mock UI
+ *  0.04–0.30  hold 1: the whole workbench, title on top, 「亲手试试」 swaps in the live mock UI; as the caption
+ *             names each column (threads, conversation, this machine) that column lifts out close enough to read
  *  0.30–0.48  the three panes pull apart along z and fan out (exploded view)
  *  0.48–0.82  hold 2: the info panel reads frontally; eight leader-line callouts; a service restarts
  *  0.82–1     the panes drift into the arc of three light screens (transcript starts there)
@@ -32,6 +33,16 @@ const CALLOUTS: ReadonlyArray<{ x: number; y: number }> = [
   { x: 386, y: 725 },  // services → restart
   { x: 386, y: 770 },  // entry rows
 ];
+
+/** Hold-1 tour, per column: [rise from, risen by, settle from, settled by] in local progress. */
+const TOUR: Record<ColName, readonly [number, number, number, number]> = {
+  L: [0.085, 0.103, 0.12, 0.138],
+  M: [0.128, 0.146, 0.19, 0.208],
+  R: [0.198, 0.216, 0.255, 0.273],
+};
+/** A toured column comes this far toward the camera (m, ≈ ×1.45 on screen) and drops this much so its
+ *  top clears the title; its bottom is trimmed (WorkbenchScreens SLICE_CUT) to clear the caption. */
+const TOUR_LIFT = 2.95, TOUR_DROP = 0.38;
 
 const LIVE_SRC = '/product/live/index.html?route=/t/T-0193a1b2-0000-7000-8000-00000000a001&theme=light';
 
@@ -87,8 +98,9 @@ const create: ChapterFactory = ctx => {
   const T = ctx.text;
   T.band('.wb-head .kicker', 0.05, 0.3);
   T.rise('.wb-title', 0.06, { out: 0.3, span: 0.07 });
-  T.band('.wb-sub', 0.09, 0.3, { y: 10 });
+  T.band('.wb-sub', 0.08, 0.3, { y: 10 });
   T.band('.wb-try-row', 0.1, 0.29, { y: 8 });
+  const subCols = ctx.text.q('.wb-sub [data-col]');
   T.band('.wb-mid', 0.335, 0.455, { y: 0, blur: 4, fadeIn: 0.03, fadeOut: 0.03 });
   T.band(labelsIn, 0.53, 0.8, { y: 6, fadeIn: 0.05, blur: 3 });
   T.band(svg, 0.52, 0.8, { y: 0, fadeIn: 0.04 });
@@ -96,6 +108,7 @@ const create: ChapterFactory = ctx => {
   const layout = mixLayout(ASSEMBLED, ASSEMBLED, 0, {} as Layout);
   const tmp = {} as Layout;
   const target = new Vector3();
+  const tourK: Record<ColName, number> = { L: 0, M: 0, R: 0 };
   const cam = new Vector3();
 
   /* camera keys */
@@ -131,7 +144,20 @@ const create: ChapterFactory = ctx => {
       /* live mode: the window glides forward to a usable size; the crops step back behind it */
       const liveK = liveOn ? ss(0, 0.7, clock - liveAt) : 1 - ss(0, 0.5, clock - liveAt);
       const liveVis = liveK * (1 - ss(0.29, 0.33, u)) * (f.deterministic ? 0 : 1);
-      for (const n of COL_NAMES) screens.pose(n, layout[n], 1 - liveVis * 0.92);
+      // hold 1 tour: the column the caption names lifts out toward the viewer as a reading slice
+      let touring = 0;
+      for (const n of COL_NAMES) {
+        const [a, b, c, d] = TOUR[n];
+        tourK[n] = ss(a, b, u) * (1 - ss(c, d, u)) * (1 - liveVis);
+        touring = Math.max(touring, tourK[n]);
+      }
+      for (const n of COL_NAMES) {
+        const k = tourK[n];
+        layout[n].y -= TOUR_DROP * k;
+        screens.pose(n, layout[n], (1 - liveVis * 0.92) * (1 - 0.55 * (touring - k)), TOUR_LIFT * k, k);
+      }
+      for (const el of subCols) el.classList.toggle('on', tourK[el.dataset['col'] as ColName] > 0.5);
+      sec.classList.toggle('touring', touring > 0.5);
       live.object.position.set(0, WIN_C, liveVis * 3.05);
       live.setOpacity(liveVis);
       liveEl.classList.toggle('vitrine-interactive', liveVis > 0.95);

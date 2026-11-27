@@ -67,7 +67,10 @@ export interface FallDeparture {
 export function fallDeparture(content: Object3D): FallDeparture {
   const screens = ROOM_LINES_X.map((_, i) => {
     const s = i === 1 ? FALL_ROW.mid : FALL_ROW.side;
-    return new LightScreen({ w: s.w, h: s.h, face: i === 1 ? 0.97 : 1.0, rim: i === 1 ? 1.6 : 1.8, radius: i === 1 ? 0.07 : 0.05 });
+    // the middle sheet is the transcript's canvas (workbench screens' M sheet): same light, so the hand-off is seamless
+    return new LightScreen({
+      w: s.w, h: s.h, face: i === 1 ? 0.97 : 1.0, rim: i === 1 ? 1.0 : 1.4, halo: i === 1 ? 0.07 : 0.1, radius: i === 1 ? 0.07 : 0.05,
+    });
   }) as unknown as [LightScreen, LightScreen, LightScreen];
   for (const s of screens) content.add(s.group);
   const basePos = new Vector3(), baseQ = new Quaternion(), q = new Quaternion();

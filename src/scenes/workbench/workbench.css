@@ -40,6 +40,16 @@
   line-height: 1.7;
   color: #1d2328;
 }
+/* hold-1 tour: the clause naming the lifted column reads at full ink, the rest steps back */
+[data-chapter='workbench'] .wb-sub span {
+  transition: color 0.3s;
+}
+[data-chapter='workbench'].touring .wb-sub {
+  color: rgb(29 35 40 / 0.5);
+}
+[data-chapter='workbench'].touring .wb-sub span.on {
+  color: var(--wb-ink);
+}
 [data-chapter='workbench'] .wb-try-row {
   margin-top: 14px;
   display: flex;
@@ -271,18 +281,31 @@
   border: 0;
 }
 
-/* ---- static fallback ---- */
-.static [data-chapter='workbench'] .wb-head,
+/* ---- static fallback: copy and callouts on the left, the real workbench screenshot beside them ---- */
+.static [data-chapter='workbench'] {
+  --st-tone: 239 234 225;
+  --st-a: 0.72;
+  --st-veil: 1;
+  --st-col: 400px;
+  --st-rows: 3;
+}
+.static [data-chapter='workbench'] .wb-head {
+  grid-row: 2;
+  text-align: left;
+}
+.static [data-chapter='workbench'] .wb-head .kicker {
+  justify-content: flex-start;
+}
 .static [data-chapter='workbench'] .wb-foot {
-  position: static;
-  transform: none;
-  margin: 24px auto;
+  grid-row: 3;
+  text-align: left;
 }
 .static [data-chapter='workbench'] .wb-callouts {
-  margin: 24px var(--pad);
+  grid-row: 4;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 18px;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(17 22 26 / 0.16);
 }
 .static [data-chapter='workbench'] .wb-callout {
   position: static;

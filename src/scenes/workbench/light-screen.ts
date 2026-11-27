@@ -19,6 +19,8 @@ export interface LightScreenOptions {
   face?: number;
   /** Rim brightness (HDR, blooms). Default 2.4. */
   rim?: number;
+  /** Soft halo around the sheet (additive). Default 0.14. */
+  halo?: number;
   /** Corner radius in metres. Default 0.035. */
   radius?: number;
 }
@@ -101,7 +103,7 @@ export class LightScreen {
     this.halo = new Mesh(haloGeo, new ShaderMaterial({
       uniforms: {
         uSize: { value: new Vector2(o.w + spread * 2, o.h + spread * 2) }, uPane: { value: size }, uR: { value: r },
-        uI: { value: 0.14 }, uO: { value: 1 },
+        uI: { value: o.halo ?? 0.14 }, uO: { value: 1 },
       },
       vertexShader: VS, fragmentShader: HALO_FS, transparent: true, depthWrite: false, blending: AdditiveBlending,
     }));
