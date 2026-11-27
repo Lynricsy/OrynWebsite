@@ -1,0 +1,139 @@
+/* S9 · 项目（E6 镜下倒置世界）。版式 T4：标题横跨上方，功能铭文刻在画面底部。 */
+[data-chapter='projects'] {
+  color: #e9f6f5;
+}
+
+[data-chapter='projects'] .pl-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 74%;
+  text-align: center;
+  font-family: var(--sc);
+  font-weight: 300;
+  font-size: clamp(22px, 2.2vw, 32px);
+  letter-spacing: 0.1em;
+  color: #fff;
+  text-shadow: 0 1px 18px rgb(10 30 50 / 0.55);
+  opacity: 0;
+}
+
+[data-chapter='projects'] .pj-title {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 104px;
+}
+[data-chapter='projects'] .pj-title .kicker {
+  color: rgb(206 240 240 / 0.78);
+  font-size: 12px;
+}
+[data-chapter='projects'] .pj-title .kicker i {
+  color: #8fe3e6;
+}
+[data-chapter='projects'] .pj-title h2 {
+  margin-top: 12px;
+  font-family: var(--sc);
+  font-weight: 200;
+  font-size: clamp(30px, 3.6vw, 54px);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #f1fbfa;
+  text-shadow: 0 2px 30px rgb(0 20 24 / 0.5);
+}
+
+[data-chapter='projects'] .pj-ins {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 30px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(180 240 238 / 0.22);
+  font: 400 12px/1.7 var(--mono);
+  letter-spacing: 0.04em;
+  color: rgb(214 244 242 / 0.72);
+}
+
+/* ---- inscriptions on the repo monoliths (CSS3D) ---- */
+[data-chapter='projects'] .pj-plate-frame {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+[data-chapter='projects'] .pj-plate {
+  width: 100%;
+  height: 100%;
+  padding: 22px 26px;
+  color: #dff7f5;
+  border-top: 2px solid rgb(180 244 238 / 0.55);
+  background: linear-gradient(180deg, rgb(150 235 230 / 0.1), rgb(150 235 230 / 0) 70%);
+  font-family: var(--sans);
+}
+[data-chapter='projects'] .pj-plate header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+[data-chapter='projects'] .pj-badge {
+  flex: none;
+  width: 66px;
+  height: 66px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font: 600 38px/1 var(--sans);
+  color: #8ff0ee;
+  background: #0b3a3e;
+}
+[data-chapter='projects'] .pj-badge.is-orange {
+  color: #ffc58a;
+  background: #4a2608;
+}
+[data-chapter='projects'] .pj-plate b {
+  font: 500 58px/1 var(--sans);
+  letter-spacing: -0.01em;
+  color: #f2fdfc;
+}
+[data-chapter='projects'] .pj-plate p {
+  margin-top: 16px;
+  font: 400 27px/1.35 var(--sc);
+  color: rgb(214 244 242 / 0.8);
+}
+[data-chapter='projects'] .pj-plate svg {
+  display: block;
+  margin-top: 18px;
+  width: 100%;
+  height: 92px;
+  overflow: visible;
+}
+[data-chapter='projects'] .pj-plate .meta {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  font: 500 26px/1 var(--mono);
+  color: #9fe9e6;
+}
+
+[data-chapter='projects'] .pj-home-frame {
+  background: #10161b;
+  box-shadow: 0 0 0 1px rgb(200 250 246 / 0.35), 0 0 22px rgb(120 230 225 / 0.16);
+}
+
+/* ---- static fallback ---- */
+.static [data-chapter='projects'] {
+  background: linear-gradient(180deg, #2f7f8c 0%, #0c262b 100%);
+}
+.static [data-chapter='projects'] .pj-title,
+.static [data-chapter='projects'] .pj-ins {
+  position: static;
+  margin: 24px var(--pad);
+}
+.static [data-chapter='projects'] .pj-static {
+  display: grid;
+  gap: 16px;
+  margin: 24px var(--pad);
+  max-width: 1040px;
+}
+.static [data-chapter='projects'] .pj-static img {
+  border-radius: 10px;
+}

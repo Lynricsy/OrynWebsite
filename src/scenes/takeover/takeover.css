@@ -1,0 +1,345 @@
+/* S8 · 远程桌面与接管（E5 天井金室）。--sb：桌面屏底边的屏幕 y（px），由章节每帧写入。 */
+[data-chapter='takeover'] {
+  --sb: 640px;
+  --gold: #f3d9a0;
+  color: #f7ecd6;
+}
+
+/* ---- text layer ---- */
+[data-chapter='takeover'] .tk-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--sb) + 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+[data-chapter='takeover'] .tk-states {
+  list-style: none;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgb(255 241 207 / 0.22);
+  border-radius: 999px;
+  background: rgb(18 12 4 / 0.46);
+  backdrop-filter: blur(8px);
+  font: 500 12.5px/1 var(--mono);
+  letter-spacing: 0.04em;
+}
+[data-chapter='takeover'] .tk-states li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: rgb(247 236 214 / 0.62);
+  transition: background-color 0.35s, color 0.35s;
+  white-space: nowrap;
+}
+[data-chapter='takeover'] .tk-states li.is-on {
+  color: #1c1306;
+  background: var(--gold);
+}
+[data-chapter='takeover'] .tk-states li.is-on[data-s='user'],
+[data-chapter='takeover'] .tk-states li.is-on[data-s='ask'] {
+  background: #ffd75e;
+}
+[data-chapter='takeover'] .tk-hint {
+  font: 500 11.5px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #c9f6fb;
+  text-shadow: 0 1px 10px rgb(30 14 0 / 0.8);
+  transition: opacity 0.3s;
+}
+[data-chapter='takeover'].is-held .tk-hint,
+[data-chapter='takeover'].is-ask .tk-hint {
+  opacity: 0;
+}
+
+[data-chapter='takeover'] .tk-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--sb) + 96px);
+  text-align: center;
+}
+[data-chapter='takeover'] .tk-cap .kicker {
+  justify-content: center;
+  color: rgb(255 246 228 / 0.86);
+  text-shadow: 0 1px 12px rgb(30 14 0 / 0.75);
+  font-size: 12px;
+}
+[data-chapter='takeover'] .tk-cap .kicker i {
+  color: var(--gold);
+}
+[data-chapter='takeover'] .tk-lines {
+  position: relative;
+  margin-top: 10px;
+  height: 46px;
+}
+[data-chapter='takeover'] .tk-line,
+[data-chapter='takeover'] .tk-turn {
+  position: absolute;
+  inset: 0;
+  font-family: var(--sc);
+  font-weight: 300;
+  font-size: clamp(22px, 2.15vw, 31px);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: #fbf1dc;
+  text-shadow: 0 1px 24px rgb(40 20 0 / 0.55);
+  transition: opacity 0.5s, transform 0.5s, filter 0.5s;
+}
+[data-chapter='takeover'] .tk-turn {
+  font-weight: 400;
+  color: #ffe27a;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(6px);
+}
+[data-chapter='takeover'].is-turn .tk-line {
+  opacity: 0;
+  transform: translateY(-10px);
+  filter: blur(6px);
+}
+[data-chapter='takeover'].is-turn .tk-turn {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+[data-chapter='takeover'] .tk-foot {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 26px;
+  text-align: center;
+  font: 400 11.5px/1.6 var(--mono);
+  letter-spacing: 0.04em;
+  color: rgb(255 246 228 / 0.66);
+  text-shadow: 0 1px 10px rgb(30 14 0 / 0.8);
+}
+
+/* ---- the desktop vitrine (CSS3D layer shares the data-chapter attribute) ---- */
+[data-chapter='takeover'] .tk-desk-frame {
+  background: #10161b;
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.4), 0 0 24px rgb(255 196 92 / 0.18);
+}
+[data-chapter='takeover'] .tk-desk {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #10161b;
+  color: #e7ebee;
+  font-family: var(--sans);
+  overflow: hidden;
+}
+[data-chapter='takeover'] .tk-banner {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  height: 52px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 0 14px;
+  background: #171d22;
+  border: 1px solid #232a2f;
+  border-radius: 8px;
+}
+[data-chapter='takeover'] .tk-desk[data-state='agent'] [data-for='agent'],
+[data-chapter='takeover'] .tk-desk[data-state='user'] [data-for='user'],
+[data-chapter='takeover'] .tk-desk[data-state='ask'] [data-for='ask'],
+[data-chapter='takeover'] .tk-desk[data-state='idle'] [data-for='idle'] {
+  display: flex;
+}
+[data-chapter='takeover'] .tk-banner.is-accent {
+  background: #122a31;
+  border-color: #24525c;
+}
+[data-chapter='takeover'] .tk-banner.is-quiet {
+  opacity: 0.7;
+}
+[data-chapter='takeover'] .tk-ico {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #aeb7bd;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  align-self: flex-start;
+  margin-top: 9px;
+}
+[data-chapter='takeover'] .is-accent .tk-ico {
+  stroke: #6fd0de;
+}
+[data-chapter='takeover'] .tk-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+[data-chapter='takeover'] .tk-txt b {
+  font-family: var(--sc);
+  font-weight: 500;
+  font-size: 13.5px;
+  color: #e9edf0;
+}
+[data-chapter='takeover'] .tk-txt span {
+  font-family: var(--sc);
+  font-size: 13px;
+  color: #98a2a9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-chapter='takeover'] .tk-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 7px;
+  border: 1px solid #2b3338;
+  background: #0f1519;
+  color: #e9edf0;
+  font: 500 13.5px/1 var(--sc);
+  transition: filter 0.2s, transform 0.2s;
+}
+[data-chapter='takeover'] .tk-btn svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+[data-chapter='takeover'] .tk-btn.is-primary {
+  background: #5ec2d4;
+  border-color: transparent;
+  color: #06161a;
+}
+[data-chapter='takeover'] .tk-btn:hover {
+  filter: brightness(1.12);
+}
+[data-chapter='takeover'] .tk-btn[data-act='take'] {
+  box-shadow: 0 0 0 3px rgb(94 194 212 / 0.22);
+}
+
+[data-chapter='takeover'] .tk-stage {
+  position: absolute;
+  top: 68px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+[data-chapter='takeover'] .tk-slice {
+  position: absolute;
+  left: 0;
+  width: 1062px;
+  background-image: url('/product/desktop-takeover-dark.webp');
+  background-size: 1414px 882px;
+  background-repeat: no-repeat;
+}
+[data-chapter='takeover'] .tk-slice-a {
+  top: 0;
+  height: 480px;
+  background-position: -176px -160px;
+}
+[data-chapter='takeover'] .tk-slice-b {
+  top: 480px;
+  height: 76px;
+  background-position: -176px -806px;
+}
+[data-chapter='takeover'] .tk-pill {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgb(23 29 34 / 0.88);
+  color: #9aa4ab;
+  font: 500 11.5px/1 var(--sc);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: opacity 0.3s;
+}
+[data-chapter='takeover'] .tk-pill svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+[data-chapter='takeover'] .tk-desk:not([data-state='agent']) .tk-pill {
+  opacity: 0;
+}
+[data-chapter='takeover'] .tk-cursor {
+  position: absolute;
+  left: 0;
+  top: -68px;
+  width: 24px;
+  height: 24px;
+  will-change: auto;
+}
+[data-chapter='takeover'] .tk-cursor svg {
+  position: absolute;
+  left: -5px;
+  top: -3px;
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+  stroke: #111;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+}
+[data-chapter='takeover'] .tk-click {
+  position: absolute;
+  left: -16px;
+  top: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #5ec2d4;
+  opacity: 0;
+}
+[data-chapter='takeover'] .tk-desk[data-state='user'] .tk-cursor svg,
+[data-chapter='takeover'] .tk-desk[data-state='ask'] .tk-cursor svg {
+  opacity: 0.55;
+}
+
+/* ---- static fallback ---- */
+.static [data-chapter='takeover'] {
+  background: radial-gradient(ellipse at 50% 0%, #e8b95a 0%, #5a3a12 55%, #140c04 100%);
+}
+.static [data-chapter='takeover'] .tk-cap,
+.static [data-chapter='takeover'] .tk-bar,
+.static [data-chapter='takeover'] .tk-foot {
+  position: static;
+  margin: 24px var(--pad);
+}
+.static [data-chapter='takeover'] .tk-lines {
+  height: auto;
+}
+.static [data-chapter='takeover'] .tk-line {
+  position: static;
+}
+.static [data-chapter='takeover'] .tk-static {
+  margin: 24px var(--pad);
+  max-width: 1100px;
+}
+.static [data-chapter='takeover'] .tk-static img {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.4);
+}

@@ -1,0 +1,30 @@
+<div class="mm-head" data-beat>
+  <p class="kicker"><i>12</i> 记忆 · GitHub · SSH</p>
+  <h2>脑子、账号、机器清单，<br>Agent 带着上岗。</h2>
+  <p class="mm-sub">记得住、推得了、连得上。</p>
+</div>
+
+<dl class="mm-spec" data-beat>
+  <div class="mm-row" data-k="0">
+    <dt>记忆 · Hindsight</dt>
+    <dd>回合结束自动写入，下一轮自动召回。同项目的线程共享，不同项目互不可见；写进全局层的内容先进候选队列，你批准后才对所有项目生效。</dd>
+  </div>
+  <div class="mm-row" data-k="1">
+    <dt>GitHub</dt>
+    <dd>用你自己注册的 OAuth App；orb 里 git 与 gh 免登录，真实令牌由出站代理注入。线程页头显示 PR 与 CI，合并即标「已交付」；评审、评论、CI 失败回流成系统卡片。</dd>
+  </div>
+  <div class="mm-row" data-k="2">
+    <dt>SSH 主机</dt>
+    <dd>登记一次，agent 用主机名读写远端文件、并发执行。连接由控制面网关代拨，支持跳板链与首次连接固定指纹；私钥不进 orb，每条命令记审计。</dd>
+  </div>
+</dl>
+
+<p class="mm-hint" data-gl-only>悬停三块铭牌 · 看它们怎么连起来</p>
+
+<div class="mm-alt" data-gl-only aria-hidden="true"><span>DEPTH</span><b class="mm-alt-v">−9 m</b></div>
+
+<figure class="mm-static" data-static-only>
+  <img src="/product/memory-dark.webp" alt="Oryn 记忆管理页：Hindsight 状态正常，记忆数、待批准与删除待重试" width="768" height="823" loading="lazy">
+  <img src="/product/thread-header-pr-dark.webp" alt="线程页头的 PR 胶囊：#214 与 CI 状态" width="706" height="56" loading="lazy">
+  <img src="/product/ssh-dark.webp" alt="SSH 主机页：bastion、gpu 推理节点与 prod-web，以及网关审计表" width="768" height="723" loading="lazy">
+</figure>
