@@ -33,7 +33,7 @@ const create: ChapterFactory = ctx => {
 
   const layer = ctx.vitrine();
   const apps = crop(layer, 0, 0, 720, 212, 'box 页的应用列表：bug-tracker 已部署于 2 小时前，team-wiki 私有、部署于昨天，tiny-crm 首次部署进行中');
-  const about = crop(layer, 735, 0, 289, 318, 'box 的近 21 天活动与「关于」：状态运行中、运行时段、规格 medium · 4 核 · 8 GB、Provider local');
+  const about = crop(layer, 723, 0, 301, 318, 'box 的近 21 天活动与「关于」：状态运行中、运行时段、规格 medium · 4 核 · 8 GB、Provider local');
 
   const lamps = [...sec.querySelectorAll<HTMLElement>('.bx-lamp')];
 
@@ -62,8 +62,8 @@ const create: ChapterFactory = ctx => {
       cameraE7(ref, 2.6, refFrame);
       const k = readScale(v);
       const wide = camera.aspect > 1.3;
-      pinVitrine(apps, ref, wide ? 0.26 : 0.1, wide ? -0.2 : -0.45, 3.2, v, k);
-      pinVitrine(about, ref, wide ? 0.64 : 0.6, wide ? 0.42 : 0.2, 3.0, v, k);
+      pinVitrine(apps, ref, wide ? -0.25 : 0.1, wide ? -0.3 : -0.45, 3.2, v, k);
+      pinVitrine(about, ref, wide ? 0.66 : 0.6, 0.2, 3.0, v, k);
     },
     update(u, f) {
       const s = 2 + u;

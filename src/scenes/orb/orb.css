@@ -117,6 +117,9 @@
   letter-spacing: 0.02em;
   color: rgb(239 234 225 / 0.55);
 }
+[data-chapter='orb'] .orb-c p.orb-c-note code {
+  font-size: 1em;
+}
 @media (min-width: 900px) {
   [data-chapter='orb'] .orb-c p.orb-c-note {
     white-space: nowrap;

@@ -85,7 +85,7 @@ const create: ChapterFactory = ctx => {
       const k = readScale(v);
       const wide = camera.aspect > 1.3;
       pinVitrine(roles, ref, wide ? 0.16 : 0.1, -0.1, 4.0, v, k);
-      pinVitrine(picker, ref, wide ? 0.66 : 0.6, -0.08, 3.6, v, k);
+      pinVitrine(picker, ref, wide ? 0.62 : 0.6, -0.08, 3.6, v, k);
       roles.object.updateMatrixWorld();
       picker.object.updateMatrixWorld();
       // line starts: right edge of each left note (left edge for the note below the picker)
@@ -101,8 +101,9 @@ const create: ChapterFactory = ctx => {
       now = f.time;
       cameraE7(camera, s, f);
       stateE7(world, s, f);
-      roles.setOpacity(bump(u, 0.16, 0.92, 0.05, 0.04));
-      picker.setOpacity(bump(u, 0.3, 0.92, 0.05, 0.04));
+      // opaque for the whole hold; the cards only fade as the chapter leaves
+      roles.setOpacity(bump(u, 0.16, 0.985, 0.05, 0.035));
+      picker.setOpacity(bump(u, 0.3, 0.985, 0.05, 0.035));
 
       /* click pulse overrides the scroll pulse for a few seconds */
       let prog = clamp((u - 0.42) / 0.4);

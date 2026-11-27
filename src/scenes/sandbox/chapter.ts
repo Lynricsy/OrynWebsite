@@ -18,6 +18,14 @@ const create: ChapterFactory = ctx => {
     alt: '线程信息页的沙箱区块：1U0P3A · Docker · 联网，运行中，空闲 25:58 后回收；9T1V3X · KVM · 断网，已销毁',
     width: 1, pxWidth: 394, pxHeight: 131, radius: 12,
   });
+  /* the panel shows the same sandbox as the crystal: its network badge and idle clock follow the HUD */
+  const ov = document.createElement('div');
+  ov.className = 'sb-ov';
+  ov.setAttribute('aria-hidden', 'true');
+  ov.innerHTML = '<span class="sb-ov-net">联网</span><span class="sb-ov-idle">30:00</span>';
+  shot.el.appendChild(ov);
+  const ovNet = ov.firstElementChild as HTMLElement;
+  const ovIdle = ov.lastElementChild as HTMLElement;
 
   const hud = sec.querySelector<HTMLElement>('.sb-hud')!;
   const hudIn = sec.querySelector<HTMLElement>('.sb-hud-in')!;
@@ -56,7 +64,8 @@ const create: ChapterFactory = ctx => {
       const s = 1 + u;
       cameraE7(camera, s, f);
       stateE7(world, s, f);
-      shot.setOpacity(bump(u, 0.12, 0.9, 0.05, 0.04));
+      // gone before the bubble bursts (0.82): the panel never claims "运行中" for a destroyed sandbox
+      shot.setOpacity(bump(u, 0.12, 0.8, 0.05, 0.04));
 
       /* HUD: network state + idle countdown (same thresholds as the bubble in stateE7) */
       project(camera, anchor, vp, pt);
@@ -64,14 +73,16 @@ const create: ChapterFactory = ctx => {
       const st = u < 0.4 ? 'egress' : u < 0.82 ? 'none' : 'gone';
       if (st !== lastState) {
         hud.dataset['net'] = st;
+        ov.dataset['net'] = st;
         net.textContent = st === 'egress' ? 'egress · 联网' : st === 'none' ? 'none · 断网，仍在运行' : '已销毁 · 空闲回收';
+        ovNet.textContent = st === 'egress' ? '联网' : '断网';
         idle.style.visibility = st === 'gone' ? 'hidden' : '';
         lastState = st;
       }
       const left = 1 - range(u, 0.5, 0.8);
       const secs = Math.round(left * 1800);
       const c = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
-      if (c !== lastClock) { clock.textContent = c; lastClock = c; }
+      if (c !== lastClock) { clock.textContent = c; ovIdle.textContent = c; lastClock = c; }
       const dash = (169.65 * (1 - clamp(left))).toFixed(2);
       if (dash !== lastDash) { ring.style.strokeDashoffset = dash; lastDash = dash; }
 

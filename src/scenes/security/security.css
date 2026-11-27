@@ -4,6 +4,20 @@
   left: var(--pad);
   top: 18vh;
   width: min(560px, 46vw);
+  isolation: isolate;
+}
+/* local darkening under the title block: the storm behind it is bright, busy orange */
+[data-chapter='security'] .sec-title::before {
+  content: '';
+  position: absolute;
+  inset: -22% -30% -30% -40%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(46 18 8 / 0.62), rgb(46 18 8 / 0.36) 55%, rgb(46 18 8 / 0) 100%);
+}
+[data-chapter='security'] .sec-title .kicker {
+  color: rgb(255 236 220 / 0.9);
+  text-shadow: 0 1px 10px rgb(40 14 4 / 0.7);
 }
 [data-chapter='security'] .sec-h {
   margin-top: 16px;
@@ -20,8 +34,8 @@
   font-family: var(--sc);
   font-size: 16px;
   line-height: 1.75;
-  color: rgb(251 239 228 / 0.78);
-  text-shadow: 0 1px 14px rgb(40 14 4 / 0.8);
+  color: rgb(255 244 234 / 0.94);
+  text-shadow: 0 1px 2px rgb(40 14 4 / 0.55), 0 1px 14px rgb(40 14 4 / 0.8);
 }
 [data-chapter='security'] .sec-keys span {
   position: absolute;
@@ -66,7 +80,7 @@
   font-family: var(--sc);
   font-size: 13px;
   line-height: 1.6;
-  color: rgb(239 234 225 / 0.8);
+  color: rgb(239 234 225 / 0.9);
 }
 
 /* ---- the slab-face panel (S 碑面屏, DOM cross-section animation) ---- */
@@ -204,4 +218,9 @@
   transform: none;
   width: min(680px, 90vw);
   margin: 28px auto;
+}
+/* relative (not static) so the title scrim stays inside it; offsets reset so it stays in flow */
+.static [data-chapter='security'] .sec-title {
+  position: relative;
+  inset: auto;
 }

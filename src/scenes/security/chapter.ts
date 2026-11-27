@@ -105,8 +105,8 @@ const create: ChapterFactory = ctx => {
       }
       if (exit > 0) {
         // t-dust: the wind stops, we tilt up into the frozen dust becoming stars
-        const k = ss(0.15, 0.8, exit);
-        camera.position.lerp(up.set(18, 1.4, 9), ss(0, 0.45, exit));
+        const k = ss(0.1, 0.75, exit);
+        camera.position.lerp(up.set(30, 2.0, 16), ss(0, 0.2, exit));
         dir.copy(tgt).sub(camera.position).normalize();
         dir.lerp(up.set(-0.55, 1.35, -0.3).normalize(), k).normalize();
         tgt.copy(camera.position).add(dir);
