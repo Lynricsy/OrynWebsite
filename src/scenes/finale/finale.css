@@ -43,7 +43,8 @@
 
 /* quick start: a dark glass card at dawn */
 [data-chapter='finale'] .fi-card {
-  --ui-glass: rgb(14 17 20 / 0.74);
+  /* locked dark base: the horizon never reads through the commands */
+  --ui-glass: rgb(14 17 20 / 0.93);
   --ui-glass-line: rgb(255 241 207 / 0.24);
   position: absolute;
   right: var(--pad);

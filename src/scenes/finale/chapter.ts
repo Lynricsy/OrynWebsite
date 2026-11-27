@@ -54,7 +54,8 @@ const create: ChapterFactory = ctx => {
   T.rise('.fi-h', 0.04, { span: 0.1 });
   T.band('.fi-sub', 0.09, 1, { y: 10 });
   T.band('.fi-ctas', 0.12, 1, { y: 10 });
-  T.band('.fi-card', 0.14, 1, { y: 16 });
+  // the card arrives by position; its opacity ramp is near-instant so its locked dark base never shows the horizon through
+  T.band('.fi-card', 0.14, 1, { y: 36, fadeIn: 0.012 });
 
   const look: FlatLook = {
     light: { day: DAWN.day, corona: DAWN.corona, moonOffset: DAWN.moonOffset, bead: 0, sweepY: 0, sweepI: 0, time: 0 },

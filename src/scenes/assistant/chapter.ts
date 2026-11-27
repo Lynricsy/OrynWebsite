@@ -69,6 +69,7 @@ const create: ChapterFactory = ctx => {
 
   const page = sec.querySelector<HTMLElement>('.as-page')!;
   T.band('.as-walk', 0.08, 0.32, { y: 8, blur: 6, fadeIn: 0.05, fadeOut: 0.05 });
+  T.band('.as-scrim', 0.45, 0.95, { y: 0, fadeIn: 0.05 });
   T.band('.as-page .kicker', 0.47, 0.94);
   T.rise('.as-h', 0.475, { span: 0.06, out: 0.94 });
   T.band('.as-lede', 0.5, 0.94, { y: 10 });
@@ -89,7 +90,8 @@ const create: ChapterFactory = ctx => {
       assistantCamera(ref, 0.86, 1);
       const k = readScale(v);
       pinVitrine(lib, ref, 0.32, -0.5, 5.2, v, k * 0.86);
-      pinVitrine(card, ref, 0.3, -0.53, 4.8, v, k);
+      // lifted so the push notification fits under it (bottom-right) without touching the screen
+      pinVitrine(card, ref, 0.3, -0.42, 4.8, v, k);
       for (const s of sats) {
         s.rest.copy(s.v.object.position);
         s.from.set(STELE.x - 0.6, 1.2, STELE.z + STELE.d / 2 + 0.2);

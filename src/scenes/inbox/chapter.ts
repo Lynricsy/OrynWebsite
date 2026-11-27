@@ -163,7 +163,8 @@ const create: ChapterFactory = ctx => {
   T.band('.ib-note[data-k="1"]', 0.33, 0.6, { y: 8 });
   T.band('.ib-note[data-k="2"]', 0.36, 0.6, { y: 8 });
   T.band('.ib-note[data-k="3"]', 0.39, 0.6, { y: 8 });
-  T.band('.ib-pal-wrap', 0.62, 0.98, { y: 40, fadeIn: 0.06, blur: 4 });
+  // the palette enters by position; its opacity ramp is kept very short so its dark base never goes see-through
+  T.band('.ib-pal-wrap', 0.62, 0.98, { y: 64, fadeIn: 0.015 });
 
   return {
     scene: night.scene,
@@ -248,10 +249,10 @@ const create: ChapterFactory = ctx => {
         setStyle(el, 'opacity', o.toFixed(3));
       });
 
-      /* the desk rises out of the constellation, then steps back for ⌘K */
+      /* the desk rises out of the constellation, and is fully gone before ⌘K rises */
       const k = easeOutCubic(ss(0.14, 0.24, u));
       desk.object.position.lerpVectors(deskFrom, deskRest, k);
-      desk.setOpacity(ss(0.14, 0.2, u) * (1 - 0.8 * ss(0.58, 0.64, u)) * (1 - ss(0.92, 0.96, u)));
+      desk.setOpacity(ss(0.14, 0.2, u) * (1 - ss(0.55, 0.61, u)));
 
       /* leaders: note → a dot just outside the desk's right edge, level with what it explains */
       const lo = bump(u, 0.32, 0.6, 0.04, 0.03);

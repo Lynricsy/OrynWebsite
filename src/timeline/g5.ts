@@ -14,6 +14,6 @@ export const g5: TimelineEntry[] = [
   inbox,
   { transition: tAscent(), length: 170, id: 't-ascent' },
   clients,
-  { transition: tSyzygy(), length: 200, id: 't-syzygy' },
+  { transition: tSyzygy(), length: 180, id: 't-syzygy' },
   finale,
 ];

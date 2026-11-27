@@ -178,7 +178,7 @@ const create: ChapterFactory = ctx => {
 
       const p = f.post;
       // the eclipse close-up (telephoto on the corona) is exposed down so the corona keeps its filaments
-      const tele = ss(0.12, 0.28, f.exit) * (1 - ss(0.39, 0.42, f.exit));
+      const tele = ss(0.04, 0.16, f.exit) * (1 - ss(0.39, 0.42, f.exit));
       p.exposure = 1.0 - 0.45 * tele;
       // the whip from the corona down the axis happens inside the corona's glare (no empty sky on screen)
       const whip = Math.sin(Math.PI * ss(0.375, 0.445, f.exit));

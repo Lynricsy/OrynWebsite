@@ -169,7 +169,8 @@
 }
 /* the palette floats over the night sky: dark glass, deep tint so the list stays readable */
 [data-chapter='inbox'] .ib-pal {
-  --ui-glass: rgb(18 22 26 / 0.8);
+  /* locked, near-opaque base: nothing behind (stars, the triage desk) reads through the search field */
+  --ui-glass: rgb(14 17 21 / 0.96);
   --ui-glass-line: rgb(255 241 207 / 0.22);
   border-radius: var(--ui-r-lg);
   overflow: hidden;

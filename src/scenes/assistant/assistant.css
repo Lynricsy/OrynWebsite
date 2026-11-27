@@ -23,19 +23,15 @@
   transform: translateY(-50%);
   width: min(29vw, 410px);
   font-family: var(--sc);
-  isolation: isolate;
 }
-/* local scrim: the brine and the far shoreline step back behind the column (no solid card) */
-[data-chapter='assistant'] .as-page::before {
-  content: '';
+/* one continuous dark base under the whole column (gradient, no card edge): lake line and glints stay out of the text */
+[data-chapter='assistant'] .as-scrim {
   position: absolute;
-  z-index: -1;
-  inset: -90px -110px -90px calc(-1 * var(--pad) - 40px);
-  /* the level gaze puts the far shoreline at mid-height: a soft extra band there, so it never reads through the list */
-  background:
-    linear-gradient(to bottom, transparent 43%, rgb(3 5 9 / 0.65) 48.5%, rgb(3 5 9 / 0.65) 52.5%, transparent 58%),
-    rgb(3 5 9 / 0.86);
-  mask-image: radial-gradient(closest-side at 45% 52%, #000 50%, transparent 100%);
+  inset: 0;
+  background: linear-gradient(to right,
+    rgb(3 5 9 / 0.9) 0,
+    rgb(3 5 9 / 0.88) calc(var(--pad) + min(29vw, 410px)),
+    rgb(3 5 9 / 0) calc(var(--pad) + min(29vw, 410px) + 48px));
   pointer-events: none;
 }
 [data-chapter='assistant'] .as-h {
@@ -62,43 +58,42 @@
   gap: 14px;
   padding: 12px 0 13px;
   border-bottom: 1px solid var(--g5-hair);
-  transition: opacity 0.45s, color 0.45s;
+  transition: color 0.45s;
 }
 [data-chapter='assistant'] .as-list b {
-  font-weight: 500;
+  font-weight: 400;
   font-size: 13.5px;
   letter-spacing: 0.04em;
   line-height: 1.6;
+  color: rgb(239 234 225 / 0.8);
+  transition: color 0.45s;
 }
 [data-chapter='assistant'] .as-list span {
   font-size: 13px;
   line-height: 1.65;
-  color: var(--g5-dim);
+  color: rgb(239 234 225 / 0.7);
 }
-/* the beat in focus stays bright; the rest step back */
-[data-chapter='assistant'] .as-page[data-focus] .as-list li {
-  opacity: 0.42;
-}
-[data-chapter='assistant'] .as-page[data-focus='computer'] .as-list li[data-k='computer'],
-[data-chapter='assistant'] .as-page[data-focus='library'] .as-list li[data-k='library'],
-[data-chapter='assistant'] .as-page[data-focus='confirm'] .as-list li[data-k='confirm'] {
-  opacity: 1;
-}
-[data-chapter='assistant'] .as-page[data-focus] .as-list li b::before {
+/* the beat in focus: gold dot + heavier, warmer label; the others stay fully legible */
+[data-chapter='assistant'] .as-list li b::before {
   content: '';
   display: inline-block;
   width: 5px;
   height: 5px;
   margin: 0 8px 2px 0;
   border-radius: 50%;
-  background: currentColor;
-  opacity: 0.35;
+  background: rgb(239 234 225 / 0.3);
+  transition: background 0.45s, box-shadow 0.45s;
+}
+[data-chapter='assistant'] .as-page[data-focus='computer'] li[data-k='computer'] b,
+[data-chapter='assistant'] .as-page[data-focus='library'] li[data-k='library'] b,
+[data-chapter='assistant'] .as-page[data-focus='confirm'] li[data-k='confirm'] b {
+  font-weight: 600;
+  color: #fff3df;
 }
 [data-chapter='assistant'] .as-page[data-focus='computer'] li[data-k='computer'] b::before,
 [data-chapter='assistant'] .as-page[data-focus='library'] li[data-k='library'] b::before,
 [data-chapter='assistant'] .as-page[data-focus='confirm'] li[data-k='confirm'] b::before {
   background: #ffb26a;
-  opacity: 1;
   box-shadow: 0 0 8px #ffb26a;
 }
 
@@ -222,14 +217,15 @@
 }
 
 /* mock push: the same question arrives on your phone; answered here, its buttons withdraw */
+/* bottom-right, under the confirm card: clear of the computer's screen */
 [data-chapter='assistant'] .as-push {
   position: absolute;
-  top: 92px;
+  bottom: 16px;
   right: var(--pad);
   width: 340px;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(-14px) scale(0.98);
+  transform: translateY(14px) scale(0.98);
   transition: opacity 0.5s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 [data-chapter='assistant'][data-answered] .as-push {
@@ -305,7 +301,4 @@
   margin: 0 var(--pad);
   padding: 28px;
   background: rgb(7 10 18 / 0.72);
-}
-.static [data-chapter='assistant'] .as-page::before {
-  display: none;
 }
