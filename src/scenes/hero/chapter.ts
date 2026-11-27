@@ -207,7 +207,9 @@ const create: ChapterFactory = ctx => {
         for (const t of wm.l) { t.setAttribute('x', `${sl - gap}`); t.setAttribute('y', `${hy}`); t.style.fontSize = `${fs}px`; }
         for (const t of wm.r) { t.setAttribute('x', `${sr + gap}`); t.setAttribute('y', `${hy}`); t.style.fontSize = `${fs}px`; }
         const riseY = ((1 - I.rise) * fs * 0.9).toFixed(1);
-        for (const g of wm.rise) g.setAttribute('transform', `translate(0 ${riseY})`);
+        // 字标刚冒出地平线时只露一段弧，会读成黑色残影；升起过程中同步淡入
+        const riseOp = ss(0.3, 0.85, I.rise).toFixed(3);
+        for (const g of wm.rise) { g.setAttribute('transform', `translate(0 ${riseY})`); g.style.opacity = riseOp; }
         wm.mirror.setAttribute('transform', `matrix(1 0 0 -1 0 ${(2 * hy).toFixed(1)})`);
         wm.clip.setAttribute('height', (hy + I.rise * fs * 0.4).toFixed(1));
         wm.reflRect.setAttribute('y', hy.toFixed(1));
