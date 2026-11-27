@@ -31,8 +31,8 @@ export interface Repo {
 /** The three repos of the mock workspace (projects-overview capture). */
 export const REPOS: Repo[] = [
   { name: 'Oryn', x: -7.5, z: 248, w: 5.6, h: 40, curve: [2.2, 1.6, 1.8, 2.2, 2.4, 1.5, 2.5, 1.2, 1.1, 2.0, 1.4, 2.3, 1.9, 3.2] },
-  { name: 'oryn-core', x: 9, z: 263, w: 4.6, h: 30, curve: [3.2, 2.0, 0.9, 2.0, 0.9, 1.6, 0.9, 0.9, 2.2, 3.2, 2.2, 0.9, 0.9, 1.8] },
-  { name: 'notes', x: 1.8, z: 292, w: 4, h: 21, curve: [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15] },
+  { name: 'oryn-core', x: 9, z: 263, w: 6.2, h: 30, curve: [3.2, 2.0, 0.9, 2.0, 0.9, 1.6, 0.9, 0.9, 2.2, 3.2, 2.2, 0.9, 0.9, 1.8] },
+  { name: 'notes', x: 1.8, z: 292, w: 5.6, h: 21, curve: [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15] },
 ];
 
 /** Where memory's three plates and the SSH anchor chain live. */
@@ -44,6 +44,10 @@ export const MEM = {
 
 /** projects ends / memory starts here (no transition between them: the cut must be invisible). */
 export const HANDOFF = { x: -7.5, y: -7, z: 237.0, pitch: -1.5 * (Math.PI / 180), yaw: Math.PI } as const;
+/** Inscription plates on the repo monoliths: top edge (y), width as a fraction of the body, height / width. */
+export const INSCRIPTION = { top: -1.2, wFrac: 0.86, aspect: 372 / 560 } as const;
+/** Oryn's project page set into its monolith's face at HANDOFF.y (world width, height / width). */
+export const HOME_CARD = { w: 5.0, aspect: 390 / 1040 } as const;
 
 const COMMON = /* glsl */`
   uniform sampler2D tSky; uniform vec3 uSun; uniform float uTime, uSkyI, uFogK;
@@ -52,6 +56,15 @@ const COMMON = /* glsl */`
   const vec3 FOG_UP = vec3(0.105, 0.42, 0.44);
   const vec3 FOG_MID = vec3(0.026, 0.135, 0.15);
   const vec3 FOG_DN = vec3(0.005, 0.03, 0.036);
+  /** The brine mirror gives back less than it receives: reflections sit clearly under the sky. */
+  const vec3 REFL = vec3(0.5, 0.57, 0.6);
+  uniform vec2 uRingC; uniform float uRingR, uRingA;
+  /** Impact rings (signed height) at a point on the surface. */
+  float ringAt(vec2 xz){
+    float rr = length(xz - uRingC);
+    float spread = 2.0 + uRingR * 0.18;
+    return sin((rr - uRingR) * 2.4) * exp(-pow((rr - uRingR) / spread, 2.0)) * uRingA;
+  }
   /** Schlick Fresnel; the clamp keeps pow() off negative bases (NaN that bloom would smear over the frame). */
   float schlick(float f0, float c){ float k = clamp(1.0 - c, 0.0, 1.0); float k2 = k * k; return f0 + (1.0 - f0) * k2 * k2 * k; }
   vec3 fogCol(vec3 d){
@@ -61,9 +74,12 @@ const COMMON = /* glsl */`
     float az = atan(d.x, -d.z);
     float el = asin(clamp(d.y, 0.0, 1.0));
     vec3 t = texture2D(tSky, vec2(az / 2.0944 + 0.5, 0.08 + el / 0.72 * 0.9)).rgb;
-    t = mix(vec3(dot(t, vec3(0.3, 0.59, 0.11))), t, 0.82) * vec3(0.92, 0.97, 1.0);
-    vec3 c = mix(t, vec3(0.035, 0.11, 0.36), smoothstep(0.5, 0.95, el));
-    c = mix(c, vec3(0.78, 0.84, 0.9), exp(-el * 40.0) * 0.35);
+    // the plate is a cobalt postcard: grade it into the salt flat's grey-teal (hero sky); clouds stay neutral
+    float l = dot(t, vec3(0.2126, 0.7152, 0.0722));
+    float blue = smoothstep(0.05, 0.4, t.b - t.r);
+    vec3 c = l * mix(vec3(1.0), vec3(0.6, 1.0, 1.1) * 1.35, blue);
+    c = mix(c, vec3(0.022, 0.07, 0.08), smoothstep(0.45, 0.95, el));
+    c = mix(c, vec3(0.9, 0.84, 0.72), exp(-el * 22.0) * 0.5);
     float s = max(dot(d, uSun), 0.0);
     c += vec3(1.0, 0.95, 0.86) * (pow(s, 3000.0) * 80.0 + pow(s, 80.0) * 0.7 + pow(s, 8.0) * 0.06);
     return c * uSkyI;
@@ -105,7 +121,7 @@ const DOME_FS = /* glsl */`${COMMON}
   void main(){
     vec3 d = normalize(vW - cameraPosition);
     vec3 col = sky(vec3(d.x, abs(d.y), d.z));
-    if (d.y < 0.0) col *= vec3(0.84, 0.9, 0.93);
+    if (d.y < 0.0) col *= cameraPosition.y >= 0.0 ? REFL : vec3(0.84, 0.9, 0.93);
     if (cameraPosition.y < 0.0) {
       // above: water path to the surface; below: the mirrored sky "beneath your feet", seen through ~40 m of brine
       float w = d.y > 0.0 ? (-cameraPosition.y) / max(d.y, 0.03) : 34.0;
@@ -153,7 +169,7 @@ const MONO_FS = /* glsl */`${COMMON}
     float edge = exp(-e * 12.0);
     vec3 col;
     if (cam.y >= 0.0 && P.y < 0.0) {
-      col = litStone(vec3(P.x, -P.y, P.z), vec3(N.x, -N.y, N.z), vec3(cam.x, -cam.y, cam.z), edge) * vec3(0.84, 0.9, 0.93);
+      col = litStone(vec3(P.x, -P.y, P.z), vec3(N.x, -N.y, N.z), vec3(cam.x, -cam.y, cam.z), edge) * REFL;
     } else if (cam.y < 0.0 && P.y < 0.0) {
       vec3 V = normalize(cam - P); vec3 R = reflect(-V, N);
       float F = schlick(0.04, dot(N, V));
@@ -164,11 +180,25 @@ const MONO_FS = /* glsl */`${COMMON}
       if (vInfo.y > -0.5) {
         // the repo's last 14 days run down the body: strong days ripple bright, quiet days stay dark
         act = mix(1.0, 0.15 + 2.6 * curveAt(vInfo.y, 1.0 - (-P.y / vInfo.z)) / 3.2, uActivity);
+        // the inscription (and Oryn's project page) are set into a calm, dark slate: no caustics under the UI
+        if (N.z < -0.5) {
+          float hp = vS.x * ${(INSCRIPTION.wFrac * INSCRIPTION.aspect).toFixed(4)};
+          float plate = (1.0 - smoothstep(${(INSCRIPTION.wFrac / 2).toFixed(3)}, ${(INSCRIPTION.wFrac / 2 + 0.04).toFixed(3)}, abs(vO.x)))
+            * smoothstep(${INSCRIPTION.top.toFixed(2)} - hp - 0.6, ${INSCRIPTION.top.toFixed(2)} - hp - 0.15, P.y)
+            * (1.0 - smoothstep(${INSCRIPTION.top.toFixed(2)} + 0.1, ${INSCRIPTION.top.toFixed(2)} + 0.5, P.y));
+          float hh = ${(HOME_CARD.w * HOME_CARD.aspect / 2).toFixed(3)};
+          float home = step(vInfo.y, 0.5) * (1.0 - smoothstep(hh + 0.15, hh + 0.6, abs(P.y - ${HANDOFF.y.toFixed(2)})));
+          float calm = max(plate, home);
+          act *= 1.0 - 0.94 * calm;
+          col *= 1.0 - 0.55 * calm;
+        }
       }
       col += vec3(0.42, 1.0, 0.9) * c * exp(P.y / 24.0) * 0.85 * act;
     } else {
       col = litStone(P, N, cam, edge);
     }
+    // the impact rings slap against each body where it meets the surface
+    col += vec3(0.7, 1.0, 0.96) * abs(ringAt(P.xz)) * exp(-abs(P.y) * 2.5) * 2.2;
     if (vInfo.x > 0.5 && nn.y > 0.9) {
       float r = length(P.xz);
       float disc = 1.0 - smoothstep(1.9, 2.2, r);
@@ -181,7 +211,6 @@ const MONO_FS = /* glsl */`${COMMON}
   }`;
 
 const SURFACE_FS = /* glsl */`${COMMON}
-  uniform vec2 uRingC; uniform float uRingR, uRingA;
   varying vec3 vW;
   void main(){
     vec3 P = vW, cam = cameraPosition;
@@ -189,9 +218,8 @@ const SURFACE_FS = /* glsl */`${COMMON}
     vec2 q = P.xz * 0.3 + uTime * 0.04;
     float h0 = fbm(q);
     vec2 gr = vec2(fbm(q + vec2(0.06, 0.0)) - h0, fbm(q + vec2(0.0, 0.06)) - h0) / 0.06;
-    vec2 rv = P.xz - uRingC; float rr = length(rv);
-    float spread = 2.0 + uRingR * 0.18;
-    float ring = sin((rr - uRingR) * 2.4) * exp(-pow((rr - uRingR) / spread, 2.0)) * uRingA;
+    vec2 rv = P.xz - uRingC;
+    float ring = ringAt(P.xz);
     vec2 nxz = gr * 0.05 + normalize(rv + 1e-4) * ring * 0.45;
     vec3 n = normalize(vec3(-nxz.x, 1.0, -nxz.y));
     if (cam.y >= 0.0) {
@@ -208,12 +236,13 @@ const SURFACE_FS = /* glsl */`${COMMON}
       float wd = length(P.xz - uWinC) + wob;
       float inside = 1.0 - smoothstep(uWinR - 3.5, uWinR, wd);
       vec3 tir = fogCol(vec3(d.x, -d.y, d.z)) * 1.35;
-      float c = caustic(P.xz * 0.035 + gr * 0.02, uTime * 0.22);
-      tir += vec3(0.4, 0.95, 0.92) * (c * 0.4 + abs(ring) * 0.8);
+      // caustics flatten into stripes at grazing angles: let them fade there into the plain mirror of the deep
+      float c = caustic(P.xz * 0.035 + gr * 0.02, uTime * 0.22) * smoothstep(0.04, 0.35, abs(d.y));
+      tir += vec3(0.4, 0.95, 0.92) * (c * 0.4 + abs(ring) * 0.8 * mix(0.3, 1.0, smoothstep(0.05, 0.4, abs(d.y))));
       vec3 col = medium(tir, P);
       float a = 1.0 - inside;
-      float rim = exp(-abs(wd - uWinR + 1.2) * 0.9);
-      vec3 rimC = vec3(0.85, 1.0, 0.98) * rim * 0.5 * exp(-length(P - cam) * uFogK * 0.6);
+      float rim = exp(-abs(wd - uWinR + 1.2) * 0.45);
+      vec3 rimC = vec3(0.85, 1.0, 0.98) * rim * 0.13 * exp(-length(P - cam) * uFogK * 0.6);
       gl_FragColor = vec4(col * a + rimC, a);
     }
   }`;
@@ -402,6 +431,8 @@ export class MirrorWorld {
     const mir = monoliths([
       ...REPOS.map((r, i) => [r.x, r.z, r.w, r.h, r.w, 0, i, 0.5 + i * 0.13]),
       ...forest.map(([x, z, w, h]) => [x, z, w, h, w * (0.7 + 0.3 * rnd()), 0, -1, rnd()]),
+      // a clone right off the plunge's impact point: the first rings visibly slap its foot before the roll
+      [5, 172, 3, 22, 2.6, 0, -1, 0.77],
     ]);
     this.under.add(mir);
 

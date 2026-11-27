@@ -1,20 +1,36 @@
-/* S8 · 远程桌面与接管（E5 天井金室）。--sb：桌面屏底边的屏幕 y（px），由章节每帧写入。 */
+/* S8 · 远程桌面与接管（E5 天井金室）。--sb / --sw：桌面屏底边的屏幕 y 与屏宽（px），由章节每帧写入。 */
 [data-chapter='takeover'] {
   --sb: 640px;
+  --sw: 900px;
   --gold: #f3d9a0;
   color: #f7ecd6;
 }
 
-/* ---- text layer ---- */
+/* ---- text layer: state bar + caption hang off the screen's lower edge on a dark status strip ---- */
 [data-chapter='takeover'] .tk-bar {
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(var(--sb) + 22px);
+  top: calc(var(--sb) + 16px);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
+}
+/* the strip: the screen's dark bezel continued downward, so the caption never sits on the floor's sun pool */
+[data-chapter='takeover'] .tk-cap::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -88px;
+  left: 50%;
+  width: calc(var(--sw) + 120px);
+  height: 236px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgb(13 10 6 / 0.9) 0%, rgb(13 10 6 / 0.84) 62%, rgb(13 10 6 / 0) 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  pointer-events: none;
 }
 [data-chapter='takeover'] .tk-states {
   list-style: none;
@@ -59,7 +75,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(var(--sb) + 96px);
+  top: calc(var(--sb) + 88px);
   text-align: center;
 }
 [data-chapter='takeover'] .tk-cap .kicker {
@@ -328,6 +344,9 @@
 .static [data-chapter='takeover'] .tk-foot {
   position: static;
   margin: 24px var(--pad);
+}
+.static [data-chapter='takeover'] .tk-cap::before {
+  display: none;
 }
 .static [data-chapter='takeover'] .tk-lines {
   height: auto;

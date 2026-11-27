@@ -1,12 +1,12 @@
 import { gsap } from 'gsap';
 import {
-  AdditiveBlending, CylinderGeometry, Group, Mesh, PerspectiveCamera, ShaderMaterial, Vector3,
+  AdditiveBlending, CylinderGeometry, Group, Mesh, MirroredRepeatWrapping, PerspectiveCamera, RepeatWrapping, ShaderMaterial, Vector3,
 } from 'three';
 import { DEG, easeInCubic, lerp, monotone, ss } from '../../engine/math';
 import type { ChapterFactory, Viewport } from '../../engine/types';
 import { VitrineFx, type Vitrine } from '../../engine/vitrine';
 import { HANDOFF, MEM, MirrorWorld } from '../projects/mirror-world';
-import { ROOTS } from './roots';
+import { ROOTS, STRATA, STRATA_URL } from './roots';
 
 /** Crops of the captured settings pages, in CSS px of the 1x layout. */
 const CROPS = {
@@ -58,6 +58,9 @@ const LINK_FS = /* glsl */`
 const create: ChapterFactory = ctx => {
   const world = ctx.shared('g3-mirror', () => new MirrorWorld());
   ctx.assets.track(world.ready);
+  /* the salt wall the exit dive (t-roots) cuts through; this chapter is its A side, so it owns the plate */
+  const strata = ctx.assets.texture(STRATA_URL, { set: { wrapS: MirroredRepeatWrapping, wrapT: RepeatWrapping } });
+  STRATA.value = strata;
   const camera = new PerspectiveCamera(34, 16 / 9, 0.1, 8000);
   const sec = ctx.section;
   const T = ctx.text;
@@ -162,11 +165,13 @@ const create: ChapterFactory = ctx => {
       if (s !== lastAlt) { altV.textContent = s; lastAlt = s; }
       alt.style.opacity = (ss(0.0, 0.06, x) * (1 - ss(0.6, 0.68, x))).toFixed(3);
 
-      /* plates: in on arrival, out as the dive begins; links follow the beats and hover */
-      const vis = ss(0.1, 0.2, u) * (1 - ss(0, 0.2, x));
-      plates.forEach(p => p.setOpacity(vis));
+      /* plates: fully opaque by the time the camera settles (u ≈ 0.14), out as the dive begins; links follow the beats and hover */
+      const vis = ss(0.05, 0.13, u) * (1 - ss(0, 0.2, x));
+      // the PR plate hangs top-left behind the heading during the first beat: it comes in with its own beat
+      const prIn = ss(0.38, 0.46, u);
+      plates.forEach((p, i) => p.setOpacity(vis * (i === 1 ? prIn : 1)));
       audit.setOpacity(ss(0.66, 0.74, u) * (1 - ss(0, 0.2, x)));
-      for (const fx of fxs) fx.setOpacity(vis * f.presence);
+      fxs.forEach((fx, i) => fx.setOpacity(vis * (i === 1 ? prIn : 1) * f.presence));
       links.forEach((m, i) => {
         const beat = ss(0.4 + i * 0.26, 0.48 + i * 0.26, u);
         m.material.uniforms['uI']!.value = vis * (beat * 0.5 + (hot === i || hot === i + 1 ? 1.2 : 0));
@@ -194,6 +199,7 @@ const create: ChapterFactory = ctx => {
       for (const fx of fxs) fx.dispose();
       linkGeo.dispose();
       for (const m of links) m.material.dispose();
+      if (STRATA.value === strata) STRATA.value = null;
     },
   };
 };

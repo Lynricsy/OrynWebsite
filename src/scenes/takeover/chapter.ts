@@ -73,7 +73,7 @@ const create: ChapterFactory = ctx => {
   let lastState: DeskState | null = null;
 
   T.band('.tk-bar', 0.12, 0.9, { y: 10 });
-  T.band('.tk-cap', 0.15, 0.9, { y: 14, blur: 4 });
+  T.band('.tk-cap', 0.12, 0.9, { y: 14, blur: 4 });
   T.band('.tk-foot', 0.22, 0.88, { y: 8 });
 
   let fov = 34;
@@ -133,9 +133,10 @@ const create: ChapterFactory = ctx => {
       camera.lookAt(v3);
       camera.updateMatrixWorld();
 
-      /* screen bottom → CSS var for the state bar + caption */
-      v3.set(0, SCREEN_Y - SCREEN_H / 2, SCREEN_Z).project(camera);
+      /* screen bottom edge → CSS vars (y + width) for the dark status strip that carries the bar + caption */
+      v3.set(-SCREEN_W / 2, SCREEN_Y - SCREEN_H / 2, SCREEN_Z).project(camera);
       sec.style.setProperty('--sb', `${((-v3.y * 0.5 + 0.5) * vp.height).toFixed(1)}px`);
+      sec.style.setProperty('--sw', `${(-v3.x * vp.width).toFixed(1)}px`);
 
       /* desk state: scroll script, overridden by the visitor */
       if (u < 0.55) answered = false;
@@ -172,12 +173,12 @@ const create: ChapterFactory = ctx => {
       post.bloomThreshold = 1.05;
       post.bloomStrength = 0.62;
       post.bloomRadius = 0.6;
-      post.halation = 0.22;
+      post.halation = 0.14;
       post.vignette = 0.42;
       post.grain = 0.04;
-      post.saturation = 1.06;
-      post.contrast = 1.06;
-      post.gain = [lerp(1.06, 1.1, turn), lerp(0.96, 1.02, turn), lerp(0.8, 0.64, turn)];
+      post.saturation = 0.85;
+      post.contrast = 1.12;
+      post.gain = [lerp(1.04, 1.08, turn), lerp(0.98, 1.01, turn), lerp(0.88, 0.7, turn)];
       post.lift = [0.006, 0.004, 0.001];
     },
 

@@ -2,7 +2,7 @@ import { PerspectiveCamera, Vector2 } from 'three';
 import { bump, DEG, lerp, monotone, ss } from '../../engine/math';
 import type { ChapterFactory, Viewport } from '../../engine/types';
 import { VitrineFx, type Vitrine } from '../../engine/vitrine';
-import { HANDOFF, MirrorWorld, REPOS, type Repo } from './mirror-world';
+import { HANDOFF, HOME_CARD, INSCRIPTION, MirrorWorld, REPOS, type Repo } from './mirror-world';
 import { CAPTION, IMPACT_Z, LANDING, plungeCamera, ripple, waterline } from './plunge';
 
 /** Inscription data per repo (projects-overview capture). */
@@ -11,8 +11,8 @@ const META: Record<string, { badge: string; orange?: boolean; desc: string; src:
   'oryn-core': { badge: 'O', desc: 'Oryn 的 agent 内核（omp 分支）', src: 'github.com/Lynricsy/oryn-core', meta: ['2 个线程', '28分钟前活跃'] },
   notes: { badge: 'N', desc: 'Oryn 托管的笔记仓库', src: 'Oryn 托管', meta: ['0 个线程', '3天前活跃'] },
 };
-const PLATE_W = 560, PLATE_H = 372;
-const HOME = { src: '/product/project-home-dark.webp', w: 1040, h: 390, world: 5.0 };
+const PLATE_W = 560, PLATE_H = Math.round(PLATE_W * INSCRIPTION.aspect);
+const HOME = { src: '/product/project-home-dark.webp', w: 1040, h: Math.round(1040 * HOME_CARD.aspect), world: HOME_CARD.w };
 
 function plateHtml(r: Repo): string {
   const m = META[r.name]!;
@@ -48,8 +48,8 @@ const create: ChapterFactory = ctx => {
   /* inscriptions on the repo monoliths + the Oryn project page set into its face */
   const layer = ctx.vitrine();
   const plates: Vitrine[] = REPOS.map(r => {
-    const v = layer.panel(plateHtml(r), { width: r.w * 0.86, pxWidth: PLATE_W, pxHeight: PLATE_H, radius: 0, className: 'pj-plate-frame' });
-    v.object.position.set(r.x, -1.2 - v.height / 2, r.z - r.w / 2 - 0.03);
+    const v = layer.panel(plateHtml(r), { width: r.w * INSCRIPTION.wFrac, pxWidth: PLATE_W, pxHeight: PLATE_H, radius: 0, className: 'pj-plate-frame' });
+    v.object.position.set(r.x, INSCRIPTION.top - v.height / 2, r.z - r.w / 2 - 0.03);
     v.object.rotation.set(0, Math.PI, 0);
     return v;
   });
@@ -116,8 +116,8 @@ const create: ChapterFactory = ctx => {
        * everything clears just before the (transition-less) cut to memory, which starts from this pose */
       const arrive = e < 1 ? ss(0.9, 1, e) : 1;
       const leave = 1 - ss(0.95, 0.995, u);
-      plates.forEach((p, i) => p.setOpacity(arrive * leave * (i === 0 ? 1 - ss(0.6, 0.7, u) : 1 - ss(0.5, 0.62, u))));
-      const homeIn = ss(0.58, 0.72, u) * arrive * leave;
+      plates.forEach((p, i) => p.setOpacity(arrive * leave * (i === 0 ? 1 - ss(0.52, 0.6, u) : 1 - ss(0.5, 0.6, u))));
+      const homeIn = ss(0.56, 0.66, u) * arrive * leave;
       home.setOpacity(homeIn);
       homeFx.setOpacity(homeIn * f.presence);
 

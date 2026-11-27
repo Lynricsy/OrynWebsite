@@ -33,7 +33,7 @@ const LIGHT_GLSL = /* glsl */`
   const float OC_R = ${ROOM.OC_R.toFixed(2)};
   /** The sun stands a little behind the zenith: the column leans back and lands at z = AXIS_Z on the floor. */
   vec2 axisAt(float y){ return vec2(0.0, ${ROOM.AXIS_Z.toFixed(2)} * (1.0 - y / ${ROOM.TOP.toFixed(1)})); }
-  vec3 stone(vec2 uv){ vec3 t = texture2D(tStone, uv).rgb; return pow(t, vec3(1.45)) * 1.3; }
+  vec3 stone(vec2 uv){ vec3 t = texture2D(tStone, uv).rgb; return pow(t, vec3(1.75)) * 1.6; }
   vec3 roomLight(vec3 P, vec3 N){
     vec2 rel = P.xz - axisAt(P.y);
     float dA = length(rel);
@@ -42,7 +42,7 @@ const LIGHT_GLSL = /* glsl */`
     float column = 17.0 / (4.0 + dA * dA) * wrap;
     float bounce = 0.2 * exp(-max(P.y, 0.0) * 0.07) * clamp(-N.y * 0.4 + 0.7, 0.0, 1.0) * wrap;
     float sky = 0.12 * clamp(N.y * 0.5 + 0.5, 0.0, 1.0);
-    vec3 warm = mix(vec3(1.0, 0.66, 0.30), vec3(1.0, 0.80, 0.34), uTurn);
+    vec3 warm = mix(vec3(1.0, 0.73, 0.43), vec3(1.0, 0.82, 0.40), uTurn);
     return warm * (column + bounce) * uCol + vec3(1.0, 0.84, 0.62) * sky * uCol + vec3(0.035, 0.024, 0.016);
   }`;
 
@@ -51,7 +51,7 @@ const WALL_FS = /* glsl */`${LIGHT_GLSL}
     vec3 P = vW, N = normalize(vN);
     float a = atan(P.x, P.z);
     float arc = a * ${ROOM.R.toFixed(1)};
-    vec3 alb = stone(vec2(arc / 4.6, P.y / 3.1)) * vec3(0.82, 0.66, 0.46);
+    vec3 alb = stone(vec2(arc / 4.6, P.y / 3.1)) * vec3(0.8, 0.71, 0.59);
     float seg = a / (6.28318 / ${ROOM.SEGMENTS.toFixed(1)}) + 0.5;
     float f = (fract(seg) - 0.5) * (6.28318 * ${ROOM.R.toFixed(1)} / ${ROOM.SEGMENTS.toFixed(1)});
     // arched niche: rectangle 1.3..6.1 + half-disc top
@@ -81,7 +81,7 @@ const DOME_FS = /* glsl */`${LIGHT_GLSL}
     float a = atan(P.x, P.z);
     float r = length(P.xz);
     float th = (P.y - ${ROOM.WALL_H.toFixed(1)}) / ${(ROOM.TOP - ROOM.WALL_H).toFixed(1)};
-    vec3 alb = stone(vec2(a * 2.2, th * 3.0)) * vec3(0.8, 0.64, 0.44);
+    vec3 alb = stone(vec2(a * 2.2, th * 3.0)) * vec3(0.78, 0.69, 0.57);
     // coffers: 24 around, 4 rings, shrinking toward the oculus
     vec2 g = vec2(a / 6.28318 * 24.0, th * 4.2);
     vec2 cf = abs(fract(g) - 0.5);
@@ -100,7 +100,7 @@ const FLOOR_FS = /* glsl */`${LIGHT_GLSL}
     vec3 P = vW;
     vec2 pc = P.xz - axisAt(0.0);
     float r = length(P.xz), rp = length(pc);
-    vec3 alb = stone(P.xz / 5.0) * vec3(0.42, 0.33, 0.24);
+    vec3 alb = stone(P.xz / 5.0) * vec3(0.4, 0.35, 0.29);
     vec3 col = alb * roomLight(P, vec3(0.0, 1.0, 0.0)) * 0.55;
     // inlaid brass rings
     float ring = 0.0;
@@ -127,7 +127,7 @@ const FLOOR_FS = /* glsl */`${LIGHT_GLSL}
 const PILLAR_FS = /* glsl */`${LIGHT_GLSL}
   void main(){
     vec3 P = vW, N = normalize(vN);
-    vec3 alb = stone(vec2(atan(N.x, N.z) * 0.6 + P.x * 0.1, P.y / 3.1)) * vec3(0.86, 0.68, 0.46);
+    vec3 alb = stone(vec2(atan(N.x, N.z) * 0.6 + P.x * 0.1, P.y / 3.1)) * vec3(0.84, 0.73, 0.6);
     // fluting
     float fl = 0.86 + 0.14 * abs(sin(atan(N.x, N.z) * 9.0));
     vec3 col = alb * roomLight(P, N) * fl * 1.15;
