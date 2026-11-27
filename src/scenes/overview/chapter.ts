@@ -21,8 +21,9 @@ const P = {
 };
 const fovAt = monotone([[0, 30], [0.14, 30], [0.32, 38], [0.5, 33], [0.85, 33], [1, 30]]);
 
-/* ---- exit (t-seam): push to the seam, the leaves part, into the doorway's dark ---- */
-const pushZ = monotone([[0, SEAM_Z], [0.12, SEAM_Z - 8], [0.4, SLAB.z + SLAB.d / 2 + 2.5], [0.56, SLAB.z + SLAB.d / 2 - DOOR_D * 0.75], [1, SLAB.z + SLAB.d / 2 - DOOR_D * 0.8]]);
+/* ---- exit (t-seam): push to the seam, the leaves part, slip between the cut faces into the doorway's dark ---- */
+const FRONT = SLAB.z + SLAB.d / 2;
+const pushZ = monotone([[0, SEAM_Z], [0.12, SEAM_Z - 8], [0.4, FRONT + 3.4], [0.5, FRONT + 1.4], [0.58, FRONT - DOOR_D * 0.75], [1, FRONT - DOOR_D * 0.8]]);
 
 const plaqueHtml = (k: number) => {
   const s = STONES[k]!;
@@ -97,7 +98,7 @@ const create: ChapterFactory = ctx => {
       if (e > 0) {
         z = pushZ(e);
         // drift a little off-axis so one cut face shows its 2 m section, then line up to pass through
-        x = 1.8 * ss(0.08, 0.3, e) * (1 - ss(0.34, 0.48, e));
+        x = 1.8 * ss(0.08, 0.3, e) * (1 - ss(0.32, 0.45, e));
         lx = 0;
         y = lerp(1.7, 1.6, ss(0, 0.5, e));
         ly = lerp(8, 1.6, ss(0.05, 0.45, e));
@@ -112,7 +113,8 @@ const create: ChapterFactory = ctx => {
       /* the slab: seam brightens on approach, the leaves part, the frost core lights */
       const open = ss(0.16, 0.42, e);
       look.slit = [lerp(0.25 + 0.55 * ss(0.85, 1, u), 1.5, ss(0, 0.18, e)) * (1 - ss(0.18, 0.3, e)), lerp(0.09, 0.2, ss(0, 0.2, e))];
-      look.doors = open * 1.7;
+      // a 2.4 m doorway: narrow enough that both conchoidal cut faces stay in frame until the camera is between them
+      look.doors = open * 1.2;
       look.core = ss(0.1, 0.3, e) * 1.4;
       const L = look.light;
       L.time = f.time;
@@ -161,11 +163,11 @@ const create: ChapterFactory = ctx => {
         for (const li of markLi) li.style.visibility = 'hidden';
       }
 
-      /* t-seam: the one line shown in the dark */
-      const sl = ss(0.5, 0.55, e) * (1 - ss(0.6, 0.64, e));
+      /* t-seam: the one line, shown over the doorway's dark while the cut faces slide past and through the black */
+      const sl = ss(0.42, 0.47, e) * (1 - ss(0.6, 0.64, e));
       seamLine.style.opacity = sl.toFixed(3);
       seamLine.style.visibility = sl > 0.001 ? 'visible' : 'hidden';
-      seamLine.style.transform = `translateY(${((1 - ss(0.5, 0.56, e)) * 10).toFixed(1)}px)`;
+      seamLine.style.transform = `translateY(${((1 - ss(0.42, 0.5, e)) * 10).toFixed(1)}px)`;
 
       /* look */
       const post = f.post;

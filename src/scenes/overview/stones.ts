@@ -1,8 +1,8 @@
 import {
-  AdditiveBlending, BoxGeometry, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DoubleSide, ExtrudeGeometry,
+  AdditiveBlending, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DoubleSide, ExtrudeGeometry,
   Float32BufferAttribute, Group, IcosahedronGeometry, InstancedBufferAttribute, InstancedMesh, LinearFilter, Matrix4, Mesh,
   MeshBasicMaterial, MeshPhysicalMaterial, Object3D, PlaneGeometry, RepeatWrapping, ShaderMaterial, Shape, SphereGeometry,
-  Vector3, type Material,
+  Vector3, Vector4, type Material,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -57,11 +57,97 @@ function part(g: BufferGeometry, x = 0, y = 0, z = 0, ry = 0, rz = 0): BufferGeo
   out.translate(x, y, z);
   return out;
 }
-const seg = (s: number) => Math.max(1, Math.round(s / 1.3));
 /** Stones are authored at human scale; the ring wants them taller than a house (still dwarfed by the slab). */
 const STONE_SCALE = 1.7;
+/** Bevelled block: a small chamfer on every edge catches the grazing sun, so blocks stop reading as flat planes. */
 const box = (w: number, h: number, d: number, x = 0, y = 0, z = 0, ry = 0) =>
-  part(new BoxGeometry(w, h, d, seg(w), seg(h), seg(d)), x, y + h / 2, z, ry);
+  part(new RoundedBoxGeometry(w, h, d, 2, Math.min(0.075, Math.min(w, h, d) * 0.12)), x, y + h / 2, z, ry);
+
+/**
+ * Per-material surface detail, evaluated in the stone's object space (metres) so it holds still while the
+ * stones rise: Voronoi fracture scallops with concentric shells (conchoidal breaks), pits (vesicles,
+ * travertine voids), grain and bedding perturb the normal through screen-space height derivatives, and the
+ * same fields mottle albedo and roughness. One extra noise pass per pixel instead of extra geometry.
+ */
+interface Detail {
+  /** Fracture cell size (m); 0 disables scallops and shells. */
+  cell?: number;
+  /** Scallop dish depth (m). */
+  scallop?: number;
+  /** Concentric shell amplitude (m). */
+  shell?: number;
+  /** Pit depth (m). */
+  pits?: number;
+  /** Grain amplitude (m). */
+  grain?: number;
+  /** Horizontal bedding amplitude (m). */
+  strata?: number;
+  /** Roughness variation (± fraction). */
+  rough?: number;
+  /** Albedo mottling (± fraction). */
+  tone?: number;
+}
+const DETAIL_VS = /* glsl */`varying vec3 vSdP; varying vec3 vSdN;
+`;
+const DETAIL_FS = /* glsl */`varying vec3 vSdP; varying vec3 vSdN;
+uniform vec4 uSdA; // 1/cell, scallop, shell, pits
+uniform vec4 uSdB; // grain, strata, rough, tone
+float sdH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+vec2 sdH2(vec2 p){ return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
+float sdH3(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float sdN2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(sdH(i), sdH(i + vec2(1, 0)), f.x), mix(sdH(i + vec2(0, 1)), sdH(i + vec2(1, 1)), f.x), f.y); }
+float sdN3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(sdH3(i), sdH3(i + vec3(1, 0, 0)), f.x), mix(sdH3(i + vec3(0, 1, 0)), sdH3(i + vec3(1, 1, 0)), f.x), f.y),
+             mix(mix(sdH3(i + vec3(0, 0, 1)), sdH3(i + vec3(1, 0, 1)), f.x), mix(sdH3(i + vec3(0, 1, 1)), sdH3(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
+/* height (m) of the stone skin; tone 0..1 drives albedo / roughness mottling */
+float sdHeight(out float tone){
+  vec3 an = abs(vSdN);
+  vec2 p = an.x > max(an.y, an.z) ? vSdP.zy : (an.y > an.z ? vSdP.xz : vSdP.xy);
+  float h = 0.0, cellTone = 0.5;
+  if (uSdA.x > 0.0) {
+    vec2 q = p * uSdA.x, b = floor(q);
+    float F1 = 9.0; vec2 id = vec2(0.0);
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+      vec2 c = b + vec2(float(i), float(j));
+      float l = length(q - (c + 0.12 + 0.76 * sdH2(c)));
+      if (l < F1) { F1 = l; id = c; }
+    }
+    cellTone = sdH(id + 7.7);
+    h += -F1 * F1 * uSdA.y + sin(F1 * (16.0 + 8.0 * sdH(id)) + sdH(id + 2.3) * 6.2831) * exp(-F1 * 1.6) * uSdA.z;
+  }
+  h -= smoothstep(0.66, 0.86, sdN2(p * vec2(3.5, 11.0))) * uSdA.w;
+  h += (sdN3(vSdP * 17.0) + 0.5 * sdN3(vSdP * 43.0)) * uSdB.x;
+  h += sin(vSdP.y * 6.5 + sdN3(vSdP * vec3(0.6, 1.4, 0.6)) * 3.0) * uSdB.y;
+  tone = clamp(sdN3(vSdP * 0.8) * 0.55 + sdN3(vSdP * 3.3) * 0.3 + cellTone * 0.15, 0.0, 1.0);
+  return h;
+}
+vec3 sdPerturb(vec3 pos, vec3 n, float h){
+  vec3 dpdx = dFdx(pos), dpdy = dFdy(pos);
+  vec3 r1 = cross(dpdy, n), r2 = cross(n, dpdx);
+  float det = dot(dpdx, r1);
+  vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+  // a face seen exactly edge-on has det = grad = 0: keep the base normal instead of normalising zero (NaN
+  // would bleed through bloom and the mirror pass into the whole frame)
+  vec3 p = abs(det) * n - grad;
+  float l2 = dot(p, p);
+  return l2 > 1e-24 ? p * inversesqrt(l2) : n;
+}
+`;
+function detail<M extends MeshPhysicalMaterial>(m: M, d: Detail): M {
+  const a = new Vector4(d.cell ? 1 / d.cell : 0, d.scallop ?? 0, d.shell ?? 0, d.pits ?? 0);
+  const b = new Vector4(d.grain ?? 0, d.strata ?? 0, d.rough ?? 0, d.tone ?? 0);
+  m.onBeforeCompile = shader => {
+    shader.uniforms['uSdA'] = { value: a };
+    shader.uniforms['uSdB'] = { value: b };
+    shader.vertexShader = DETAIL_VS + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvSdP = position; vSdN = normal;');
+    shader.fragmentShader = DETAIL_FS + shader.fragmentShader
+      .replace('#include <color_fragment>', '#include <color_fragment>\nfloat sdTone; float sdHt = sdHeight(sdTone);\ndiffuseColor.rgb *= 1.0 + (sdTone - 0.5) * 2.0 * uSdB.w;')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor * (1.0 + (sdTone - 0.5) * 2.0 * uSdB.z), 0.04, 1.0);')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (any(isnan(normal))) normal = nonPerturbedNormal;\nnormal = sdPerturb(-vViewPosition, normal, sdHt);');
+  };
+  return m;
+}
 
 /**
  * Weather a merged stone: shear its crown off along a tilted plane (a broken, not machined, top) and
@@ -107,7 +193,7 @@ const merge = (gs: BufferGeometry[]): BufferGeometry => {
 };
 
 /* ---- surface patterns (canvas bump / albedo; no text) ---- */
-type Pattern = 'lines' | 'grid' | 'strata' | 'grain' | 'flutes';
+type Pattern = 'lines' | 'grid' | 'grain';
 function patternCanvas(kind: Pattern): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = c.height = 256;
@@ -129,18 +215,6 @@ function patternCanvas(kind: Pattern): HTMLCanvasElement {
   } else if (kind === 'grid') {
     g.fillStyle = '#101010';
     for (let y = 8; y < 256; y += 16) for (let x = 8; x < 256; x += 16) { g.beginPath(); g.arc(x, y, 3.2, 0, Math.PI * 2); g.fill(); }
-  } else if (kind === 'strata') {
-    for (let y = 0; y < 256; y += 2) {
-      const v = 110 + Math.sin(y * 0.21) * 18 + Math.sin(y * 0.047 + 1) * 30 + rnd() * 14;
-      g.fillStyle = `rgb(${v},${v},${v})`;
-      g.fillRect(0, y, 256, 2);
-    }
-  } else if (kind === 'flutes') {
-    for (let x = 0; x < 256; x++) {
-      const v = 128 + 90 * Math.cos((x / 256) * Math.PI * 2 * 8);
-      g.fillStyle = `rgb(${v},${v},${v})`;
-      g.fillRect(x, 0, 1, 256);
-    }
   } else {
     const img = g.getImageData(0, 0, 256, 256);
     for (let i = 0; i < img.data.length; i += 4) {
@@ -185,16 +259,36 @@ export class StoneField implements Disposable {
       return t;
     };
     const M = {
-      obs: env(new MeshPhysicalMaterial({ color: 0x030305, roughness: 0.34, specularIntensity: 0.4, envMapIntensity: 0.34, bumpMap: tex('grain', 2, 7), bumpScale: 0.5 })),
-      bas: env(new MeshPhysicalMaterial({ color: 0x24272b, roughness: 0.82, envMapIntensity: 0.35, bumpMap: tex('grain', 3, 6), bumpScale: 1.2 })),
-      lines: env(new MeshPhysicalMaterial({ color: 0x1c1f23, roughness: 0.7, envMapIntensity: 0.35, bumpMap: tex('lines', 1, 2), bumpScale: 3 })),
-      trv: env(new MeshPhysicalMaterial({ color: 0xcfc4b2, roughness: 0.92, envMapIntensity: 0.45, bumpMap: tex('grain', 2, 3), bumpScale: 2.2 })),
-      flute: env(new MeshPhysicalMaterial({ color: 0xa99d8b, roughness: 0.8, envMapIntensity: 0.4, bumpMap: tex('strata', 1, 2), bumpScale: 1.5 })),
-      rose: env(new MeshPhysicalMaterial({ color: 0xd8b5aa, roughness: 0.42, sheen: 0.6, sheenColor: new Color(0xffd9cc), clearcoat: 0.4, envMapIntensity: 0.6 })),
-      glass: env(new MeshPhysicalMaterial({ color: 0x0e1418, roughness: 0.26, metalness: 0.2, specularIntensity: 0.25, envMapIntensity: 1.1 })),
-      rust: env(new MeshPhysicalMaterial({ color: 0x6a3020, roughness: 0.62, metalness: 0.35, envMapIntensity: 0.4, bumpMap: tex('grain', 2, 2), bumpScale: 1.5 })),
-      bronze: env(new MeshPhysicalMaterial({ color: 0x3d2c19, roughness: 0.38, metalness: 0.9, envMapIntensity: 0.9 })),
-      grid: env(new MeshPhysicalMaterial({ color: 0x2b2d30, roughness: 0.6, metalness: 0.2, envMapIntensity: 0.45, map: tex('grid', 3, 9), bumpMap: tex('grid', 3, 9), bumpScale: 4 })),
+      /* knapped obsidian: glossy conchoidal scallops ringed with shells */
+      obs: env(detail(new MeshPhysicalMaterial({ color: 0x030305, roughness: 0.3, specularIntensity: 0.5, envMapIntensity: 0.4 }),
+        { cell: 0.55, scallop: 0.16, shell: 0.006, grain: 0.0012, rough: 0.45, tone: 0.2 })),
+      /* polished obsidian (sphere, egg): smooth, only a faint flow-banded mottle */
+      pol: env(detail(new MeshPhysicalMaterial({ color: 0x030305, roughness: 0.22, specularIntensity: 0.5, envMapIntensity: 0.4 }),
+        { grain: 0.0005, rough: 0.35, tone: 0.25 })),
+      /* basalt: coarse blocky fractures, vesicles, grit */
+      bas: env(detail(new MeshPhysicalMaterial({ color: 0x24272b, roughness: 0.82, envMapIntensity: 0.35 }),
+        { cell: 0.95, scallop: 0.14, pits: 0.02, grain: 0.006, rough: 0.2, tone: 0.3 })),
+      lines: env(detail(new MeshPhysicalMaterial({ color: 0x1c1f23, roughness: 0.7, envMapIntensity: 0.35, bumpMap: tex('lines', 1, 2), bumpScale: 3 }),
+        { cell: 1.1, scallop: 0.06, pits: 0.012, grain: 0.004, rough: 0.2, tone: 0.25 })),
+      /* travertine: bedded, with voids drawn out along the bedding */
+      trv: env(detail(new MeshPhysicalMaterial({ color: 0xcfc4b2, roughness: 0.92, envMapIntensity: 0.45 }),
+        { cell: 1.2, scallop: 0.05, pits: 0.03, grain: 0.004, strata: 0.004, rough: 0.08, tone: 0.32 })),
+      /* sandstone column: bedding across the flutes, grit, a few voids */
+      flute: env(detail(new MeshPhysicalMaterial({ color: 0xa99d8b, roughness: 0.8, envMapIntensity: 0.4 }),
+        { pits: 0.01, grain: 0.004, strata: 0.007, rough: 0.12, tone: 0.34 })),
+      /* rose salt: small crystalline facets under a waxy sheen */
+      rose: env(detail(new MeshPhysicalMaterial({ color: 0xd8b5aa, roughness: 0.42, sheen: 0.6, sheenColor: new Color(0xffd9cc), clearcoat: 0.4, envMapIntensity: 0.6 }),
+        { cell: 0.32, scallop: 0.05, grain: 0.001, rough: 0.35, tone: 0.18 })),
+      /* smoky glass: conchoidal breaks like flint */
+      glass: env(detail(new MeshPhysicalMaterial({ color: 0x0e1418, roughness: 0.24, metalness: 0.2, specularIntensity: 0.25, envMapIntensity: 1.1 }),
+        { cell: 0.8, scallop: 0.1, shell: 0.005, grain: 0.0005, rough: 0.5, tone: 0.12 })),
+      /* corten: pitted, blotchy patina */
+      rust: env(detail(new MeshPhysicalMaterial({ color: 0x6a3020, roughness: 0.62, metalness: 0.35, envMapIntensity: 0.4 }),
+        { pits: 0.004, grain: 0.0025, rough: 0.45, tone: 0.5 })),
+      bronze: env(detail(new MeshPhysicalMaterial({ color: 0x3d2c19, roughness: 0.38, metalness: 0.9, envMapIntensity: 0.9 }),
+        { grain: 0.0008, rough: 0.55, tone: 0.35 })),
+      grid: env(detail(new MeshPhysicalMaterial({ color: 0x2b2d30, roughness: 0.6, metalness: 0.2, envMapIntensity: 0.45, map: tex('grid', 3, 9), bumpMap: tex('grid', 3, 9), bumpScale: 4 }),
+        { grain: 0.001, rough: 0.3, tone: 0.18 })),
     };
     M.grid.map!.colorSpace = 'srgb';
 
@@ -219,7 +313,7 @@ export class StoneField implements Disposable {
       /* 09 记忆 · GitHub · SSH: a gateway arch */
       [merge([box(1.2, 7.4, 1.5, -1.8), box(1.2, 7.4, 1.5, 1.8), box(5.0, 1.6, 1.6, 0, 7.4)]), M.bas, 0.5, 0.26],
       /* 10 orb: a polished sphere on a low plinth */
-      [merge([box(1.7, 2.1, 1.7), part(new SphereGeometry(2.2, 48, 24), 0, 4.3, 0)]), M.obs, 0.4, 0],
+      [merge([box(1.7, 2.1, 1.7), part(new SphereGeometry(2.2, 48, 24), 0, 4.3, 0)]), M.pol, 0.4, 0],
       /* 11 沙箱: a smoky glass cube, sealed */
       [rbox(3.4, 4.6, 3.4, 0.2, 0, 0, 0, 0.3), M.glass, 0.4, 0],
       /* 12 Boxes: three corten cubes, each turned */
@@ -229,7 +323,7 @@ export class StoneField implements Disposable {
       /* 14 安全边界: a heavy rough-hewn block */
       [box(4.6, 7, 2.6), M.bas, 0.4, 0.42],
       /* 15 全局助手: a polished egg */
-      [part(rock(new SphereGeometry(1, 40, 24).scale(2.1, 3.75, 1.7), 0.05, 1.5, 6, false), 0, 3.75, 0), M.obs, 0.4, 0],
+      [part(rock(new SphereGeometry(1, 40, 24).scale(2.1, 3.75, 1.7), 0.05, 1.5, 6, false), 0, 3.75, 0), M.pol, 0.4, 0],
       /* 16 主线: a bronze needle */
       [merge([part(new CylinderGeometry(0.42, 1.1, 13.6, 4, 1), 0, 6.8, 0, pi / 4), part(new CylinderGeometry(0, 0.42, 1.4, 4, 1), 0, 14.3, 0, pi / 4)]), M.bronze, 0.4, 0],
       /* 17 收件箱与 ⌘K: a low slab split by a slot */

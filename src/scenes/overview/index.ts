@@ -4,7 +4,7 @@ import { STONES } from './roster';
 import './overview.css';
 
 const marks = STONES.map(
-  (s, i) => `<li><a class="ov-mark" href="#${s.id}" data-goto="${s.id}:0.06" data-k="${i}"><span class="n">${String(i + 1).padStart(2, '0')}</span><b>${s.name}</b><small>${s.tag}</small></a></li>`,
+  (s, i) => `<li><a class="ov-mark" href="#ch-${s.id}" data-goto="${s.id}:0.06" data-k="${i}"><span class="n">${String(i + 1).padStart(2, '0')}</span><b>${s.name}</b><small>${s.tag}</small></a></li>`,
 ).join('');
 
 /** S1 全景 · 盐原碑林：18 块功能碑围着主碑排成日晷，穿过碑门、升起俯看即成章节罗盘。 */

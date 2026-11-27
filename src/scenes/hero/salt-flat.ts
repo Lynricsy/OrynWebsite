@@ -268,21 +268,56 @@ const GROUND_FS = /* glsl */`
     gl_FragColor = vec4(col, 1.0);
   }`;
 
-/** Cut faces of the door leaves: conchoidal obsidian around a frost-glass core that glows when lit. */
+/**
+ * Cut faces of the door leaves: conchoidal obsidian around a frost-glass core that glows when lit. Each
+ * fracture cell is a shallow dish ringed by concentric shells (analytic normal from a 3×3 Voronoi); the
+ * daylight spilling in through the opened doorway glints off the shell crests, so the sheen slides across
+ * the face as the camera moves, and the frost core rakes the shells nearest it.
+ */
 const CUT_FS = /* glsl */`
   uniform float uCore, uDay; varying vec3 vW;
   ${NOISE_GLSL}
+  vec2 hash2(vec2 p){ return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
   void main(){
     float zc = vW.z - (${SLAB.z.toFixed(1)} + ${(SLAB.d / 2 - DOOR_D / 2).toFixed(2)});
-    vec2 p = vec2(zc, vW.y);
-    float shells = sin((length(vec2(zc * 3.0, vW.y * 0.08 + fbm(vec2(vW.y * 0.05, zc)) * 6.0)) ) * 9.0);
+    float sgn = vW.x < ${SLAB.x.toFixed(1)} ? 1.0 : -1.0;
+    /* conchoidal fracture: nearest impact point (F1) in an anisotropic cell grid */
+    vec2 S = vec2(1.6, 0.62);
+    vec2 q = vec2(zc, vW.y) * S;
+    vec2 b = floor(q);
+    float F1 = 9.0; vec2 dv = vec2(0.0), id = vec2(0.0);
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+      vec2 c = b + vec2(float(i), float(j));
+      vec2 d = q - (c + 0.12 + 0.76 * hash2(c));
+      float l = length(d);
+      if (l < F1) { F1 = l; dv = d; id = c; }
+    }
+    float ph = hash(id) * 6.2831, kk = 19.0 + 9.0 * hash(id + 3.1), m = 1.4;
+    float fall = exp(-F1 * m);
+    float shells = sin(F1 * kk + ph) * fall;
+    float dh = -0.16 * F1 + 0.022 * fall * (kk * cos(F1 * kk + ph) - m * sin(F1 * kk + ph));
+    vec2 g = dh * (dv / max(F1, 1e-4)) * S;                     // (d/dz, d/dy)
+    g += (vec2(noise(vec2(zc, vW.y) * 23.0), noise(vec2(zc, vW.y) * 23.0 + 5.3)) - 0.5) * 0.18;  // hackle
+    vec3 n = normalize(vec3(sgn, -g.y, -g.x));
     vec3 V = normalize(cameraPosition - vW);
-    float fres = pow(1.0 - abs(V.x), 3.0);
-    vec3 base = vec3(0.004, 0.005, 0.007) + vec3(0.030, 0.034, 0.040) * (0.5 + 0.5 * shells) * fres * (0.3 + 0.7 * uDay);
-    float core = exp(-abs(zc) / 0.06) * 2.6 + exp(-abs(zc) / 0.32) * 0.5;
-    float veins = pow(noise(vec2(zc * 4.0, vW.y * 0.4)), 8.0) * 3.0;
+    float nv = clamp(dot(n, V), 0.0, 1.0);
+    float F = 0.04 + 0.96 * pow(1.0 - nv, 5.0);
+    /* daylight from the doorway mouth (zc = +1), fading toward the back of the 2 m section */
+    vec3 L = normalize(vec3(0.0, 0.3, 1.0));
+    float nh = max(dot(n, normalize(L + V)), 0.0);
+    float mouth = exp(-(1.0 - clamp(zc, -1.0, 1.0)) * 0.55) * (0.3 + 0.7 * uDay);
+    vec3 day = vec3(1.0, 0.93, 0.84);
+    vec3 col = vec3(0.004, 0.005, 0.007);
+    col += day * (pow(nh, 70.0) * 3.0 + pow(nh, 10.0) * 0.05 + F * 0.05) * mouth;
+    col += vec3(0.018, 0.021, 0.026) * (0.5 + 0.5 * shells) * mouth;
+    /* frost core: a narrow glass seam, raking the shells that face it */
+    float core = exp(-abs(zc) / 0.03) * 1.6;
+    vec3 Lc = normalize(vec3(sgn * 0.15, 0.0, -sign(zc)));
+    float rake = exp(-abs(zc) / 0.32) * 0.7 * pow(max(dot(n, Lc), 0.0), 4.0);
+    float veins = pow(noise(vec2(zc * 4.0, vW.y * 0.4)), 8.0) * 2.0 * exp(-abs(zc) / 0.6);
     vec3 frost = vec3(0.75, 0.88, 0.95);
-    gl_FragColor = vec4(base + frost * (core + veins * exp(-abs(zc) / 0.6)) * uCore, 1.0);
+    col += frost * (core + rake + veins) * uCore;
+    gl_FragColor = vec4(col, 1.0);
   }`;
 
 export class SaltFlat implements Disposable {
