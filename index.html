@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Oryn — 自托管的 Coding Agent 工作台</title>
+    <meta name="description" content="把 Agent 的一切，收进一个工作台。每个线程一台独立机器；工具卡转录、远程桌面接管、全局助手与 Space、Artifacts、Boxes，自托管部署。" />
+    <meta name="theme-color" content="#11161A" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2311161A' d='M20.1 4.52A12 12 0 1 0 20.1 27.48Z'/%3E%3Cpath fill='%2311161A' d='M24.5 4H25.9A1.1 1.1 0 0 1 27 5.1V26.9A1.1 1.1 0 0 1 25.9 28H24.5A1.1 1.1 0 0 1 23.4 26.9V5.1A1.1 1.1 0 0 1 24.5 4Z'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="vitrines"></div>
+
+    <header class="site-nav" id="site-nav">
+      <a class="brand" href="#" aria-label="Oryn 首页">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M20.1 4.52A12 12 0 1 0 20.1 27.48Z"/><path fill="currentColor" d="M24.5 4H25.9A1.1 1.1 0 0 1 27 5.1V26.9A1.1 1.1 0 0 1 25.9 28H24.5A1.1 1.1 0 0 1 23.4 26.9V5.1A1.1 1.1 0 0 1 24.5 4Z"/></svg>
+        <span>Oryn</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#features">功能</a><a href="#security">安全模型</a><a href="#deploy">部署文档</a>
+        <a class="gh" href="https://github.com/" rel="noopener">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <main id="chapters"></main>
+    <div id="story" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
