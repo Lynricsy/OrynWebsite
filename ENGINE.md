@@ -59,7 +59,7 @@ export const myChapter: ChapterDef = {
   title: '执行环境 · orb',
   length: 240,                   // 滚动长度（vh，100 = 一屏）
   html,                          // import html from './orb.html?raw'
-  nav: 'dark',                   // 导航文字：'light'（暗画面上浅字）| 'dark'
+  nav: 'dark',                   // 导航文字默认色：'light'（暗画面上浅字）| 'dark'；按帧覆盖见 frame.nav
   poster: '/env/…/poster.jpg',   // 无 WebGL / 减少动态 时的静态海报帧
   load: () => import('./chapter').then(m => m.default),
 };
@@ -95,6 +95,15 @@ interface FrameCtx {
   presence;                        // director 给本章 DOM/vitrine 的不透明度
   velocity; viewport; deterministic;
   post: PostParams;                // 每帧重置为 DEFAULT_POST，章节在 update 里写
+  nav: 'light' | 'dark';           // 本帧导航文字色，每帧重置为 def.nav ?? 'light'，章节可按进度改写
+}
+```
+
+按帧切导航配色（例如俯视罗盘段画面变浅，需要深色字）：
+
+```ts
+update(u, f) {
+  if (u > 0.4 && u < 0.7) f.nav = 'dark';
 }
 ```
 
@@ -264,7 +273,7 @@ CHROME_PATH=/root/.local/bin/chromium-nosandbox node /root/.omp/agent/skills/oil
 - 不要自己跑 `requestAnimationFrame`、`setInterval` 动画、`scroll` 监听、ScrollTrigger pin；一切从 `update(local, frame)` 来。
 - `update` 里不要用 `Date.now()`、`Math.random()`、累积状态（确定性截图会失效）；需要噪声用 `frame.time` 或固定种子。
 - 不要改 `src/engine/**`、`src/styles/base.css`、`index.html`、别人的章节目录；需要就找所有者。
-- CSS 不写全局选择器；一律 `[data-chapter='<id>'] …`。不要改 `#site-nav`（导航主题用 `def.nav`）。
+- CSS 不写全局选择器；一律 `[data-chapter='<id>'] …`。不要改 `#site-nav`（导航配色用 `def.nav` 默认 + `frame.nav` 按帧覆盖；转场中取 weight(t) 较大的一侧）。
 - 不要在 `index.ts` 里 import three/重模块（它是 eager 的）；重代码放 `chapter.ts`。
 - 不要热链外部资源；资源放本章目录或 `public/env/<world>/`。
 - 不要留下改过的 renderer 状态（`clippingPlanes`、`autoClear`、`toneMapping`、渲染目标）。

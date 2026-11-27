@@ -89,6 +89,8 @@ const create: ChapterFactory = ctx => {
 
     update(u, f) {
       const e = f.exit;
+      // 升机位俯看罗盘时画面上沿是亮盐面，导航换成深色字
+      if (u > 0.42 && u < 0.86) f.nav = 'dark';
       /* camera */
       const drift = Math.sin(f.time * 0.05) * 0.3 * ss(0.56, 0.6, u) * (1 - ss(0.8, 0.84, u));
       let x = P.x(u) + drift, y = P.y(u), z = P.z(u), lx = P.lx(u), ly = P.ly(u), lz = P.lz(u);

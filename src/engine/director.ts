@@ -58,7 +58,7 @@ class ChapterSlot {
     this.frame = {
       time: 0, dt: 0, progress: 0, local: 0, enter: 1, exit: 0, presence: 0, velocity: 0,
       viewport: d.engine.viewport, deterministic: d.params.deterministic,
-      post: this.post,
+      post: this.post, nav: def.nav ?? 'light',
     };
   }
 
@@ -146,6 +146,7 @@ class ChapterSlot {
     f.time = clock.time; f.dt = clock.dt; f.progress = clock.progress; f.velocity = clock.velocity;
     f.local = local; f.enter = enter; f.exit = exit; f.presence = this.ready ? presence : 0;
     resetPost(this.post);
+    f.nav = this.def.nav ?? 'light';
     this.instance?.update(local, f);
     this.text?.seek(local);
     this.setDom(f.presence);
@@ -357,7 +358,7 @@ export class Director {
       s.render(out);
       Object.assign(this.post, s.post);
       s.renderVitrine();
-      navDark = s.def.nav === 'dark';
+      navDark = s.frame.nav === 'dark';
     } else {
       const { from: a, to: b, def } = seg;
       const vp = this.engine.viewport;
@@ -391,7 +392,7 @@ export class Director {
       }
       a.renderVitrine();
       b.renderVitrine();
-      navDark = (w < 0.5 ? a : b).def.nav === 'dark';
+      navDark = (w < 0.5 ? a : b).frame.nav === 'dark';
     }
 
     this.seed = this.params.deterministic ? 0.37 : (this.seed + 0.6180339) % 1;

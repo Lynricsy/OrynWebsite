@@ -37,6 +37,12 @@ export interface FrameCtx {
   deterministic: boolean;
   /** Write this chapter's look here (reset to DEFAULT_POST before every update). */
   post: PostParams;
+  /**
+   * Nav ink for this frame: 'light' text over dark imagery, 'dark' text over light imagery.
+   * Reset to `def.nav ?? 'light'` before every update; write it to switch per section of the chapter.
+   * During a transition the side with the larger weight(t) decides.
+   */
+  nav: 'light' | 'dark';
 }
 
 /** Shared resources must be disposable; ctx.shared() ref-counts them across chapters. */
