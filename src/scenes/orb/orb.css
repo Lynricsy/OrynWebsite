@@ -129,6 +129,39 @@
   position: absolute;
   inset: 0;
 }
+/* backend plaques: site glass, centred under each crystal's base */
+[data-chapter='orb'] .orb-tag.orb-plate {
+  width: 214px;
+  gap: 4px;
+  padding: 10px 13px 11px;
+  border-top: 1px solid var(--ui-glass-line);
+  text-align: center;
+  align-items: center;
+}
+[data-chapter='orb'] .orb-tag.orb-plate::before {
+  /* undo the shared tag dot: this ::before is the glass surface (see .ui-glass) */
+  inset: 0;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  background: var(--ui-glass);
+  box-shadow: none;
+}
+[data-chapter='orb'] .orb-tag.orb-plate b {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+[data-chapter='orb'] .orb-tag.orb-plate span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgb(239 234 225 / 0.78);
+  white-space: nowrap;
+}
+[data-chapter='orb'] .orb-tag.orb-plate code {
+  font-size: 11.5px;
+}
 
 .static [data-chapter='orb'] :is(.orb-a, .orb-life, .orb-b, .orb-c) {
   position: static;

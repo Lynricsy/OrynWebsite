@@ -16,11 +16,11 @@ const KEYS: Key[] = [
   // orb · title on the thread cluster
   [0.0, 0, 1.38, -1.2, 0, 1.78, -9, 40],
   [0.32, 0.25, 1.34, -2.4, 0.1, 1.72, -9, 40],
-  // orb · four backends
-  [0.42, 11.2, 1.55, -3.4, 11.2, 1.0, -12.6, 40],
-  [0.62, 11.15, 1.5, -4.0, 11.2, 0.98, -12.6, 40],
+  // orb · four backends, pulled back so all four sit in frame with plaques on the floor under them
+  [0.40, 11.2, 2.1, 0.6, 11.2, 0.55, -12.6, 40],
+  [0.65, 11.15, 2.05, 0.0, 11.2, 0.55, -12.6, 40],
   // orb · snapshot + prewarm pool
-  [0.72, 10.9, 1.8, -13.6, 10.9, 0.95, -22.2, 40],
+  [0.74, 10.9, 1.8, -13.6, 10.9, 0.95, -22.2, 40],
   [0.96, 10.85, 1.72, -14.3, 10.9, 0.95, -22.2, 40],
   // sandbox · close on the glass crystal, crystal right of centre (text column on the left)
   [1.0, 10.6, 1.7, -14.9, 10.2, 1.0, -22.6, 40],

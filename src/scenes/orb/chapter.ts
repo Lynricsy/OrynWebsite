@@ -20,18 +20,20 @@ const create: ChapterFactory = ctx => {
     width: 1, pxWidth: 394, pxHeight: 399, radius: 18,
   });
 
-  /* tags that follow crystals */
-  const tags = [...sec.querySelectorAll<HTMLElement>('.orb-tag')].map(el => ({
-    el, at: world.heroPos.get(el.dataset['at']!)!.clone().add(new Vector3(0, -0.95, 0.4)),
-  }));
+  /* tags that follow crystals (backend plaques sit centred just under the crystal's base) */
+  const tags = [...sec.querySelectorAll<HTMLElement>('.orb-tag')].map(el => {
+    const plate = el.classList.contains('orb-plate');
+    const off = plate ? new Vector3(0, -0.74, 0.9) : new Vector3(0, -0.95, 0.4);
+    return { el, plate, at: world.heroPos.get(el.dataset['at']!)!.clone().add(off) };
+  });
   const life = sec.querySelector<HTMLElement>('.orb-life')!;
 
   T.band('.orb-a .kicker', 0.06, 0.33);
   T.rise('.orb-h', 0.07, { by: 'chars', span: 0.08, out: 0.34 });
   T.band('.orb-sub', 0.12, 0.34, { y: 10 });
   T.band('.orb-life', 0.14, 0.34, { y: 10 });
-  T.band('.orb-b', 0.44, 0.63);
-  T.band('.orb-tags-b', 0.46, 0.63, { y: 0 });
+  T.band('.orb-b', 0.385, 0.67);
+  T.band('.orb-tags-b', 0.39, 0.67, { y: 0 });
   T.band('.orb-c .kicker', 0.75, 0.95);
   T.rise('.orb-c h3', 0.75, { span: 0.06, out: 0.95 });
   T.band('.orb-c p:not(.kicker)', 0.78, 0.95, { y: 10 });
@@ -61,7 +63,9 @@ const create: ChapterFactory = ctx => {
 
       for (const t of tags) {
         project(camera, t.at, vp, pt);
-        t.el.style.transform = `translate(${(pt.x - 6).toFixed(1)}px, ${pt.y.toFixed(1)}px)`;
+        t.el.style.transform = t.plate
+          ? `translate(calc(${pt.x.toFixed(1)}px - 50%), ${pt.y.toFixed(1)}px)`
+          : `translate(${(pt.x - 6).toFixed(1)}px, ${pt.y.toFixed(1)}px)`;
       }
       const st = u < 0.2 ? 'frozen' : 'awake';
       if (st !== lifeState) { life.dataset['state'] = st; lifeState = st; }

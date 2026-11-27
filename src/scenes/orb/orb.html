@@ -18,10 +18,10 @@
   <h3>四种后端，四种晶体。</h3>
 </div>
 <div class="orb-tags orb-tags-b" data-beat>
-  <div class="orb-tag" data-at="docker"><b>Docker</b><span>容器</span></div>
-  <div class="orb-tag" data-at="sysbox"><b>Sysbox</b><span>容器里能跑 <code>dockerd</code>，无需 <code>--privileged</code></span></div>
-  <div class="orb-tag" data-at="fc"><b>Firecracker microVM</b><span>独立内核</span></div>
-  <div class="orb-tag" data-at="runner"><b>本机 Runner</b><span>你电脑上的普通用户进程；目录已有活动线程时可 <code>--worktree</code> 开新 worktree</span></div>
+  <div class="orb-tag orb-plate ui-glass" data-at="docker"><b>Docker</b><span>普通容器<br>剥离 <code>NET_RAW</code> / <code>NET_ADMIN</code></span></div>
+  <div class="orb-tag orb-plate ui-glass" data-at="sysbox"><b>Sysbox</b><span>非特权 UID 映射<br>容器里可跑 <code>dockerd</code></span></div>
+  <div class="orb-tag orb-plate ui-glass" data-at="fc"><b>Firecracker</b><span>独立内核的 microVM</span></div>
+  <div class="orb-tag orb-plate ui-glass" data-at="runner"><b>你自己的电脑</b><span>本机 Runner · 普通用户进程<br>配置不含密钥</span></div>
 </div>
 
 <div class="orb-c" data-beat>
