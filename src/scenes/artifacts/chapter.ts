@@ -1,0 +1,244 @@
+import { BoxGeometry, Mesh, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, Vector3 } from 'three';
+import { RBOX_GLSL, UV_VS } from '../../engine/glsl';
+import { lerp, monotone, ss } from '../../engine/math';
+import type { ChapterFactory, Viewport } from '../../engine/types';
+import { VitrineFx } from '../../engine/vitrine';
+import { corridorPost, defaultCorridorLook, HANDOFF, useCorridor } from '../views/corridor';
+
+/**
+ * S6 Artifacts · E4 碑廊 · T2 书页（镜像：展示物在左，文字栏在右）.
+ * A sideways track along the left wall. Three thin obsidian slabs carry the three versions of one design
+ * (Oryn's multi-version canvas); 「选定此方案」 (visitor's click, or B for a reader who only scrolls) sinks
+ * the other two into the wall, labelled 「备选方案」. The chosen slab lifts out and its version history
+ * fans out behind it as thin sheets. Further on, Word / Excel / PowerPoint / PDF files on a shelf.
+ */
+
+const SRC = { url: '/product/artifact-variants-dark.webp', w: 2844, h: 1764 } as const;
+/** Preview crops in the capture's 2x px: x, y (each 640 × 410), plus each variant's header. */
+const VARIANTS = [
+  { x: 390, y: 238, key: 'A', name: '冷静克制' },
+  { x: 1100, y: 238, key: 'B', name: '暖调杂志' },
+  { x: 1815, y: 238, key: 'C', name: '高对比' },
+] as const;
+const VW = 640, VH = 500; // vitrine px: 90 header + 410 preview
+const SLAB_W = 1.34;
+const WALL_X = -2.92;
+const ZA = -30.2;           // the variants' centre along the wall
+const GAP = 1.62;           // centre-to-centre
+const ZC = -48.4;           // the files shelf
+const SHELF = { w: 1180, h: 470 } as const;
+
+const FILES = [
+  { ext: 'DOCX', cls: 'doc', name: '季度复盘.docx', meta: 'Word · 6 页', note: '按页评论' },
+  { ext: 'XLSX', cls: 'xls', name: '运营预算.xlsx', meta: 'Excel · 3 张表', note: 'B4:D9 · 2 条评论' },
+  { ext: 'PPTX', cls: 'ppt', name: '发布会.pptx', meta: 'PowerPoint · 12 页', note: '上传新版本' },
+  { ext: 'PDF', cls: 'pdf', name: '服务合同.pdf', meta: 'PDF · 4 页', note: '下载原件' },
+] as const;
+
+const VERSIONS = [
+  ['v4', '当前', '刚刚'], ['v3', '', '12 分钟前'], ['v2', '', '40 分钟前'], ['v1', '', '1 小时前'],
+] as const;
+
+function variantEl(i: number): HTMLElement {
+  const v = VARIANTS[i]!;
+  const el = document.createElement('div');
+  el.className = 'ar-var';
+  el.innerHTML = /* html */`
+    <div class="ar-var-h"><b>${v.key}</b><span>${v.name}</span><button type="button" class="ar-pick" data-i="${i}">选定此方案</button></div>
+    <div class="ar-var-img" style="background-image:url(${SRC.url});background-size:${SRC.w}px ${SRC.h}px;background-position:${-v.x}px ${-v.y}px"></div>
+    <span class="ar-alt">备选方案</span>
+    <span class="ar-chosen">已选定</span>`;
+  return el;
+}
+
+function shelfEl(): HTMLElement {
+  const el = document.createElement('div');
+  el.className = 'ar-shelf';
+  el.innerHTML = FILES.map(f => /* html */`
+    <figure class="ar-file ${f.cls}">
+      <div class="ar-prev">${preview(f.cls)}</div>
+      <figcaption><i>${f.ext}</i><b>${f.name}</b><span>${f.meta}</span><em>${f.note}</em></figcaption>
+    </figure>`).join('');
+  return el;
+}
+
+/** Miniature renders of each native file, drawn in DOM. */
+function preview(cls: string): string {
+  if (cls === 'doc') return '<div class="pg"><h6>季度复盘</h6><p></p><p></p><p class="s"></p><p></p><p class="s"></p><mark></mark></div>';
+  if (cls === 'xls') {
+    const rows = ['', '渠道', '一月', '二月', '三月'].map((h, r) =>
+      `<tr>${[0, 1, 2, 3].map(c => (r === 0 ? `<th>${'ABCD'[c]}</th>` : `<td class="${r >= 2 && c >= 1 ? 'n' : ''}${r >= 2 && r <= 4 && c >= 1 ? ' sel' : ''}">${c === 0 ? h : r === 1 ? ['', '一月', '二月', '三月'][c] : (12 + r * 7 + c * 3) + 'k'}</td>`)).join('')}</tr>`).join('');
+    return `<table>${rows}</table>`;
+  }
+  if (cls === 'ppt') return '<div class="sl"><h6>Oryn 1.0</h6><span>一个线程，一台专属机器</span></div><div class="strip"><i></i><i></i><i></i><i></i></div>';
+  return '<div class="pg pdf"><h6>服务合同</h6><p></p><p></p><p class="s"></p><p></p><u></u></div>';
+}
+
+const SLICE_FS = /* glsl */`uniform vec2 uSize; uniform float uO, uHot; varying vec2 vUv; ${RBOX_GLSL}
+  void main(){
+    vec2 p = (vUv - 0.5) * uSize;
+    float d = rbox(p, uSize * 0.5, 0.02);
+    float rim = exp(-abs(d) / 0.004) + 0.25 * exp(-abs(d) / 0.03);
+    float fill = (1.0 - smoothstep(-0.002, 0.002, d)) * 0.04;
+    vec3 c = vec3(1.0, 0.88, 0.66) * (rim * (0.9 + uHot) + fill);
+    gl_FragColor = vec4(c * uO, 1.0);
+  }`;
+
+const create: ChapterFactory = ctx => {
+  const corridor = useCorridor(ctx);
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(HANDOFF.viewsEnd.fov, 16 / 9, 0.05, 300);
+  const look = defaultCorridorLook();
+  const layer = ctx.vitrine();
+  const stone = corridor.stoneMaterial();
+  const disposables: { dispose(): void }[] = [stone];
+
+  /* three variant slabs on the left wall, facing +x */
+  const slabGeo = new BoxGeometry(0.09, SLAB_W * (VH / VW) + 0.18, SLAB_W + 0.16);
+  disposables.push(slabGeo);
+  const vars = VARIANTS.map((_, i) => {
+    const el = variantEl(i);
+    const v = layer.panel(el, { width: SLAB_W, pxWidth: VW, pxHeight: VH, radius: 10, className: 'ar-frame' });
+    const slab = new Mesh(slabGeo, stone);
+    scene.add(slab);
+    const fx = new VitrineFx(v, { glow: { intensity: 0.12, spread: 0.3, color: 0xffe0b0 }, radius: 0.02 });
+    scene.add(fx.group);
+    disposables.push(fx);
+    return { el, v, slab, fx, z: ZA + (1 - i) * GAP };
+  });
+
+  /* version history: thin sheets fanned out behind the chosen slab */
+  const sliceGeo = new PlaneGeometry(SLAB_W, SLAB_W * (VH / VW));
+  const slices = [0, 1, 2].map(() => {
+    const m = new Mesh(sliceGeo, new ShaderMaterial({
+      uniforms: { uSize: { value: [SLAB_W, SLAB_W * (VH / VW)] }, uO: { value: 0 }, uHot: { value: 0 } },
+      vertexShader: UV_VS, fragmentShader: SLICE_FS, transparent: true, depthWrite: false, blending: 2,
+    }));
+    m.rotation.y = Math.PI / 2;
+    scene.add(m);
+    disposables.push(m.material);
+    return m;
+  });
+  disposables.push(sliceGeo);
+  const verEl = document.createElement('div');
+  verEl.className = 'ar-vers';
+  verEl.innerHTML = `<p class="ar-vers-h">版本历史 <span>按 agent 回合折叠</span></p>` + VERSIONS.map(([n, tag, t]) =>
+    `<p class="ar-ver${tag ? ' cur' : ''}"><b>${n}</b><span>${tag || '恢复'}</span><time>${t}</time></p>`).join('');
+  const vers = layer.panel(verEl, { width: 0.95, pxWidth: 300, pxHeight: 236, radius: 10, className: 'ar-vers-frame' });
+
+  /* the files shelf */
+  const shelf = layer.panel(shelfEl(), { width: 3.3, pxWidth: SHELF.w, pxHeight: SHELF.h, radius: 14, className: 'ar-shelf-frame' });
+  shelf.object.position.set(WALL_X + 0.02, 1.62, ZC);
+  shelf.object.rotation.y = Math.PI / 2;
+  const shelfSlabGeo = new BoxGeometry(0.12, 1.85, 3.7);
+  disposables.push(shelfSlabGeo);
+  const shelfSlab = new Mesh(shelfSlabGeo, stone);
+  shelfSlab.position.set(WALL_X - 0.05, 1.62, ZC);
+  scene.add(shelfSlab);
+  const shelfFx = new VitrineFx(shelf, { glow: { intensity: 0.12, spread: 0.35, color: 0xffe0b0 }, radius: 0.04 });
+  scene.add(shelfFx.group);
+  disposables.push(shelfFx);
+
+  /* choosing: the visitor's click, or B for a reader who only scrolls */
+  let picked = -1, pickedAt = -10, clock = 0;
+  vars.forEach((s, i) => s.el.querySelector('.ar-pick')!.addEventListener('click', () => {
+    if (picked < 0) { picked = i; pickedAt = clock; }
+  }));
+
+
+  const T = ctx.text;
+  T.band('.ar-page', 0.07, 0.92, { y: 14 });
+  T.rise('.ar-title', 0.08, { out: 0.92, span: 0.07 });
+  const items = ctx.text.q('.ar-list li');
+
+  /* camera: turn to the wall, track along it through three stops, turn back down the hall */
+  const A = HANDOFF.viewsEnd, B = HANDOFF.artifactsEnd;
+  // looking at the left wall, screen-left is +z: each stop sits toward -z of what it reads so the work
+  // stays left of the text column; the first stop also widens the lens to take in all three slabs
+  const stopA = new Vector3(3.05, 1.6, ZA - 1.25), stopB = new Vector3(1.0, 1.62, ZA - 1.05), stopC = new Vector3(2.7, 1.62, ZC - 1.1);
+  const fovK = monotone([[0, A.fov], [0.1, 46], [0.3, 46], [0.4, A.fov], [1, A.fov]]);
+  const keys = (k: 'x' | 'y' | 'z', a: number, b: number) => monotone([
+    [0, a], [0.1, stopA[k]], [0.3, stopA[k] + (k === 'z' ? -0.25 : 0)], [0.4, stopB[k]], [0.6, stopB[k] + (k === 'z' ? -0.15 : 0)],
+    [0.7, stopC[k]], [0.88, stopC[k] + (k === 'z' ? -0.25 : 0)], [1, b],
+  ]);
+  const px = keys('x', A.pos[0], B.pos[0]), py = keys('y', A.pos[1], B.pos[1]), pz = keys('z', A.pos[2], B.pos[2]);
+  const yaw = monotone([[0, 0], [0.09, Math.PI / 2], [0.9, Math.PI / 2], [1, 0]]);
+  const pitch0 = Math.atan2(A.look[1] - A.pos[1], -(A.look[2] - A.pos[2]));
+  const pitch = monotone([[0, pitch0], [0.09, -0.01], [0.9, -0.01], [1, pitch0]]);
+  const tmp = new Vector3();
+
+  return {
+    scene,
+    camera,
+    resize(v: Viewport) {
+      camera.aspect = v.width / v.height;
+      camera.updateProjectionMatrix();
+      corridor.resize(v);
+    },
+    update(u, f) {
+      clock = f.time;
+      camera.fov = fovK(u);
+      camera.updateProjectionMatrix();
+      camera.position.set(px(u), py(u), pz(u));
+      camera.rotation.set(pitch(u), yaw(u), 0, 'YXZ');
+      camera.updateMatrixWorld();
+
+      /* which slab won, and how far the others have sunk */
+      const live = !f.deterministic;
+      const choice = picked >= 0 ? picked : u > 0.42 ? 1 : -1;
+      const sink = picked >= 0 && live ? ss(0, 0.9, clock - pickedAt) : ss(0.42, 0.5, u);
+      const lift = choice >= 0 ? ss(0.48, 0.56, u) * (1 - ss(0.66, 0.72, u)) : 0;
+      const showVars = ss(0.06, 0.12, u) * (1 - ss(0.66, 0.7, u));
+      vars.forEach((s, i) => {
+        const lost = choice >= 0 && i !== choice;
+        const won = choice === i;
+        const dx = lost ? -0.22 * sink : won ? 0.32 * lift : 0;
+        const x = WALL_X + 0.05 + dx;
+        s.slab.position.set(x - 0.06, 1.62, s.z);
+        s.v.object.position.set(x + 0.0, 1.62, s.z);
+        s.v.object.rotation.y = Math.PI / 2;
+        s.v.setOpacity(showVars * (lost ? 1 - 0.75 * sink : 1));
+        s.el.classList.toggle('lost', lost && sink > 0.5);
+        s.el.classList.toggle('won', won && sink > 0.5);
+        s.el.classList.toggle('live', live && choice < 0 && u > 0.1 && u < 0.42);
+        s.v.el.classList.toggle('vitrine-interactive', live && choice < 0 && u > 0.1 && u < 0.5);
+        s.fx.update();
+        s.fx.setOpacity(f.presence * showVars * (lost ? 1 - sink : 1));
+      });
+
+      /* version sheets fan out behind the winner while we read it */
+      const w = vars[Math.max(0, choice)]!;
+      const fan = choice >= 0 ? ss(0.5, 0.58, u) * (1 - ss(0.64, 0.7, u)) : 0;
+      slices.forEach((m, i) => {
+        const k = i + 1;
+        m.position.set(w.v.object.position.x - 0.07 * k * fan - 0.03, 1.62 + 0.11 * k * fan, w.z - 0.2 * k * fan);
+        const mat = m.material as ShaderMaterial;
+        mat.uniforms['uO']!.value = fan * (1 - i * 0.22) * f.presence;
+      });
+      vers.object.position.copy(w.v.object.position).add(tmp.set(0.02, 0.05, -(SLAB_W / 2 + 0.62)));
+      vers.object.rotation.y = Math.PI / 2;
+      vers.setOpacity(fan);
+
+      const showShelf = ss(0.64, 0.72, u) * (1 - ss(0.92, 0.97, u));
+      shelf.setOpacity(showShelf);
+      shelfFx.setOpacity(f.presence * showShelf);
+
+      /* the page column: the line for what we are looking at reads strongest */
+      const stop = u < 0.38 ? 0 : u < 0.66 ? 1 : 2;
+      items.forEach((li, i) => li.classList.toggle('on', i === stop));
+      ctx.section.classList.toggle('picking', live && choice < 0 && u > 0.12 && u < 0.42);
+
+      look.time = f.time;
+      corridorPost(f.post);
+      f.post.exposure *= lerp(1, 1.04, ss(0.1, 0.2, u));
+    },
+    render(r, target) {
+      corridor.render(r, camera, target, scene, look);
+    },
+    dispose() {
+      for (const d of disposables) d.dispose();
+    },
+  };
+};
+
+export default create;

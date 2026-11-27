@@ -1,0 +1,229 @@
+/* S5 视图 · E4 碑廊（暗场）· T3 引线标注 */
+[data-chapter='views'] {
+  --vw-gold: #fff1cf;
+  --vw-ink: #e8e4dc;
+}
+/* text over the gallery sits on a soft dark scrim so the stone's highlights never cut through it */
+[data-chapter='views'] .vw-head::before,
+[data-chapter='views'] .vw-head2::before {
+  content: '';
+  position: absolute;
+  inset: -60px -90px -60px -120px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(6 6 7 / 0.9), rgb(6 6 7 / 0.66) 55%, transparent);
+  pointer-events: none;
+}
+[data-chapter='views'] .vw-callout-in {
+  text-shadow: 0 0 10px rgb(6 6 7 / 0.95), 0 0 3px rgb(6 6 7 / 0.9);
+}
+[data-chapter='views'] .vw-head {
+  position: absolute;
+  left: var(--pad);
+  top: clamp(92px, 12vh, 124px);
+  width: min(420px, 30vw);
+}
+[data-chapter='views'] .kicker {
+  color: rgb(255 241 207 / 0.66);
+}
+[data-chapter='views'] .vw-title {
+  margin-top: 12px;
+  font-family: var(--sc);
+  font-weight: 300;
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--vw-ink);
+}
+[data-chapter='views'] .vw-sub {
+  margin-top: 14px;
+  font-family: var(--sc);
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgb(232 228 220 / 0.72);
+}
+[data-chapter='views'] .vw-head2 {
+  position: absolute;
+  right: var(--pad);
+  top: clamp(92px, 12vh, 124px);
+  width: min(360px, 26vw);
+  font-family: var(--sc);
+  color: rgb(232 228 220 / 0.74);
+  font-size: 15px;
+  line-height: 1.75;
+}
+[data-chapter='views'] .vw-head2 h3 {
+  font-weight: 300;
+  font-size: clamp(22px, 1.9vw, 28px);
+  line-height: 1.35;
+  color: var(--vw-ink);
+  margin-bottom: 12px;
+}
+[data-chapter='views'] .vw-head2 code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  color: var(--vw-gold);
+}
+
+/* leader lines + labels */
+[data-chapter='views'] .vw-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-chapter='views'] .vw-leaders path {
+  fill: none;
+  stroke: #c4785a;
+  stroke-width: 0.75;
+}
+[data-chapter='views'] .vw-leaders circle {
+  fill: #0b0b0c;
+  stroke: #e3a27e;
+  stroke-width: 1.5;
+}
+[data-chapter='views'] .vw-callouts {
+  list-style: none;
+}
+[data-chapter='views'] .vw-callout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+[data-chapter='views'] .vw-callout-in {
+  position: absolute;
+  top: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--sc);
+  font-size: 14px;
+  color: var(--vw-ink);
+  padding: 0 10px;
+}
+[data-chapter='views'] .vw-callout.l .vw-callout-in {
+  right: 0;
+}
+[data-chapter='views'] .vw-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(16px, 3.5vh, 34px);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgb(255 241 207 / 0.6);
+}
+
+/* panels inlaid in the steles (S form): 1px corona-gold edge, whites held under #E8E4DC */
+[data-chapter='views'] .vw-frame {
+  background: #10161b;
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.4), 0 0 22px rgb(255 214 160 / 0.12);
+  overflow: hidden;
+}
+[data-chapter='views'] .vw-panel {
+  position: absolute;
+  inset: 0;
+  filter: brightness(0.92) sepia(0.04);
+}
+[data-chapter='views'] .vw-block {
+  position: absolute;
+  background-repeat: no-repeat;
+  transform-origin: 50% 50%;
+  opacity: 0;
+}
+[data-chapter='views'] .vw-replies {
+  left: 0;
+  top: 176px;
+  width: 640px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 17px;
+  font-family: 'Mona Sans Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+}
+[data-chapter='views'] .vw-replies button {
+  font: inherit;
+  font-size: 13.5px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid oklch(0.28 0.012 235);
+  background: oklch(0.195 0.012 235);
+  color: oklch(0.94 0.006 235);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, opacity 0.2s;
+}
+[data-chapter='views'] .vw-replies button:first-child {
+  background: oklch(0.92 0.006 235);
+  border-color: transparent;
+  color: oklch(0.21 0.015 235);
+}
+[data-chapter='views'] .vw-replies.live:not(.locked) button:hover {
+  transform: translateY(-2px);
+  border-color: oklch(0.78 0.105 205);
+}
+[data-chapter='views'] .vw-replies.locked button {
+  cursor: default;
+  opacity: 0.38;
+}
+[data-chapter='views'] .vw-replies.locked button.chosen {
+  opacity: 1;
+  box-shadow: 0 0 0 1.5px oklch(0.78 0.105 205);
+}
+[data-chapter='views'] .vw-replies.locked button.chosen::before {
+  content: '✓ ';
+}
+[data-chapter='views'] .vw-sent {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(8px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s;
+}
+[data-chapter='views'] .vw-replies.locked .vw-sent {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+/* scripted frames (?ch=&cp=) land in their final state at once */
+[data-chapter='views'] .vw-replies.instant .vw-sent {
+  transition: none;
+}
+[data-chapter='views'] .vw-bubble {
+  padding: 6px 11px;
+  border-radius: 12px 12px 4px 12px;
+  background: oklch(0.3 0.05 205);
+  color: oklch(0.94 0.006 235);
+  font-size: 13px;
+}
+[data-chapter='views'] .vw-tag {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: oklch(0.82 0.08 205);
+  border: 1px solid oklch(0.45 0.06 205);
+}
+
+.static [data-chapter='views'] .vw-head,
+.static [data-chapter='views'] .vw-head2 {
+  position: static;
+  width: auto;
+  margin: 24px var(--pad);
+}
+.static [data-chapter='views'] .vw-callouts {
+  margin: 0 var(--pad);
+}
+.static [data-chapter='views'] .vw-callout,
+.static [data-chapter='views'] .vw-callout-in {
+  position: static;
+  transform: none;
+  width: auto;
+  height: auto;
+  white-space: normal;
+}

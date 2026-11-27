@@ -1,0 +1,375 @@
+/* S6 Artifacts · E4 碑廊（暗场）· T2 书页镜像：右侧 4 栏文字，左侧 8 栏展示物 */
+[data-chapter='artifacts'] {
+  --ar-ink: #e8e4dc;
+  --ar-gold: #fff1cf;
+}
+[data-chapter='artifacts'] .ar-page {
+  position: absolute;
+  right: var(--pad);
+  top: 50%;
+  translate: 0 -50%;
+  width: min(380px, 28vw);
+  font-family: var(--sc);
+  color: rgb(232 228 220 / 0.78);
+}
+[data-chapter='artifacts'] .ar-page::before {
+  content: '';
+  position: absolute;
+  inset: -80px -140px -80px -70px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(6 6 7 / 0.82), rgb(6 6 7 / 0.55) 60%, transparent);
+  pointer-events: none;
+}
+[data-chapter='artifacts'] .kicker {
+  color: rgb(255 241 207 / 0.66);
+}
+[data-chapter='artifacts'] .ar-title {
+  margin-top: 14px;
+  font-weight: 300;
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.28;
+  letter-spacing: 0.02em;
+  color: var(--ar-ink);
+}
+[data-chapter='artifacts'] .ar-sell {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+[data-chapter='artifacts'] .ar-list {
+  margin-top: 22px;
+  list-style: none;
+  border-top: 1px solid rgb(255 241 207 / 0.16);
+}
+[data-chapter='artifacts'] .ar-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(255 241 207 / 0.16);
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgb(232 228 220 / 0.5);
+  transition: color 0.4s;
+}
+[data-chapter='artifacts'] .ar-list li b {
+  display: block;
+  font-weight: 500;
+  font-size: 15px;
+  color: rgb(232 228 220 / 0.62);
+  transition: color 0.4s;
+}
+[data-chapter='artifacts'] .ar-list li.on {
+  color: rgb(232 228 220 / 0.86);
+}
+[data-chapter='artifacts'] .ar-list li.on b {
+  color: var(--ar-gold);
+}
+[data-chapter='artifacts'] .ar-hint {
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgb(255 241 207 / 0.6);
+  visibility: hidden;
+}
+[data-chapter='artifacts'].picking .ar-hint {
+  visibility: visible;
+}
+
+/* ---- variant slabs (S form: inlaid, 1px corona edge) ---- */
+[data-chapter='artifacts'] .ar-frame,
+[data-chapter='artifacts'] .ar-vers-frame,
+[data-chapter='artifacts'] .ar-shelf-frame {
+  background: #0f1418;
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.4), 0 0 20px rgb(255 214 160 / 0.1);
+}
+[data-chapter='artifacts'] .ar-var {
+  position: absolute;
+  inset: 0;
+  font-family: 'Mona Sans Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+  color: #e3e0d9;
+  transition: filter 0.6s;
+}
+[data-chapter='artifacts'] .ar-var-h {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 22px;
+  font-size: 30px;
+  font-weight: 500;
+}
+[data-chapter='artifacts'] .ar-var-h b {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  font-size: 24px;
+  color: oklch(0.82 0.1 205);
+  background: oklch(0.3 0.05 205);
+}
+[data-chapter='artifacts'] .ar-pick {
+  margin-left: auto;
+  font: inherit;
+  font-size: 24px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  border: 1.5px solid oklch(0.36 0.014 235);
+  background: oklch(0.225 0.013 235);
+  color: #e3e0d9;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+[data-chapter='artifacts'] .ar-var.live .ar-pick:hover {
+  transform: translateY(-3px);
+  border-color: oklch(0.78 0.105 205);
+}
+[data-chapter='artifacts'] .ar-var-img {
+  height: 410px;
+  margin: 0;
+  filter: brightness(0.93);
+}
+[data-chapter='artifacts'] .ar-alt,
+[data-chapter='artifacts'] .ar-chosen {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  padding: 6px 14px;
+  border-radius: 9px;
+  font-size: 24px;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+[data-chapter='artifacts'] .ar-alt {
+  background: rgb(15 20 24 / 0.9);
+  border: 1.5px solid oklch(0.36 0.014 235);
+  color: oklch(0.74 0.012 235);
+}
+[data-chapter='artifacts'] .ar-chosen {
+  background: oklch(0.3 0.05 205);
+  color: oklch(0.88 0.08 205);
+}
+[data-chapter='artifacts'] .ar-var.lost {
+  filter: saturate(0.4) brightness(0.7);
+}
+[data-chapter='artifacts'] .ar-var.lost .ar-alt,
+[data-chapter='artifacts'] .ar-var.won .ar-chosen {
+  opacity: 1;
+}
+[data-chapter='artifacts'] .ar-var.lost .ar-pick,
+[data-chapter='artifacts'] .ar-var.won .ar-pick {
+  visibility: hidden;
+}
+
+/* version list beside the fanned sheets */
+[data-chapter='artifacts'] .ar-vers {
+  position: absolute;
+  inset: 0;
+  padding: 16px 18px;
+  font-family: 'Mona Sans Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+  color: #e3e0d9;
+}
+[data-chapter='artifacts'] .ar-vers-h {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+[data-chapter='artifacts'] .ar-vers-h span {
+  font-weight: 400;
+  font-size: 12.5px;
+  margin-left: 6px;
+  color: oklch(0.74 0.012 235);
+}
+[data-chapter='artifacts'] .ar-ver {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+[data-chapter='artifacts'] .ar-ver.cur {
+  background: oklch(0.255 0.014 235);
+}
+[data-chapter='artifacts'] .ar-ver b {
+  font-family: var(--mono);
+  font-weight: 500;
+  width: 26px;
+}
+[data-chapter='artifacts'] .ar-ver span {
+  color: oklch(0.82 0.1 205);
+}
+[data-chapter='artifacts'] .ar-ver time {
+  margin-left: auto;
+  color: oklch(0.74 0.012 235);
+  font-size: 13px;
+}
+
+/* native files shelf */
+[data-chapter='artifacts'] .ar-shelf {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  padding: 28px;
+  font-family: 'Mona Sans Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+  color: #e3e0d9;
+}
+[data-chapter='artifacts'] .ar-file {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: oklch(0.195 0.012 235);
+  box-shadow: 0 0 0 1px oklch(0.28 0.012 235);
+  overflow: hidden;
+}
+[data-chapter='artifacts'] .ar-prev {
+  height: 270px;
+  display: grid;
+  place-items: center;
+  background: oklch(0.165 0.01 235);
+  overflow: hidden;
+}
+[data-chapter='artifacts'] .ar-file figcaption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  padding: 14px 16px 16px;
+  font-size: 14px;
+}
+[data-chapter='artifacts'] .ar-file figcaption i {
+  grid-row: span 2;
+  align-self: center;
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 6px;
+  border-radius: 6px;
+  color: #fff;
+}
+[data-chapter='artifacts'] .doc figcaption i { background: #2b5bb5; }
+[data-chapter='artifacts'] .xls figcaption i { background: #217346; }
+[data-chapter='artifacts'] .ppt figcaption i { background: #c4532a; }
+[data-chapter='artifacts'] .pdf figcaption i { background: #b8323a; }
+[data-chapter='artifacts'] .ar-file figcaption b {
+  font-weight: 500;
+  font-size: 15px;
+}
+[data-chapter='artifacts'] .ar-file figcaption span {
+  color: oklch(0.74 0.012 235);
+  font-size: 13px;
+}
+[data-chapter='artifacts'] .ar-file figcaption em {
+  grid-column: span 2;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 12.5px;
+  color: oklch(0.82 0.1 205);
+}
+/* miniature renders */
+[data-chapter='artifacts'] .pg {
+  width: 168px;
+  height: 222px;
+  padding: 18px 16px;
+  background: #e6e3dc;
+  border-radius: 3px;
+  box-shadow: 0 8px 20px -10px #000;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+[data-chapter='artifacts'] .pg h6 {
+  font-size: 13px;
+  color: #222;
+  font-weight: 600;
+}
+[data-chapter='artifacts'] .pg p {
+  height: 5px;
+  border-radius: 3px;
+  background: #b9b5ad;
+}
+[data-chapter='artifacts'] .pg p.s {
+  width: 62%;
+}
+[data-chapter='artifacts'] .pg mark {
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 3px;
+  background: rgb(47 127 140 / 0.25);
+  border-left: 3px solid #2f7f8c;
+}
+[data-chapter='artifacts'] .pg.pdf u {
+  margin-top: auto;
+  align-self: flex-end;
+  width: 60px;
+  height: 18px;
+  border-bottom: 1.5px solid #555;
+}
+[data-chapter='artifacts'] .xls table {
+  border-collapse: collapse;
+  font-size: 11.5px;
+  font-family: var(--mono);
+  color: #d8d5ce;
+}
+[data-chapter='artifacts'] .xls th,
+[data-chapter='artifacts'] .xls td {
+  border: 1px solid oklch(0.3 0.012 235);
+  padding: 6px 8px;
+  min-width: 46px;
+}
+[data-chapter='artifacts'] .xls th {
+  color: oklch(0.6 0.012 235);
+  font-weight: 400;
+}
+[data-chapter='artifacts'] .xls td.n {
+  text-align: right;
+}
+[data-chapter='artifacts'] .xls td.sel {
+  background: rgb(33 115 70 / 0.22);
+  outline: 1px solid rgb(80 190 120 / 0.5);
+}
+[data-chapter='artifacts'] .ppt .ar-prev {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+[data-chapter='artifacts'] .sl {
+  width: 220px;
+  height: 124px;
+  padding: 18px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #1d2a30, #10161a);
+  box-shadow: 0 0 0 1px #2a3338;
+}
+[data-chapter='artifacts'] .sl h6 {
+  font-size: 18px;
+  color: #f1ede6;
+}
+[data-chapter='artifacts'] .sl span {
+  font-size: 11px;
+  color: #a9b6bb;
+}
+[data-chapter='artifacts'] .strip {
+  display: flex;
+  gap: 8px;
+}
+[data-chapter='artifacts'] .strip i {
+  width: 46px;
+  height: 26px;
+  border-radius: 2px;
+  background: #1d262b;
+  box-shadow: 0 0 0 1px #2a3338;
+}
+[data-chapter='artifacts'] .strip i:first-child {
+  box-shadow: 0 0 0 1.5px #c4532a;
+}
+
+.static [data-chapter='artifacts'] .ar-page {
+  position: static;
+  translate: none;
+  width: auto;
+  margin: 24px var(--pad);
+}

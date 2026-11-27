@@ -1,0 +1,279 @@
+/* S4 输入与选区 · 标题在顶部，正文（光幕上的回复）居中；缓存读数环与 Esc 键帽是卫星件。 */
+[data-chapter='selection'] .se-head {
+  position: absolute;
+  left: 50%;
+  top: clamp(80px, 10vh, 112px);
+  transform: translateX(-50%);
+  width: min(760px, 90vw);
+  text-align: center;
+}
+[data-chapter='selection'] .se-head .kicker {
+  justify-content: center;
+  color: #4d5358;
+}
+[data-chapter='selection'] .se-title {
+  margin-top: 10px;
+  font-family: var(--sc);
+  font-weight: 300;
+  font-size: clamp(26px, 2.5vw, 36px);
+  letter-spacing: 0.03em;
+  color: #1d2328;
+}
+[data-chapter='selection'] .se-sub {
+  margin-top: 10px;
+  font-family: var(--sc);
+  font-size: 15px;
+  line-height: 1.7;
+  color: #3a4146;
+}
+
+/* prompt-cache ring (R): drains with the scroll */
+[data-chapter='selection'] .se-cache {
+  position: absolute;
+  right: clamp(24px, 3vw, 48px);
+  top: 47vh;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: min(250px, 19vw);
+  font-family: var(--sc);
+  color: #30373c;
+}
+[data-chapter='selection'] .se-ring {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  transform: rotate(-90deg);
+}
+[data-chapter='selection'] .se-ring .trk {
+  fill: none;
+  stroke: rgb(17 22 26 / 0.1);
+  stroke-width: 3;
+}
+[data-chapter='selection'] .se-ring .arc {
+  fill: none;
+  stroke: oklch(0.56 0.14 152);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+[data-chapter='selection'] .se-cache-k {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #4d5358;
+}
+[data-chapter='selection'] .se-cache-k b {
+  font-weight: 500;
+  margin-left: 6px;
+  color: oklch(0.45 0.12 152);
+}
+[data-chapter='selection'] .se-cache-v {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: #1d2328;
+}
+[data-chapter='selection'] .se-ttl-u {
+  font-family: var(--sc);
+  font-size: 13px;
+  margin-left: 8px;
+  color: #5b6267;
+}
+[data-chapter='selection'] .se-cache-d {
+  font-size: 12.5px;
+  color: #5b6267;
+}
+[data-chapter='selection'] .se-cache .cold,
+[data-chapter='selection'] .se-cache.cold .warm {
+  display: none;
+}
+[data-chapter='selection'] .se-cache.cold .cold {
+  display: block;
+}
+[data-chapter='selection'] .se-cache.cold .se-cache-k b.cold {
+  display: inline;
+  color: oklch(0.5 0.12 60);
+}
+[data-chapter='selection'] .se-cache.cold .se-ring .arc {
+  stroke: transparent;
+}
+
+/* Esc Esc keycaps */
+[data-chapter='selection'] .se-esc {
+  position: absolute;
+  left: var(--pad);
+  top: 46vh;
+  width: min(280px, 22vw);
+  font-family: var(--sc);
+  font-size: 14px;
+  line-height: 1.65;
+  color: #3a4146;
+}
+[data-chapter='selection'] .se-keys {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+[data-chapter='selection'] kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 58px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 15px;
+  color: #2a3136;
+  background: linear-gradient(#ffffff, #eef1f3);
+  box-shadow: 0 0 0 1px rgb(17 22 26 / 0.12), 0 3px 0 rgb(17 22 26 / 0.12), 0 10px 18px -12px rgb(17 22 26 / 0.5);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+[data-chapter='selection'] kbd.down {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 1px rgb(47 127 140 / 0.5), 0 1px 0 rgb(17 22 26 / 0.12);
+  color: var(--teal);
+}
+
+/* the visitor's hint + undo: in the left gutter, above where the Esc keycaps land */
+[data-chapter='selection'] .se-try {
+  position: absolute;
+  left: var(--pad);
+  top: 36vh;
+  width: min(280px, 22vw);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  color: rgb(29 35 40 / 0.6);
+}
+[data-chapter='selection'] .se-try kbd {
+  min-width: 0;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 11px;
+  border-radius: 4px;
+}
+[data-chapter='selection'] .se-undo {
+  display: none;
+  margin-left: 12px;
+  font: inherit;
+  color: var(--teal);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  cursor: pointer;
+}
+[data-chapter='selection'] .se-try.rw .se-undo {
+  display: inline;
+}
+[data-chapter='selection']:not(.is-live) .se-try {
+  visibility: hidden;
+}
+
+/* selection menu + explain card (Oryn light popover), placed in screen space next to the selection */
+[data-chapter='selection'] .se-menu,
+[data-chapter='selection'] .se-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  font-family: 'Mona Sans Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+  color: oklch(0.21 0.015 235);
+}
+[data-chapter='selection'] .se-menu {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: oklch(0.992 0.003 235 / 0.94);
+  box-shadow: 0 0 0 1px oklch(0.905 0.008 235), 0 12px 28px -14px rgb(17 22 26 / 0.45);
+  backdrop-filter: blur(10px);
+}
+[data-chapter='selection'] .se-menu button {
+  font: inherit;
+  font-size: 13.5px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+[data-chapter='selection'] .se-menu button:hover,
+[data-chapter='selection'] .se-menu.pressing .se-act-explain {
+  background: oklch(0.935 0.008 235);
+}
+[data-chapter='selection'] .se-card {
+  width: 460px;
+  padding: 13px 16px 12px;
+  border-radius: 16px;
+  background: oklch(0.992 0.003 235 / 0.97);
+  box-shadow: 0 0 0 1px oklch(0.905 0.008 235), 0 24px 48px -22px rgb(17 22 26 / 0.5);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+[data-chapter='selection'] .se-card-h {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+[data-chapter='selection'] .se-card-h b {
+  flex: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+[data-chapter='selection'] .se-card-q {
+  font-size: 13px;
+  color: oklch(0.49 0.012 235);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-chapter='selection'] .se-card-a {
+  margin-top: 6px;
+  min-height: 6.8em;
+}
+[data-chapter='selection'] .se-card-in {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 6px 6px 12px;
+  border-radius: 10px;
+  border: 1px solid oklch(0.905 0.008 235);
+  font-size: 13.5px;
+  color: oklch(0.49 0.012 235);
+}
+[data-chapter='selection'] .se-card-copy {
+  padding: 2px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: oklch(0.42 0.015 235);
+  background: oklch(0.955 0.005 235);
+}
+
+/* the reply on the canvas becomes selectable while the chapter is live */
+[data-chapter='selection'] .tr-colframe.vitrine-interactive .tr-reply {
+  user-select: text;
+  cursor: text;
+}
+[data-chapter='selection'] .tr-reply ::selection {
+  background: color-mix(in oklab, #2f6fdb 30%, transparent);
+}
+
+.static [data-chapter='selection'] .se-head,
+.static [data-chapter='selection'] .se-cache,
+.static [data-chapter='selection'] .se-esc {
+  position: static;
+  transform: none;
+  width: auto;
+  margin: 24px var(--pad);
+}
+@media (max-aspect-ratio: 13 / 10) {
+  [data-chapter='selection'] .se-cache,
+  [data-chapter='selection'] .se-esc {
+    top: auto;
+    bottom: 64px;
+  }
+}

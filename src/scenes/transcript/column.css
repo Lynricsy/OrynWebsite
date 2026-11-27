@@ -1,0 +1,531 @@
+/* The conversation column (transcript + selection): Oryn light theme, laid out in the middle pane's CSS px
+   and zoomed so the 3D transform only ever scales it down. Tokens are Oryn's (web/src/index.css, light). */
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-colvit {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-col {
+  --text: oklch(0.21 0.015 235);
+  --muted: oklch(0.42 0.015 235);
+  --faint: oklch(0.49 0.012 235);
+  --ghost: oklch(0.66 0.01 235);
+  --panel: oklch(0.992 0.003 235);
+  --inset: oklch(0.962 0.006 235);
+  --line: oklch(0.905 0.008 235);
+  --brand: oklch(0.53 0.105 205);
+  --good: oklch(0.56 0.14 152);
+  --bad: oklch(0.56 0.2 25);
+  --syn-keyword: oklch(0.5 0.17 300);
+  --syn-string: oklch(0.48 0.12 150);
+  --syn-number: oklch(0.5 0.15 55);
+  --syn-title: oklch(0.47 0.14 250);
+  --syn-type: oklch(0.52 0.1 200);
+  --cat-exec: oklch(0.56 0.14 152);
+  --o-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --o-sans: 'Mona Sans Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 698.5px;
+  height: 882.5px;
+  zoom: 1.6;
+  font-family: var(--o-sans);
+  color: var(--text);
+}
+
+/* the capture's lead-in sentence, at its captured position */
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-lead {
+  position: absolute;
+  left: 22px;
+  top: 311px;
+  font-size: 15.2px;
+  line-height: 24px;
+  letter-spacing: 0.005em;
+}
+
+/* the flow under it starts at the card's captured top-left */
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card,
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think,
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-reply {
+  position: relative;
+  left: 21.5px;
+  width: 656.5px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card {
+  margin-top: 349.5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  font-family: var(--o-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card[data-state='running']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18%;
+  width: 36%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--brand), transparent);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card .tv-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 10px 0 7px;
+  font-family: var(--o-sans);
+  font-size: 13.5px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card .tv-cat {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--cat-exec) 12%, var(--panel));
+  color: var(--cat-exec);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card .tv-name {
+  font-weight: 600;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card .tv-intent {
+  flex: 1;
+  color: var(--muted);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card .tv-dur {
+  color: var(--faint);
+  font-size: 12.5px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card .tv-status {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in oklab, var(--brand) 30%, transparent);
+  border-top-color: var(--brand);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card[data-state='error'] .tv-status {
+  border: 0;
+  width: auto;
+  height: auto;
+  color: var(--bad);
+  font-weight: 700;
+  font-size: 13px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card[data-state='error'] .tv-status::before {
+  content: '×';
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card[data-state='error'] {
+  border-color: color-mix(in oklab, var(--bad) 35%, var(--line));
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card .tv-chev {
+  color: var(--ghost);
+  display: grid;
+  transform: rotate(90deg);
+  transition: transform 0.2s;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card.folded .tv-chev {
+  transform: none;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-body {
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card.folded .tr-body {
+  border-top-color: transparent;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-in {
+  padding: 10px 12px 9px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 1.6;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo-row {
+  position: relative;
+  white-space: pre-wrap;
+  transition: opacity 0.25s;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo-lead {
+  position: absolute;
+  left: 0;
+  width: 2ch;
+  color: var(--bad);
+  font-weight: 600;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo-row--active .tv-pseudo-lead {
+  color: var(--brand);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo-row--idle {
+  opacity: 0.6;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo-row--skipped {
+  opacity: 0.45;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-x {
+  display: none;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-failed .tr-x {
+  display: inline;
+  color: var(--bad);
+  font-weight: 600;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo-meta,
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo-ann {
+  margin-left: 2ch;
+  font-family: var(--o-sans);
+  font-size: 11px;
+  color: var(--faint);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo-meta:empty {
+  display: none;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo-meta--fail {
+  color: var(--bad);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo-ann {
+  font-family: var(--o-mono);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo-ann.on {
+  opacity: 1;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-pseudo-ann.final .tr-n {
+  background: color-mix(in oklab, var(--syn-string) 12%, transparent);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-cur {
+  text-decoration: underline 1.5px color-mix(in oklab, var(--brand) 60%, transparent);
+  text-underline-offset: 3px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .hljs-keyword { color: var(--syn-keyword); }
+:is([data-chapter='transcript'], [data-chapter='selection']) .hljs-string { color: var(--syn-string); }
+:is([data-chapter='transcript'], [data-chapter='selection']) .hljs-number { color: var(--syn-number); }
+:is([data-chapter='transcript'], [data-chapter='selection']) .hljs-title { color: var(--syn-title); }
+:is([data-chapter='transcript'], [data-chapter='selection']) .hljs-variable { color: var(--syn-type); }
+:is([data-chapter='transcript'], [data-chapter='selection']) .hljs-operator { color: var(--muted); }
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-shellview-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 9px;
+  font-family: var(--o-sans);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-badge {
+  font-size: 11.5px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-viewswitch {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-viewswitch span {
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-viewswitch .on {
+  background: var(--inset);
+  color: var(--text);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tv-well {
+  margin: 0;
+  padding: 10px 12px 11px;
+  background: var(--inset);
+  border-top: 1px solid var(--line);
+  font-family: var(--o-mono);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-o {
+  display: none;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-o.on {
+  display: inline;
+}
+
+/* thinking block: one line when folded, a height-capped live window while streaming */
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think {
+  margin-top: 10px;
+  font-family: var(--o-sans);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think:not([data-open='off']) {
+  opacity: 1;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think-head > svg {
+  color: var(--faint);
+  flex: none;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think-label .done,
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think[data-open='done'] .tr-think-label .live {
+  display: none;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think[data-open='done'] .tr-think-label .done {
+  display: inline;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think-preview {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-style: italic;
+  color: var(--faint);
+  visibility: hidden;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think[data-open='done'] .tr-think-preview {
+  visibility: visible;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think-chev {
+  display: grid;
+  color: var(--ghost);
+  transform: rotate(90deg);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think[data-open='done'] .tr-think-chev {
+  transform: none;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think-body {
+  display: none;
+  padding: 2px 0 6px 22px;
+  max-height: 160px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think[data-open='open'] .tr-think-body {
+  display: block;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think[data-open='open'] .tr-think-text::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 12px;
+  margin-left: 2px;
+  vertical-align: -1px;
+  background: var(--brand);
+  opacity: 0.7;
+}
+
+/* the reply (selection's body) */
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-reply {
+  --reveal: 0;
+  margin-top: 12px;
+  font-size: 15.2px;
+  line-height: 1.75;
+  letter-spacing: 0.005em;
+  opacity: calc(var(--reveal) * (1 - var(--rw, 0)));
+  translate: 0 calc((1 - var(--reveal)) * 10px - var(--rw, 0) * 90px);
+  filter: blur(calc(var(--rw, 0) * 7px));
+}
+/* scripted selection sweep (selection chapter): grows along reading order across line breaks */
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-sel-target {
+  background: linear-gradient(90deg, color-mix(in oklab, #2f6fdb 30%, transparent) 0 calc(var(--sel, 0) * 100%), transparent 0);
+  border-radius: 2px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-reply p + p {
+  margin-top: 10px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-reply code {
+  font-family: var(--o-mono);
+  font-size: 0.86em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--inset);
+  border: 1px solid var(--line);
+}
+
+/* Esc Esc: the turn rolls back up into the past — card, thinking and reply lift, blur and go */
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card,
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think {
+  translate: 0 calc(var(--rw, 0) * -90px);
+  filter: blur(calc(var(--rw, 0) * 7px));
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-card,
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think:not([data-open='off']) {
+  opacity: calc(1 - var(--rw, 0));
+}
+
+/* composer, at its captured place under the conversation */
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-composer {
+  position: absolute;
+  left: 21.5px;
+  top: 741.5px;
+  width: 656.5px;
+  height: 127.5px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: oklch(0.972 0.005 235);
+  box-shadow: 0 8px 24px -16px rgb(17 22 26 / 0.35);
+  font-family: var(--o-sans);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-input {
+  position: relative;
+  height: 52px;
+  padding: 16px 20px 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-ph {
+  color: var(--faint);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-msg {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: 0;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .rewound .tr-ph {
+  opacity: 0;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .rewound .tr-msg {
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-tools {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  height: 40px;
+  padding: 0 10px 0 20px;
+  color: oklch(0.42 0.015 235);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-ic {
+  display: grid;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  margin: 0 -4px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-model {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-spark {
+  color: oklch(0.64 0.16 40);
+  font-weight: 400;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-think-lv {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.6px solid var(--faint);
+  background: conic-gradient(var(--faint) 0 75%, transparent 0);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-stop {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: oklch(0.35 0.015 235);
+  margin: 0 8px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-send {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  background: oklch(0.66 0.08 205);
+  color: #fff;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-status {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  height: 34px;
+  padding: 0 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-status > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-status svg {
+  transform: rotate(-90deg);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-status .trk {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-status .arc {
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-cache .arc {
+  stroke: var(--good);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-toast {
+  position: absolute;
+  left: 50%;
+  top: 690px;
+  translate: -50% 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 10px 8px 14px;
+  border-radius: 10px;
+  background: oklch(0.24 0.015 235);
+  color: oklch(0.985 0.003 235);
+  font-family: var(--o-sans);
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 8px;
+  transition: opacity 0.3s, translate 0.3s;
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .tr-toast b {
+  font-weight: 600;
+  color: oklch(0.78 0.105 205);
+}
+:is([data-chapter='transcript'], [data-chapter='selection']) .rewound .tr-toast {
+  opacity: 1;
+  translate: -50% 0;
+}

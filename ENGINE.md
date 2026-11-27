@@ -35,17 +35,20 @@ public/env/<world>/        跨章节共享的环境贴图（天穹、地貌）�
 public/product/            产品截图（另一位执行者所有）
 ```
 
-现有章节：`src/scenes/hero`（盐原首屏，含可复用的 `salt-flat.ts` 世界）与 `src/scenes/example-vitrine`（契约示例，会被替换）。
+章节按 `docs/design/storyboard.md` 的五个环境组组织，每组一个分组时间线 `src/timeline/g<N>.ts`；章节代码在 `src/scenes/<id>/`。盐原世界 `src/scenes/hero/salt-flat.ts` 可经 `ctx.shared('salt-flat', …)` 复用。
 
 ## 2. 注册章节
 
 ```ts
-// src/chapters.ts —— 一行一个章节，一行一个转场；转场必须夹在两个章节之间
-export const timeline: TimelineEntry[] = [
+// src/timeline/g1.ts —— 该组独占编辑；一行一个章节，一行一个转场；转场必须夹在两个章节之间
+export const g1: TimelineEntry[] = [
   hero,
-  { transition: mask({ shape: 'slit', flash: 0.3 }), length: 120, id: 'seam' },
-  exampleVitrine,
+  overview,
+  { transition: seam, length: 240, id: 't-seam' },
 ];
+
+// src/chapters.ts —— 只按顺序拼接五组，并略去缺少一侧章节的组边界转场
+export const timeline = wellFormed([...g1, ...g2, ...g3, ...g4, ...g5]);
 ```
 
 两个章节之间不放转场 = 硬切。滚动总长 = 所有 `length`（vh）之和；`?ch=` 可以引用章节 id 或转场 id（未给 `id` 时为 `<from>--<to>`）。

@@ -1,0 +1,54 @@
+/* S3 转录与工具卡 · T4 地平线：标题横跨全宽在上，功能点是一行刻在前景地面上的 mono 铭文。 */
+[data-chapter='transcript'] .tr-head {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: clamp(86px, 11.5vh, 120px);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid rgb(17 22 26 / 0.12);
+  padding-bottom: 14px;
+}
+[data-chapter='transcript'] .tr-head .kicker {
+  color: #4d5358;
+  flex: none;
+}
+[data-chapter='transcript'] .tr-title {
+  font-family: var(--sc);
+  font-weight: 200;
+  font-size: clamp(28px, 3.1vw, 46px);
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  color: #1d2328;
+  text-align: right;
+}
+[data-chapter='transcript'] .tr-inscr {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(18px, 4.5vh, 44px);
+  width: max-content;
+  max-width: 94vw;
+  transform: translateX(-50%) perspective(600px) rotateX(38deg);
+  transform-origin: 50% 100%;
+  font-family: var(--mono);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: rgb(40 47 52 / 0.78);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.85), 0 -1px 0 rgb(17 22 26 / 0.12);
+  white-space: nowrap;
+  text-align: center;
+}
+[data-chapter='transcript'] .tr-inscr i {
+  font-style: normal;
+  margin: 0 0.9em;
+  color: var(--rust);
+}
+.static [data-chapter='transcript'] .tr-head,
+.static [data-chapter='transcript'] .tr-inscr {
+  position: static;
+  transform: none;
+  margin: 24px var(--pad);
+  white-space: normal;
+}

@@ -1,0 +1,37 @@
+<header class="se-head" data-beat>
+  <p class="kicker"><i>08</i> 输入与选区</p>
+  <h2 class="se-title">选中一句话，就是一次提问。</h2>
+  <p class="se-sub">选中文字弹出「解释」「就此提问…」「翻译」。AI 动作走旁路提问，复用主会话的前缀缓存，不打断主回合。</p>
+</header>
+
+<aside class="se-cache" data-beat aria-label="提示缓存读数">
+  <svg class="se-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="32" r="27" class="trk"/>
+    <circle cx="32" cy="32" r="27" class="arc" pathLength="100"/>
+  </svg>
+  <div class="se-cache-txt">
+    <p class="se-cache-k">提示缓存 <b class="warm">有效</b><b class="cold">缓存已冷</b></p>
+    <p class="se-cache-v"><span class="se-ttl">4:10</span><span class="se-ttl-u">后到期</span></p>
+    <p class="se-cache-d warm">命中 76% · 读缓存 152k<br>新发 4.3k</p>
+    <p class="se-cache-d cold">下一条最多重写 184k tokens</p>
+  </div>
+</aside>
+
+<div class="se-esc" data-beat>
+  <p class="se-keys" aria-hidden="true"><kbd class="k1">Esc</kbd><kbd class="k2">Esc</kbd></p>
+  <p class="se-esc-txt">回到这条消息之前：原路径留作分支，原文和附件放回输入框，可撤销。</p>
+</div>
+
+<p class="se-try" data-gl-only>试试：在正文里划选一句<br>或按两下 <kbd>Esc</kbd><button type="button" class="se-undo">撤销回退</button></p>
+
+<div class="se-menu" data-gl-only role="menu" aria-label="选区动作">
+  <button type="button" class="se-act-explain" role="menuitem">解释</button>
+  <button type="button" role="menuitem">就此提问…</button>
+  <button type="button" role="menuitem">翻译</button>
+  <button type="button" role="menuitem">引用到输入框</button>
+</div>
+<div class="se-card" data-gl-only role="dialog" aria-label="解释">
+  <p class="se-card-h"><b>解释</b><span class="se-card-q"></span></p>
+  <p class="se-card-a"></p>
+  <p class="se-card-in"><span>接着这个话题问…</span><span class="se-card-copy">复制回答</span></p>
+</div>

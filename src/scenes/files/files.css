@@ -1,0 +1,161 @@
+/* S7 文件预览 · E4 圆厅（暗场）· T6 规格表：左侧格式清单，中间悬浮的 STL，右侧三件标本。 */
+[data-chapter='files'] {
+  --fi-ink: #e8e4dc;
+  --fi-gold: #fff1cf;
+}
+[data-chapter='files'] .fi-spec {
+  position: absolute;
+  left: var(--pad);
+  top: clamp(96px, 13vh, 128px);
+  width: min(390px, 27vw);
+  font-family: var(--sc);
+  color: rgb(232 228 220 / 0.74);
+}
+[data-chapter='files'] .fi-spec::before {
+  content: '';
+  position: absolute;
+  inset: -70px -110px -60px -80px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(5 5 6 / 0.8), rgb(5 5 6 / 0.5) 62%, transparent);
+  pointer-events: none;
+}
+[data-chapter='files'] .kicker {
+  color: rgb(255 241 207 / 0.66);
+}
+[data-chapter='files'] .fi-title {
+  margin-top: 12px;
+  font-weight: 300;
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: var(--fi-ink);
+}
+[data-chapter='files'] .fi-sub {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+[data-chapter='files'] .fi-table {
+  margin-top: 22px;
+  border-top: 1px solid rgb(255 241 207 / 0.18);
+}
+[data-chapter='files'] .fi-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.6em 1fr;
+  gap: 14px;
+  padding: 8px 0 8px 12px;
+  border-bottom: 1px solid rgb(255 241 207 / 0.1);
+  transition: background-color 0.3s;
+}
+[data-chapter='files'] .fi-row[data-k] {
+  cursor: default;
+}
+[data-chapter='files'] .fi-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--fi-gold);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+[data-chapter='files'] .fi-row dt {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 21px;
+  letter-spacing: 0.04em;
+  color: rgb(255 241 207 / 0.62);
+  transition: color 0.3s;
+}
+[data-chapter='files'] .fi-row dd {
+  font-size: 13.5px;
+  line-height: 21px;
+  color: rgb(232 228 220 / 0.66);
+  transition: color 0.3s;
+}
+[data-chapter='files'] .fi-row.on {
+  background: linear-gradient(90deg, rgb(255 241 207 / 0.07), transparent 80%);
+}
+[data-chapter='files'] .fi-row.on::before {
+  opacity: 0.9;
+}
+[data-chapter='files'] .fi-row.on dt {
+  color: var(--fi-gold);
+}
+[data-chapter='files'] .fi-row.on dd {
+  color: var(--fi-ink);
+}
+
+/* drag pad over the floating model + its hint */
+[data-chapter='files'] .fi-drag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  visibility: hidden;
+}
+[data-chapter='files'] .fi-drag.dragging {
+  cursor: grabbing;
+}
+[data-chapter='files'].is-live .fi-drag {
+  visibility: visible;
+}
+[data-chapter='files'] .fi-hint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: rgb(255 241 207 / 0.62);
+}
+
+/* specimens: 2x crops of the real previews, S form (1px corona edge) */
+[data-chapter='files'] .fi-card-frame {
+  background: #0f1418;
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.34), 0 0 18px rgb(255 214 160 / 0.08);
+  transition: box-shadow 0.35s;
+}
+[data-chapter='files'] .fi-card-frame.on {
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.78), 0 0 22px rgb(255 214 160 / 0.2);
+}
+[data-chapter='files'] .fi-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+[data-chapter='files'] .fi-card-img {
+  height: 220px;
+  background-repeat: no-repeat;
+}
+[data-chapter='files'] .fi-card-cap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 12px;
+  border-top: 1px solid rgb(255 241 207 / 0.12);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: rgb(232 228 220 / 0.72);
+}
+[data-chapter='files'] .fi-card-cap b {
+  font-weight: 500;
+  color: var(--fi-gold);
+}
+
+.static [data-chapter='files'] .fi-spec {
+  position: static;
+  width: auto;
+  max-width: 560px;
+  margin: 24px var(--pad);
+}
