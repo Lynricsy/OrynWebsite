@@ -46,7 +46,8 @@ const create: ChapterFactory = ctx => {
     '<img src="/product/assistant-library-dark.webp" alt="文件库：本对话与共享 / 全部；shots-index.json，来自 orb，库内共享，可预览、下载、共享、删除" draggable="false">',
     { width: 1, pxWidth: 772, pxHeight: 224, radius: 16, className: 'as-lib' },
   );
-  const card = layer.panel(CARD_HTML, { width: 1, pxWidth: 620, pxHeight: 214, radius: 22, className: 'as-cardv' });
+  // sized to its content (header 57 + one-line body 46 + actions 64 CSS px), so no dead band under the buttons
+  const card = layer.panel(CARD_HTML, { width: 1, pxWidth: 620, pxHeight: 168, radius: 22, className: 'as-cardv' });
   const cardEl = card.el.querySelector<HTMLElement>('.as-card')!;
   const stateEl = cardEl.querySelector<HTMLElement>('.state')!;
   const pushAnswer = sec.querySelector<HTMLElement>('.as-push-a')!;
@@ -90,8 +91,8 @@ const create: ChapterFactory = ctx => {
       assistantCamera(ref, 0.86, 1);
       const k = readScale(v);
       pinVitrine(lib, ref, 0.32, -0.5, 5.2, v, k * 0.86);
-      // lifted so the push notification fits under it (bottom-right) without touching the screen
-      pinVitrine(card, ref, 0.3, -0.42, 4.8, v, k);
+      // just under the screen, leaving room below for the push notification (bottom-right, ≥16 px gap)
+      pinVitrine(card, ref, 0.3, -0.335, 4.8, v, k);
       for (const s of sats) {
         s.rest.copy(s.v.object.position);
         s.from.set(STELE.x - 0.6, 1.2, STELE.z + STELE.d / 2 + 0.2);

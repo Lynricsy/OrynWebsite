@@ -167,9 +167,18 @@ const GROUND_FS = /* glsl */`
     vec3 r = reflect(vd, n);
     r.y = abs(r.y);
     vec3 sky = skyCol(normalize(r), uPix);
-    vec2 suv = gl_FragCoord.xy / uRes + pert * vec2(0.5, 1.1);
-    vec4 obj = texture2D(tMirror, suv);
-    vec3 refl = mix(sky, obj.rgb, clamp(obj.a, 0.0, 1.0));
+    /* objects (stele, lit window) in the brine: broken by the ripples, smeared vertically, fading with
+       distance from the stele's foot -- never a hard mirrored slab */
+    float fromBase = max(vW.z - ${(STELE.z + STELE.d / 2).toFixed(3)}, 0.0);
+    float rows = noise(vec2(xz.x * 0.7, xz.y * 5.0 + uTime * 0.35)) - 0.5;   // ripple bands across the gaze
+    vec2 suv = gl_FragCoord.xy / uRes + pert * vec2(0.5, 1.1) + vec2(rows * (0.012 + 0.002 * fromBase), 0.0);
+    float smear = 0.004 + 0.0012 * fromBase;
+    vec4 obj = vec4(0.0);
+    for (int i = -2; i <= 2; i++) obj += texture2D(tMirror, suv + vec2(0.0, float(i) * smear));
+    obj *= 0.2;
+    float shards = mix(0.35, 1.0, smoothstep(0.3, 0.62, noise(vec2(xz.x * 1.6, xz.y * 7.0 - uTime * 0.2))));
+    float keep = exp(-fromBase / 5.0) * shards;
+    vec3 refl = mix(sky, obj.rgb, clamp(obj.a, 0.0, 1.0) * keep);
     float cosT = clamp(-vd.y, 0.0, 1.0);
     float F = 0.02 + 0.98 * pow(1.0 - cosT, 5.0);
     vec3 col = refl * mix(0.72, 1.0, F);

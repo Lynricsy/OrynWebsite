@@ -220,7 +220,7 @@
 /* bottom-right, under the confirm card: clear of the computer's screen */
 [data-chapter='assistant'] .as-push {
   position: absolute;
-  bottom: 16px;
+  bottom: 32px;
   right: var(--pad);
   width: 340px;
   pointer-events: none;

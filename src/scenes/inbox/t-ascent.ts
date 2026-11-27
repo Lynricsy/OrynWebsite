@@ -25,8 +25,13 @@ export function tAscent(): TransitionDef {
         // below the limb: the lake, hazing as the air thins. A itself is bent with the arc (sampled so its
         // straight horizon lands on the curve), so the lake line becomes the limb instead of a second line
         float arcY = c.y + sqrt(max(R * R - (p.x - c.x) * (p.x - c.x), 0.0));
-        float bend = (yf - arcY) * (1.0 - smoothstep(0.0, 0.25, d));   // only near/below the line; the sky stays put
-        vec3 a = getA(vec2(uv.x, clamp(uv.y + bend, 0.0, 1.0)));
+        // below the curve A is shifted so its horizon sits on it; above, A's sky [arcY, 1] is mapped linearly
+        // onto [yf, 1] -- continuous, monotonic, only ever compressing, and never sampling past the top edge
+        // (clamped samples there smeared single stars into thin vertical streaks)
+        float ya = uv.y < arcY
+          ? uv.y + (yf - arcY)
+          : yf + (uv.y - arcY) * (1.0 - yf) / max(1.0 - arcY, 1e-3);
+        vec3 a = getA(vec2(uv.x, clamp(ya, 0.0, 1.0)));
         float under = smoothstep(0.0, -0.12, d);
         float haze = smoothstep(0.2, 0.75, uT);
         a = mix(a, a * vec3(0.7, 0.85, 1.0) + vec3(0.006, 0.014, 0.03) * (1.0 - under), 0.6 * haze);
