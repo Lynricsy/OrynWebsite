@@ -13,6 +13,125 @@
   --sans: 'Mona Sans Variable', 'Noto Sans SC Variable', system-ui, sans-serif;
   --sc: 'Noto Sans SC Variable', 'Mona Sans Variable', sans-serif;
   --mono: 'JetBrains Mono Variable', 'Noto Sans SC Variable', ui-monospace, monospace;
+
+  /*
+   * 控件语法（取自 Oryn web/src/index.css 的 .glass、--sh-* 与超椭圆角）：毛玻璃 + 超椭圆圆角 + 悬浮投影。
+   * 默认是深色玻璃（叠在 3D 暗场上）；亮场用 .ui-light 或在规则里覆盖这组变量。
+   */
+  --ui-r: 14px;
+  --ui-r-sm: 10px;
+  --ui-r-lg: 22px;
+  --ui-blur: blur(18px) saturate(1.5);
+  --ui-glass: rgb(20 24 28 / 0.46);
+  --ui-glass-line: rgb(255 255 255 / 0.13);
+  --ui-glass-hi: rgb(255 255 255 / 0.14);
+  --ui-fg: #f3efe8;
+  --ui-hover: rgb(255 255 255 / 0.1);
+  --ui-sh: 0 2px 6px rgb(0 0 0 / 0.16), 0 12px 32px -8px rgb(0 0 0 / 0.42);
+  --ui-sh-lift: 0 4px 10px rgb(0 0 0 / 0.2), 0 20px 48px -12px rgb(0 0 0 / 0.55);
+  --ui-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 亮场玻璃：盐原白天、光室等浅色背景 */
+.ui-light,
+.site-nav.ink {
+  --ui-glass: rgb(250 248 244 / 0.52);
+  --ui-glass-line: rgb(17 22 26 / 0.1);
+  --ui-glass-hi: rgb(255 255 255 / 0.7);
+  --ui-fg: var(--ink);
+  --ui-hover: rgb(17 22 26 / 0.06);
+  --ui-sh: 0 2px 6px rgb(40 30 20 / 0.06), 0 12px 32px -8px rgb(40 30 20 / 0.18);
+  --ui-sh-lift: 0 4px 10px rgb(40 30 20 / 0.08), 0 20px 48px -12px rgb(40 30 20 / 0.26);
+}
+
+/*
+ * 毛玻璃表面：模糊放在 ::before 上，宿主不成为 backdrop root，嵌套玻璃也模糊得出来（同 Oryn .glass）。
+ * 超椭圆 1.6 是 Oryn 的角形；不认 corner-shape 的浏览器退回普通圆角。
+ * 站点公共控件（页头导航胶囊、主/次 CTA）直接挂在同一组规则上，HTML 不必重复写 ui-* 类。
+ */
+.ui-glass,
+.site-nav nav,
+.site-nav nav a.gh,
+.btn-primary,
+.btn-link {
+  position: relative;
+  isolation: isolate;
+  color: var(--ui-fg);
+  border: 1px solid var(--ui-glass-line);
+  border-radius: var(--ui-r);
+  corner-shape: superellipse(1.6);
+  box-shadow: var(--ui-sh), inset 0 1px 0 var(--ui-glass-hi);
+}
+.ui-glass::before,
+.site-nav nav::before,
+.site-nav nav a.gh::before,
+.btn-primary::before,
+.btn-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: var(--ui-glass);
+  -webkit-backdrop-filter: var(--ui-blur);
+  backdrop-filter: var(--ui-blur);
+  transition: background-color 0.25s;
+}
+
+/* 悬浮按钮：玻璃表面 + 悬停上浮 1px、投影加深一档，按下回落 */
+.ui-btn,
+.btn-primary,
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  font-family: var(--sc);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: translate 0.25s var(--ui-ease), scale 0.15s var(--ui-ease), box-shadow 0.25s var(--ui-ease);
+}
+.ui-btn:hover,
+.btn-primary:hover,
+.btn-link:hover,
+.site-nav nav a.gh:hover {
+  translate: 0 -1px;
+  box-shadow: var(--ui-sh-lift), inset 0 1px 0 var(--ui-glass-hi);
+}
+.ui-btn:active,
+.btn-primary:active,
+.btn-link:active,
+.site-nav nav a.gh:active {
+  translate: 0;
+  scale: 0.98;
+}
+/* 强调色玻璃：rust 透着底下的画面 */
+.ui-btn--accent,
+.btn-primary {
+  --ui-glass: color-mix(in oklab, var(--rust) 84%, transparent);
+  --ui-glass-line: rgb(255 214 190 / 0.28);
+  --ui-glass-hi: rgb(255 255 255 / 0.28);
+  --ui-fg: #fff7ee;
+}
+.ui-btn--accent:hover,
+.btn-primary:hover {
+  --ui-glass: color-mix(in oklab, #b4532f 88%, transparent);
+}
+.ui-btn svg,
+.btn-primary svg {
+  width: 16px;
+  height: 16px;
+}
+.ui-pill {
+  border-radius: 999px;
+  corner-shape: round;
 }
 
 *,
@@ -139,10 +258,13 @@ figure.vitrine {
   letter-spacing: -0.01em;
   font-variation-settings: 'opsz' 48;
 }
+/* 右侧导航是一枚悬浮玻璃胶囊：链接是胶囊里的分段，GitHub 是再浮起一层的小胶囊 */
 .site-nav nav {
   display: flex;
-  gap: 34px;
+  gap: 2px;
   align-items: center;
+  padding: 4px;
+  border-radius: 16px;
 }
 .site-nav nav a {
   color: inherit;
@@ -150,17 +272,27 @@ figure.vitrine {
   font-family: var(--sc);
   font-size: 14px;
   letter-spacing: 0.02em;
-  opacity: 0.86;
+  padding: 9px 16px;
+  border-radius: 12px;
+  corner-shape: superellipse(1.6);
+  opacity: 0.88;
+  transition: background-color 0.2s, opacity 0.2s;
 }
 .site-nav nav a:hover {
   opacity: 1;
+  background: var(--ui-hover);
 }
 .site-nav nav a.gh {
+  margin-left: 6px;
   font-family: var(--mono);
   letter-spacing: 0.04em;
-  border: 1px solid currentColor;
+  min-height: 0;
   padding: 8px 14px;
-  opacity: 0.9;
+  /* 胶囊内圆角 = 外圆角 16 − 内边距 4，保持同心 */
+  border-radius: 12px;
+  opacity: 1;
+  background: none;
+  transition: translate 0.25s var(--ui-ease), scale 0.15s var(--ui-ease), box-shadow 0.25s var(--ui-ease);
 }
 
 /* ---- shared text components ---- */
@@ -178,39 +310,23 @@ figure.vitrine {
   font-style: normal;
   color: var(--rust);
 }
+/* 主 CTA：强调色玻璃（与 .ui-glass.ui-btn.ui-btn--accent 同一套，HTML 只写 .btn-primary） */
 .btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: var(--rust);
-  color: #f7f1e8;
-  text-decoration: none;
-  font-family: var(--sc);
+  padding: 0 22px 0 24px;
+  min-height: 50px;
   font-size: 16px;
-  font-weight: 500;
   letter-spacing: 0.06em;
-  padding: 15px 24px 15px 22px;
-  border-radius: 2px;
-  box-shadow: 0 10px 30px -12px rgb(120 40 14 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.18);
 }
-.btn-primary svg {
-  width: 16px;
-  height: 16px;
-}
-.btn-primary:hover {
-  background: #b4532f;
-}
+/* 次级 CTA：亮场玻璃按钮 */
 .btn-link {
-  color: var(--ink);
-  text-decoration: none;
-  font-family: var(--sc);
+  --ui-glass: rgb(250 248 244 / 0.5);
+  --ui-glass-line: rgb(17 22 26 / 0.1);
+  --ui-glass-hi: rgb(255 255 255 / 0.7);
+  --ui-fg: var(--ink);
+  --ui-sh: 0 2px 6px rgb(40 30 20 / 0.06), 0 12px 32px -8px rgb(40 30 20 / 0.18);
+  --ui-sh-lift: 0 4px 10px rgb(40 30 20 / 0.08), 0 20px 48px -12px rgb(40 30 20 / 0.26);
+  min-height: 50px;
   font-size: 16px;
-  letter-spacing: 0.04em;
-  border-bottom: 1px solid rgb(17 22 26 / 0.45);
-  padding-bottom: 3px;
-}
-.btn-link:hover {
-  border-color: var(--ink);
 }
 :focus-visible {
   outline: 2px solid var(--teal);
