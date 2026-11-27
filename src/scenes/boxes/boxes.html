@@ -1,0 +1,36 @@
+<div class="bx-title" data-beat>
+  <p class="kicker"><i>15</i> Boxes</p>
+  <h2 class="bx-h">线程负责造，<br>box 负责长期跑。</h2>
+  <p class="bx-sub">在线程里 <code>oryn boxes deploy</code>，把仓库 <code>HEAD</code> 构建成 release 送上常驻 box：不空闲冻结，掉线自动拉起。</p>
+</div>
+
+<div class="bx-lamps" data-beat>
+  <button class="bx-lamp" data-lamp="0" type="button" aria-label="bug-tracker 预览">
+    <span class="bx-lamp-l"><b>bug-tracker</b><i>已部署</i></span>
+    <span class="bx-card" style="--row: 28px"><span class="bx-row"></span></span>
+  </button>
+  <button class="bx-lamp" data-lamp="1" type="button" aria-label="team-wiki 预览">
+    <span class="bx-lamp-l"><b>team-wiki</b><i>私有</i></span>
+    <span class="bx-card" style="--row: 88px"><span class="bx-row"></span></span>
+  </button>
+  <button class="bx-lamp is-deploying" data-lamp="2" type="button" aria-label="tiny-crm 预览">
+    <span class="bx-lamp-l"><b>tiny-crm</b><i>首次部署中</i></span>
+    <span class="bx-card" style="--row: 148px"><span class="bx-row"></span></span>
+  </button>
+  <p class="bx-hint">每个应用一盏灯 · 悬停看预览</p>
+</div>
+
+<div class="bx-floor" data-beat>
+  <p>.oryn/box.yaml <span>·</span> https://&lt;app&gt;.&lt;portal_domain&gt;/ <span>·</span> oryn boxes secrets set <span>·</span> 运行时段（开机 / 关机 / 时区） <span>·</span> oryn boxes rollback</p>
+</div>
+
+<div class="bx-mid" data-beat>
+  <p class="kicker"><i>15.1</i> 一台 box，多个应用</p>
+  <p>每个应用有自己的地址、密钥和数据目录，默认公开，也可设为仅主人可见；线程可以直接开在 box 或某个应用的线上目录里排查。同一台 box 上的应用彼此不隔离，不可信的放到单独的 box。</p>
+</div>
+
+<div class="bx-roll" data-beat>
+  <p class="kicker"><i>15.2</i> 回滚</p>
+  <h3>起不来，就退回上一层。</h3>
+  <p>新 release 起不来就退回上一个；保留当前 release 加前两个，<code>oryn boxes rollback</code> 一键回滚。</p>
+</div>

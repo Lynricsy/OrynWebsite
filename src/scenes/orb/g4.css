@@ -1,0 +1,63 @@
+/* E7/E8 shared ink for the G4 chapters (dark field: salt-white text, rust/rose accents). */
+:is([data-chapter='orb'], [data-chapter='sandbox'], [data-chapter='boxes'], [data-chapter='config'], [data-chapter='security']) {
+  --g4-ink: #efeae1;
+  --g4-dim: rgb(239 234 225 / 0.66);
+  --g4-hair: rgb(239 234 225 / 0.16);
+  --g4-rose: #e8a598;
+  color: var(--g4-ink);
+}
+:is([data-chapter='orb'], [data-chapter='sandbox'], [data-chapter='boxes'], [data-chapter='config'], [data-chapter='security']) .kicker {
+  color: var(--g4-dim);
+  font-size: 13px;
+}
+:is([data-chapter='orb'], [data-chapter='sandbox'], [data-chapter='boxes'], [data-chapter='config'], [data-chapter='security']) .kicker i {
+  color: var(--g4-rose);
+}
+:is([data-chapter='orb'], [data-chapter='sandbox'], [data-chapter='boxes'], [data-chapter='config'], [data-chapter='security']) code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: #f4d8cf;
+}
+/* dark-field vitrine: 1px corona rim at 40%, outer glow ≤ 24px, no white surround */
+:is([data-chapter='orb'], [data-chapter='sandbox'], [data-chapter='boxes'], [data-chapter='config'], [data-chapter='security']) .vitrine {
+  background: #12161a;
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.4), 0 0 24px rgb(232 165 152 / 0.12);
+}
+/* screen-anchored tags that follow a crystal (positioned by the chapter every frame) */
+:is([data-chapter='orb'], [data-chapter='sandbox'], [data-chapter='boxes'], [data-chapter='config'], [data-chapter='security']) .orb-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(232 165 152 / 0.6);
+  font-family: var(--sc);
+  will-change: transform;
+}
+:is([data-chapter='orb'], [data-chapter='sandbox'], [data-chapter='boxes'], [data-chapter='config'], [data-chapter='security']) .orb-tag::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--g4-rose);
+  box-shadow: 0 0 10px var(--g4-rose);
+}
+:is([data-chapter='orb'], [data-chapter='sandbox'], [data-chapter='boxes'], [data-chapter='config'], [data-chapter='security']) .orb-tag b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--g4-ink);
+}
+:is([data-chapter='orb'], [data-chapter='sandbox'], [data-chapter='boxes'], [data-chapter='config'], [data-chapter='security']) .orb-tag span {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--g4-dim);
+}
+

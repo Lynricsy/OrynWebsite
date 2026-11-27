@@ -1,0 +1,145 @@
+/* ---- orb · T1 碑铭 ---- */
+[data-chapter='orb'] .orb-a {
+  position: absolute;
+  left: 50%;
+  top: 13vh;
+  transform: translateX(-50%);
+  width: min(1180px, 92vw);
+  text-align: center;
+}
+[data-chapter='orb'] .orb-a .kicker {
+  justify-content: center;
+}
+[data-chapter='orb'] .orb-h {
+  margin-top: 18px;
+  font-family: var(--sc);
+  font-weight: 200;
+  font-size: clamp(54px, 7.4vw, 124px);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: #f6f0e8;
+  text-shadow: 0 2px 40px rgb(10 20 22 / 0.6);
+}
+[data-chapter='orb'] .orb-sub {
+  margin-top: 20px;
+  font-family: var(--sc);
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  color: rgb(246 240 232 / 0.82);
+}
+[data-chapter='orb'] .orb-life {
+  text-shadow: 0 1px 14px rgb(6 12 14 / 0.95), 0 0 2px rgb(6 12 14 / 0.8);
+  position: absolute;
+  left: 50%;
+  bottom: 7vh;
+  transform: translateX(-50%);
+  width: min(980px, 92vw);
+}
+[data-chapter='orb'] .orb-life-in {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--g4-hair);
+}
+[data-chapter='orb'] .orb-life li {
+  position: relative;
+  padding: 16px 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--sc);
+  transition: opacity 0.4s;
+  opacity: 0.55;
+}
+[data-chapter='orb'] .orb-life li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 0;
+  height: 1px;
+  background: var(--g4-rose);
+  transition: width 0.5s;
+}
+[data-chapter='orb'] .orb-life li b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+[data-chapter='orb'] .orb-life li span {
+  font-size: 13.5px;
+  color: var(--g4-dim);
+}
+[data-chapter='orb'] .orb-life[data-state='frozen'] li[data-k='frozen'],
+[data-chapter='orb'] .orb-life[data-state='awake'] li[data-k='awake'] {
+  opacity: 1;
+}
+[data-chapter='orb'] .orb-life[data-state='frozen'] li[data-k='frozen']::before,
+[data-chapter='orb'] .orb-life[data-state='awake'] li[data-k='awake']::before {
+  width: 100%;
+}
+[data-chapter='orb'] .orb-b,
+[data-chapter='orb'] .orb-c {
+  position: absolute;
+  left: 50%;
+  top: 12vh;
+  transform: translateX(-50%);
+  width: min(900px, 90vw);
+  text-align: center;
+}
+[data-chapter='orb'] .orb-b .kicker,
+[data-chapter='orb'] .orb-c .kicker {
+  justify-content: center;
+}
+[data-chapter='orb'] .orb-b h3,
+[data-chapter='orb'] .orb-c h3 {
+  margin-top: 14px;
+  font-family: var(--sc);
+  font-weight: 200;
+  font-size: clamp(36px, 4.2vw, 64px);
+  letter-spacing: 0.02em;
+  color: #f6f0e8;
+}
+[data-chapter='orb'] .orb-c p:not(.kicker) {
+  margin: 18px auto 0;
+  max-width: 640px;
+  font-family: var(--sc);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--g4-dim);
+}
+[data-chapter='orb'] .orb-c p.orb-c-note {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: rgb(239 234 225 / 0.55);
+}
+@media (min-width: 900px) {
+  [data-chapter='orb'] .orb-c p.orb-c-note {
+    white-space: nowrap;
+  }
+}
+[data-chapter='orb'] .orb-tags {
+  position: absolute;
+  inset: 0;
+}
+
+.static [data-chapter='orb'] :is(.orb-a, .orb-life, .orb-b, .orb-c) {
+  position: static;
+  transform: none;
+  margin: 32px auto;
+}
+.static [data-chapter='orb'] .orb-tags {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  width: min(980px, 90vw);
+  margin: 24px auto;
+}
+.static [data-chapter='orb'] .orb-tag {
+  position: relative;
+}

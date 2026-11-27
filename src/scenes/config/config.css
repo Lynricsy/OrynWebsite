@@ -1,0 +1,126 @@
+/* ---- config · T3 引线标注 ---- */
+[data-chapter='config'] .cf-top {
+  position: absolute;
+  left: var(--pad);
+  top: 12vh;
+}
+[data-chapter='config'] .cf-h {
+  margin-top: 12px;
+  font-family: var(--sc);
+  font-weight: 200;
+  font-size: clamp(30px, 3.3vw, 50px);
+  letter-spacing: 0.01em;
+  color: #f6f0e8;
+  text-shadow: 0 2px 30px rgb(6 12 14 / 0.7);
+}
+[data-chapter='config'] .cf-notes {
+  position: absolute;
+  left: var(--pad);
+  top: 30vh;
+  width: min(290px, 22vw);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+[data-chapter='config'] .cf-notes li {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: var(--sc);
+  text-shadow: 0 1px 12px rgb(6 12 14 / 0.9);
+}
+[data-chapter='config'] .cf-notes b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+[data-chapter='config'] .cf-notes span {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--g4-dim);
+}
+[data-chapter='config'] .cf-notes-r {
+  left: auto;
+  top: auto;
+  right: var(--pad);
+  bottom: 6vh;
+  width: min(330px, 24vw);
+}
+[data-chapter='config'] .cf-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+[data-chapter='config'] .cf-lines line {
+  stroke: rgb(196 112 82 / 0.85);
+  stroke-width: 0.5;
+}
+[data-chapter='config'] .cf-lines circle {
+  fill: #e8a598;
+}
+[data-chapter='config'] .cf-save {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+[data-chapter='config'] .cf-btn {
+  font-family: var(--sc);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #0e1214;
+  background: #e8e4dc;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 22px;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgb(47 127 140 / 0.9), 0 0 22px rgb(47 127 140 / 0.45);
+}
+[data-chapter='config'] .cf-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px #2f7f8c, 0 0 28px rgb(47 127 140 / 0.7);
+}
+[data-chapter='config'] .cf-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sc);
+  font-size: 13.5px;
+  color: var(--g4-dim);
+  text-shadow: 0 1px 10px rgb(6 12 14 / 0.9);
+}
+[data-chapter='config'] .cf-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6c7a7d;
+}
+[data-chapter='config'] .cf-save[data-st='busy'] .cf-dot {
+  background: #f2c27a;
+  box-shadow: 0 0 10px #f2c27a;
+}
+[data-chapter='config'] .cf-save[data-st='done'] .cf-dot {
+  background: #4fd18b;
+  box-shadow: 0 0 10px #4fd18b;
+}
+[data-chapter='config'] .cf-hint {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #8fc9d1;
+}
+
+.static [data-chapter='config'] :is(.cf-top, .cf-notes, .cf-save) {
+  position: static;
+  transform: none;
+  width: min(640px, 90vw);
+  margin: 24px auto;
+}

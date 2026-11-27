@@ -1,0 +1,177 @@
+/* ---- boxes · T4 地平线 ---- */
+[data-chapter='boxes'] .bx-title {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 15vh;
+  text-align: left;
+}
+[data-chapter='boxes'] .bx-h {
+  margin-top: 14px;
+  font-family: var(--sc);
+  font-weight: 200;
+  font-size: clamp(40px, 5.6vw, 92px);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: #f6f0e8;
+  text-shadow: 0 2px 40px rgb(6 12 14 / 0.7);
+}
+[data-chapter='boxes'] .bx-sub {
+  margin-top: 16px;
+  max-width: 640px;
+  font-family: var(--sc);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--g4-dim);
+}
+[data-chapter='boxes'] .bx-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 4.5vh;
+  transform: translateX(-50%) perspective(700px) rotateX(38deg);
+  transform-origin: 50% 100%;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: rgb(244 216 207 / 0.8);
+  text-shadow: 0 0 16px rgb(232 165 152 / 0.3);
+}
+[data-chapter='boxes'] .bx-floor span {
+  margin: 0 12px;
+  color: var(--g4-rose);
+}
+
+/* lamps: hotspots that follow the pillar windows; hover shows the real app row from the box page */
+[data-chapter='boxes'] .bx-lamps {
+  position: absolute;
+  inset: 0;
+}
+[data-chapter='boxes'] .bx-lamp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 52px;
+  margin: -26px 0 0 -20px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  will-change: transform;
+}
+[data-chapter='boxes'] .bx-lamp-l {
+  position: absolute;
+  left: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding-left: 12px;
+  border-left: 1px solid rgb(232 165 152 / 0.6);
+  white-space: nowrap;
+  text-align: left;
+  text-shadow: 0 1px 10px rgb(6 12 14 / 0.9);
+}
+[data-chapter='boxes'] .bx-lamp-l b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+[data-chapter='boxes'] .bx-lamp-l i {
+  font-style: normal;
+  font-family: var(--sc);
+  font-size: 12.5px;
+  color: var(--g4-dim);
+}
+[data-chapter='boxes'] .bx-lamp.is-deploying .bx-lamp-l i {
+  color: #f2c27a;
+}
+[data-chapter='boxes'] .bx-card {
+  position: absolute;
+  left: 44px;
+  top: 34px;
+  width: 704px;
+  height: 58px;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #12161a;
+  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.4), 0 18px 40px -12px rgb(0 0 0 / 0.6);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+[data-chapter='boxes'] .bx-row {
+  position: absolute;
+  inset: 0;
+  background: url('/product/box-detail-dark.webp') no-repeat;
+  background-size: 1024px 508px;
+  background-position: -8px calc(-1 * var(--row));
+}
+[data-chapter='boxes'] .bx-lamp:hover .bx-card,
+[data-chapter='boxes'] .bx-lamp:focus-visible .bx-card {
+  opacity: 1;
+  transform: none;
+}
+[data-chapter='boxes'] .bx-lamp:hover .bx-lamp-l {
+  border-color: var(--g4-ink);
+}
+[data-chapter='boxes'] .bx-hint {
+  position: absolute;
+  right: var(--pad);
+  top: 13vh;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--g4-dim);
+}
+[data-chapter='boxes'] .bx-mid {
+  position: absolute;
+  left: var(--pad);
+  top: 16vh;
+  width: min(420px, 36vw);
+}
+[data-chapter='boxes'] .bx-mid p:not(.kicker) {
+  margin-top: 14px;
+  font-family: var(--sc);
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--g4-dim);
+}
+[data-chapter='boxes'] .bx-roll {
+  position: absolute;
+  left: var(--pad);
+  bottom: 14vh;
+  width: min(680px, 52vw);
+}
+[data-chapter='boxes'] .bx-roll h3 {
+  margin-top: 12px;
+  font-family: var(--sc);
+  font-weight: 200;
+  font-size: clamp(32px, 3.4vw, 52px);
+  white-space: nowrap;
+  color: #f6f0e8;
+}
+[data-chapter='boxes'] .bx-roll p:not(.kicker) {
+  margin-top: 12px;
+  font-family: var(--sc);
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--g4-dim);
+}
+
+.static [data-chapter='boxes'] :is(.bx-title, .bx-floor, .bx-mid, .bx-roll) {
+  position: static;
+  transform: none;
+  width: min(760px, 90vw);
+  margin: 28px auto;
+  white-space: normal;
+}
+.static [data-chapter='boxes'] .bx-lamps {
+  display: none;
+}

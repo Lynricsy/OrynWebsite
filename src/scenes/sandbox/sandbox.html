@@ -1,0 +1,28 @@
+<div class="sb-col" data-beat>
+  <p class="kicker"><i>14</i> Agent 沙箱</p>
+  <h2 class="sb-h">不可信代码，<br>扔进一次性沙箱。</h2>
+  <p class="sb-sub">orb 里的 Agent 随手开一台用完即焚的机器，跑完就碎。</p>
+  <ul class="sb-list">
+    <li><b>8 个原生工具</b><span><code>sandbox_create</code> 到 <code>sandbox_destroy</code>，按需加载；终端有等价的 <code>oryn sandbox …</code></span></li>
+    <li><b>两种后端</b><span><code>kvm</code>（Firecracker microVM）与 <code>docker</code>（含 Sysbox）</span></li>
+    <li><b>两种网络</b><span><code>none</code> 只有 <code>lo</code>；<code>egress</code> 可上公网，宿主与私有网段被挡，运行中可切换</span></li>
+    <li><b>控制通道不走网卡</b><span>断网的沙箱照样跑命令、传文件；长任务 <code>detach</code> 后分段读输出</span></li>
+    <li><b>零凭据</b><span>没有模型与 git 密钥、项目环境变量、GitHub、记忆和 SSH 网关</span></li>
+  </ul>
+</div>
+
+<div class="sb-hud" data-beat data-gl-only aria-hidden="true">
+  <div class="sb-hud-in">
+    <svg class="sb-ring" viewBox="0 0 64 64"><circle class="sb-ring-bg" cx="32" cy="32" r="27"/><circle class="sb-ring-fg" cx="32" cy="32" r="27"/></svg>
+    <div class="sb-hud-t">
+      <b class="sb-net">egress · 联网</b>
+      <span class="sb-idle">空闲 <i class="sb-clock">30:00</i> 后回收</span>
+    </div>
+  </div>
+</div>
+
+<div class="sb-cmd" data-beat>
+  <p><span>$</span> oryn sandbox ls</p>
+  <p><span>$</span> oryn sandbox rm 1U0P3A</p>
+  <p class="dim">回收：空闲超时（缺省 30 分钟）· 最长寿命上限 · 可选绝对 TTL · 线程归档级联销毁</p>
+</div>

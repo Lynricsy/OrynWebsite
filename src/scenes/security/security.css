@@ -1,0 +1,207 @@
+/* ---- security · T6 规格表（深色） ---- */
+[data-chapter='security'] .sec-title {
+  position: absolute;
+  left: var(--pad);
+  top: 18vh;
+  width: min(560px, 46vw);
+}
+[data-chapter='security'] .sec-h {
+  margin-top: 16px;
+  font-family: var(--sc);
+  font-weight: 200;
+  font-size: clamp(38px, 4.4vw, 70px);
+  line-height: 1.14;
+  color: #fbefe4;
+  text-shadow: 0 2px 40px rgb(40 14 4 / 0.6);
+}
+[data-chapter='security'] .sec-sub {
+  margin-top: 18px;
+  max-width: 460px;
+  font-family: var(--sc);
+  font-size: 16px;
+  line-height: 1.75;
+  color: rgb(251 239 228 / 0.78);
+  text-shadow: 0 1px 14px rgb(40 14 4 / 0.8);
+}
+[data-chapter='security'] .sec-keys span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: #ffe1c8;
+  text-shadow: 0 0 12px rgb(255 160 90 / 0.65);
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+[data-chapter='security'] .sec-spec {
+  position: absolute;
+  left: var(--pad);
+  top: 11vh;
+  width: min(470px, 36vw);
+  padding: 22px 24px 18px;
+  background: rgb(14 10 9 / 0.72);
+  border: 1px solid rgb(255 241 207 / 0.18);
+  border-radius: 6px;
+  backdrop-filter: blur(6px);
+}
+[data-chapter='security'] .sec-spec dl {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 5.6em 1fr;
+}
+[data-chapter='security'] .sec-spec dt,
+[data-chapter='security'] .sec-spec dd {
+  padding: 8px 0;
+  border-top: 1px solid rgb(255 241 207 / 0.1);
+}
+[data-chapter='security'] .sec-spec dt {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #e8a598;
+}
+[data-chapter='security'] .sec-spec dd {
+  font-family: var(--sc);
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgb(239 234 225 / 0.8);
+}
+
+/* ---- the slab-face panel (S 碑面屏, DOM cross-section animation) ---- */
+[data-chapter='security'] .sp {
+  position: absolute;
+  inset: 0;
+  padding: 26px 30px 24px;
+  background: #0d0f11;
+  color: #e8e4dc;
+  font-family: var(--sc);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+[data-chapter='security'] .sp header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: rgb(232 228 220 / 0.6);
+}
+[data-chapter='security'] .sp header b {
+  font-weight: 500;
+  color: #e8e4dc;
+}
+[data-chapter='security'] .sp-step {
+  color: #f2c27a;
+}
+[data-chapter='security'] .sp-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid rgb(255 241 207 / 0.14);
+  border-bottom: 1px solid rgb(255 241 207 / 0.14);
+}
+[data-chapter='security'] .sp-col {
+  padding: 14px 16px 16px;
+  border-left: 1px dashed rgb(255 241 207 / 0.16);
+}
+[data-chapter='security'] .sp-col:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+[data-chapter='security'] .sp-col h4 {
+  font-weight: 500;
+  font-size: 16px;
+}
+[data-chapter='security'] .sp-col p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: rgb(232 228 220 / 0.6);
+}
+[data-chapter='security'] .sp-proxy h4 {
+  color: #f2c27a;
+}
+[data-chapter='security'] .sp-track {
+  position: relative;
+  height: 46px;
+}
+[data-chapter='security'] .sp-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(143 227 217 / 0.4), rgb(242 194 122 / 0.7) 50%, rgb(232 165 152 / 0.4));
+}
+[data-chapter='security'] .sp-gate {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: #f2c27a;
+  box-shadow: 0 0 14px #f2c27a;
+}
+[data-chapter='security'] .sp-pkt {
+  position: absolute;
+  top: 50%;
+  left: var(--x, 0%);
+  transform: translate(-50%, -50%);
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #171b1e;
+  box-shadow: 0 0 0 1px rgb(143 227 217 / 0.6), 0 0 18px rgb(143 227 217 / 0.25);
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+[data-chapter='security'] .sp-pkt[data-real] {
+  box-shadow: 0 0 0 1px rgb(242 194 122 / 0.8), 0 0 18px rgb(242 194 122 / 0.35);
+  color: #f2c27a;
+}
+[data-chapter='security'] .sp-log {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+}
+[data-chapter='security'] .sp-log li {
+  display: grid;
+  grid-template-columns: 6.4em 1fr;
+  gap: 10px;
+  opacity: 0.32;
+  transition: opacity 0.3s;
+}
+[data-chapter='security'] .sp-log li.on {
+  opacity: 1;
+}
+[data-chapter='security'] .sp-log li b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  color: rgb(232 228 220 / 0.6);
+}
+[data-chapter='security'] .sp-log code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: #8fe3d9;
+}
+[data-chapter='security'] .sp-log code.real {
+  color: #f2c27a;
+}
+[data-chapter='security'] .sp footer {
+  margin-top: auto;
+  font-size: 13px;
+  color: rgb(232 228 220 / 0.55);
+}
+
+.static [data-chapter='security'] :is(.sec-title, .sec-spec) {
+  position: static;
+  transform: none;
+  width: min(680px, 90vw);
+  margin: 28px auto;
+}
