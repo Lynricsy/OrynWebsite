@@ -56,7 +56,7 @@ bun scripts/capture/capture.ts [--only a,b] [--scheme light|dark|both]
 
 ## 部署
 
-推到 `main` 即自动上线：PhoenixServer 的 `stacks/oryn-site` 以 git-build 跟踪本仓库 `main`，用根目录 `Dockerfile` 构建（Bun 构建 → Caddy 镜像，配置在 `deploy/Caddyfile`），部署在 EliteServerUS，同时服务 `oryn.best` 与 `www.oryn.best`。
+推到 `main` 后由 PhoenixServer 定时检测并部署，不是推送即上线：管理端的 `phoenix-updater-check.timer` 每 30 分钟扫描本仓库 `main`，发现新提交就把 `stacks/oryn-site` 的构建引用写回 PhoenixServer 仓库；EliteServerUS 上的 `phoenix-updater.timer` 每 15 分钟应用这个提交，用根目录 `Dockerfile` 构建（Bun 构建 → Caddy 镜像，配置在 `deploy/Caddyfile`）。从推送到上线最长约 45 分钟，另加构建时间。站点同时服务 `oryn.best` 与 `www.oryn.best`。
 
 本地验证镜像：
 
