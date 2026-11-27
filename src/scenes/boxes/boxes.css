@@ -61,7 +61,10 @@
   color: inherit;
   will-change: transform;
 }
+/* the lamp's name tag: a small dark-glass chip beside the window; floats up with the lamp's hover */
 [data-chapter='boxes'] .bx-lamp-l {
+  /* deeper tint: the chips sit on the glowing pillar */
+  --ui-glass: rgb(14 16 18 / 0.7);
   position: absolute;
   left: 44px;
   top: 50%;
@@ -69,12 +72,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
-  padding-left: 12px;
-  border-left: 1px solid rgb(232 165 152 / 0.6);
+  gap: 2px;
+  padding: 7px 12px 8px;
+  border-radius: var(--ui-r-sm);
   white-space: nowrap;
   text-align: left;
-  text-shadow: 0 1px 10px rgb(6 12 14 / 0.9);
+  transition: translate 0.25s var(--ui-ease), box-shadow 0.25s var(--ui-ease);
 }
 [data-chapter='boxes'] .bx-lamp-l b {
   font-family: var(--mono);
@@ -86,7 +89,7 @@
   font-style: normal;
   font-family: var(--sc);
   font-size: 12.5px;
-  color: var(--g4-dim);
+  color: rgb(239 234 225 / 0.8);
 }
 [data-chapter='boxes'] .bx-lamp.is-deploying .bx-lamp-l i {
   color: #f2c27a;
@@ -94,14 +97,15 @@
 [data-chapter='boxes'] .bx-card {
   position: absolute;
   left: 44px;
-  top: 34px;
+  top: 56px;
   width: 704px;
   height: 58px;
   padding: 0;
-  border-radius: 10px;
+  border-radius: var(--ui-r);
+  corner-shape: superellipse(1.6);
   overflow: hidden;
   background: #12161a;
-  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.4), 0 18px 40px -12px rgb(0 0 0 / 0.6);
+  box-shadow: 0 0 0 1px var(--ui-glass-line), var(--ui-sh-lift);
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.25s, transform 0.25s;
@@ -119,8 +123,14 @@
   opacity: 1;
   transform: none;
 }
-[data-chapter='boxes'] .bx-lamp:hover .bx-lamp-l {
-  border-color: var(--g4-ink);
+[data-chapter='boxes'] .bx-lamp:hover .bx-lamp-l,
+[data-chapter='boxes'] .bx-lamp:focus-visible .bx-lamp-l {
+  translate: 0 -1px;
+  box-shadow: var(--ui-sh-lift), inset 0 1px 0 var(--ui-glass-hi);
+}
+[data-chapter='boxes'] .bx-lamp:active .bx-lamp-l {
+  translate: 0;
+  scale: 0.98;
 }
 [data-chapter='boxes'] .bx-hint {
   position: absolute;

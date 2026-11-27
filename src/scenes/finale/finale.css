@@ -30,39 +30,33 @@
 }
 [data-chapter='finale'] .fi-ctas {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 26px;
+  gap: 12px;
   margin-top: 26px;
 }
+/* secondary CTAs: dark glass buttons beside the rust primary, same height */
 [data-chapter='finale'] .fi-link {
-  font-family: var(--sc);
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  color: #fbf6ee;
-  text-decoration: none;
-  border-bottom: 1px solid rgb(251 246 238 / 0.4);
-  padding-bottom: 2px;
-}
-[data-chapter='finale'] .fi-link:hover {
-  border-bottom-color: #fbf6ee;
+  min-height: 50px;
+  padding: 0 18px;
 }
 
+/* quick start: a dark glass card at dawn */
 [data-chapter='finale'] .fi-card {
+  --ui-glass: rgb(14 17 20 / 0.74);
+  --ui-glass-line: rgb(255 241 207 / 0.24);
   position: absolute;
   right: var(--pad);
   bottom: 10vh;
   width: min(40vw, 560px);
   padding: 18px 20px 16px;
-  border-radius: 16px;
-  background: rgb(14 17 20 / 0.78);
-  backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: 0 0 0 1px rgb(255 241 207 / 0.32), 0 30px 70px -30px rgb(0 0 0 / 0.7);
+  border-radius: var(--ui-r-lg);
   font-family: var(--sc);
   color: #e6e8ea;
 }
 [data-chapter='finale'] .fi-card header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
   margin-bottom: 10px;
 }
@@ -77,18 +71,21 @@
   color: #8d949b;
 }
 [data-chapter='finale'] .fi-copy-btn {
+  --ui-fg: #5cc8d6;
+  --ui-glass: rgb(92 200 214 / 0.08);
+  --ui-glass-line: rgb(92 200 214 / 0.38);
+  --ui-sh: 0 1px 3px rgb(0 0 0 / 0.3), 0 8px 18px -8px rgb(0 0 0 / 0.6);
+  --ui-sh-lift: 0 2px 6px rgb(0 0 0 / 0.35), 0 12px 24px -8px rgb(0 0 0 / 0.7);
   margin-left: auto;
-  padding: 4px 12px;
-  border: 1px solid #2f7f8c;
-  border-radius: 7px;
-  background: transparent;
-  color: #5cc8d6;
-  font: 500 12px var(--sc);
-  cursor: pointer;
+  min-height: 30px;
+  padding: 0 14px;
+  border-radius: var(--ui-r-sm);
+  font-size: 12.5px;
 }
 [data-chapter='finale'] .fi-copy-btn[data-done] {
-  border-color: #3a4148;
-  color: #9aa2a8;
+  --ui-fg: #9aa2a8;
+  --ui-glass: rgb(255 255 255 / 0.04);
+  --ui-glass-line: rgb(255 255 255 / 0.12);
 }
 [data-chapter='finale'] .fi-card ol {
   list-style: none;
@@ -127,7 +124,8 @@
 [data-chapter='finale'] .fi-card pre {
   margin-top: 4px;
   padding: 7px 10px;
-  border-radius: 8px;
+  border-radius: var(--ui-r-sm);
+  corner-shape: superellipse(1.6);
   background: #0a0c0e;
   font: 400 11.5px/1.6 var(--mono);
   color: #e6e8ea;
@@ -143,4 +141,9 @@
   width: auto;
   max-width: 620px;
   margin: 0 auto 24px;
+}
+/* relative (not static) so the card's glass layer stays inside it; offsets reset so it stays in flow */
+.static [data-chapter='finale'] .fi-card {
+  position: relative;
+  inset: auto;
 }

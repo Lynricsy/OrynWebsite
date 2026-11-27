@@ -35,7 +35,7 @@ const FEED = /* html */`
   </div>
   <p class="f-work"><i class="spin"></i>工作中… <span>跑 1 → 8 台 microVM 并发唤醒竞态</span></p>`;
 
-const COMPOSER = '<div class="cl-comp"><input type="text" placeholder="引导正在进行的回合…" aria-label="引导正在进行的回合" spellcheck="false"><b aria-hidden="true">↑</b></div>';
+const COMPOSER = '<div class="cl-comp ui-glass"><input type="text" placeholder="引导正在进行的回合…" aria-label="引导正在进行的回合" spellcheck="false"><b aria-hidden="true">↑</b></div>';
 
 /**
  * Shells tile the right two-thirds of the frame without overlapping each other or the caption (bottom-left):
@@ -45,7 +45,7 @@ const COMPOSER = '<div class="cl-comp"><input type="text" placeholder="引导正
 const SHELLS = [
   {
     key: 'phone', w: 232, h: 440, x: -0.144, y: 0.311, d: 2.2, k: 1, label: '手机',
-    html: `<div class="cl-shell cl-phone"><div class="cl-notch"><i></i></div><div class="cl-pill">${TITLE}<small>Oryn · 就绪</small></div><div class="cl-view">${FEED}</div>${COMPOSER}</div>`,
+    html: `<div class="cl-shell cl-phone"><div class="cl-notch"><i></i></div><div class="cl-pill ui-glass ui-pill">${TITLE}<small>Oryn · 就绪</small></div><div class="cl-view">${FEED}</div>${COMPOSER}</div>`,
   },
   {
     key: 'desk', w: 610, h: 384, x: 0.479, y: 0.36, d: 3.0, k: 1, label: '桌面 App',

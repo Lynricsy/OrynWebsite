@@ -96,6 +96,11 @@
   overflow: visible;
 }
 [data-chapter='clients'] .cl-shell {
+  /* glass controls inside the app mocks: lighter than the app surface, shadow scaled to the mock */
+  --ui-glass: rgb(36 42 48 / 0.62);
+  --ui-glass-line: rgb(255 255 255 / 0.09);
+  --ui-glass-hi: rgb(255 255 255 / 0.08);
+  --ui-sh: 0 1px 3px rgb(0 0 0 / 0.3), 0 8px 20px -8px rgb(0 0 0 / 0.65);
   position: absolute;
   inset: 0;
   display: flex;
@@ -217,13 +222,11 @@
   overflow: hidden;
   padding: 0 14px;
 }
+/* Oryn's floating composer: glass on the app surface, shadow scaled to the mock */
 [data-chapter='clients'] .cl-comp {
   flex: none;
   margin: 8px 12px 12px;
   padding: 10px 12px;
-  border: 1px solid #2b3138;
-  border-radius: 12px;
-  background: #151a1f;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -234,8 +237,10 @@
   place-items: center;
   width: 22px;
   height: 22px;
-  border-radius: 7px;
+  border-radius: 8px;
+  corner-shape: superellipse(1.6);
   background: #2f7f8c;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.22);
   color: #fff;
   font-size: 12px;
 }
@@ -293,8 +298,6 @@
   flex: none;
   margin: 2px 12px 6px;
   padding: 7px 12px;
-  border-radius: 18px;
-  background: #1b2025;
   text-align: center;
   font: 500 12px var(--sc);
   color: #e6e8ea;
@@ -312,7 +315,7 @@
   padding: 0 12px;
 }
 [data-chapter='clients'] .cl-phone .cl-comp {
-  border-radius: 18px;
+  border-radius: 20px;
   margin-bottom: 18px;
 }
 /* terminal */

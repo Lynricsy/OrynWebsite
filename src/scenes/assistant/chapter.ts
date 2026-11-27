@@ -16,8 +16,8 @@ const CARD_HTML = /* html */`
     <div class="acts">
       <span class="hint">点一下 · 试试</span>
       <span class="state"></span>
-      <button type="button" class="no" data-a="no">否</button>
-      <button type="button" class="yes" data-a="yes">是</button>
+      <button type="button" class="no ui-glass ui-btn" data-a="no">否</button>
+      <button type="button" class="yes ui-glass ui-btn" data-a="yes">是</button>
     </div>
   </div>`;
 
@@ -46,7 +46,7 @@ const create: ChapterFactory = ctx => {
     '<img src="/product/assistant-library-dark.webp" alt="文件库：本对话与共享 / 全部；shots-index.json，来自 orb，库内共享，可预览、下载、共享、删除" draggable="false">',
     { width: 1, pxWidth: 772, pxHeight: 224, radius: 16, className: 'as-lib' },
   );
-  const card = layer.panel(CARD_HTML, { width: 1, pxWidth: 620, pxHeight: 214, radius: 16 });
+  const card = layer.panel(CARD_HTML, { width: 1, pxWidth: 620, pxHeight: 214, radius: 22, className: 'as-cardv' });
   const cardEl = card.el.querySelector<HTMLElement>('.as-card')!;
   const stateEl = cardEl.querySelector<HTMLElement>('.state')!;
   const pushAnswer = sec.querySelector<HTMLElement>('.as-push-a')!;

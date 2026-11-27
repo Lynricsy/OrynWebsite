@@ -57,6 +57,9 @@
   position: relative;
   isolation: isolate;
   color: var(--ui-fg);
+  /* 玻璃画在 ::before 上；挂在 <button> 上时清掉 UA 默认底色，否则会垫成灰白 */
+  background: none;
+  appearance: none;
   border: 1px solid var(--ui-glass-line);
   border-radius: var(--ui-r);
   corner-shape: superellipse(1.6);
