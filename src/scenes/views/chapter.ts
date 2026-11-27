@@ -194,9 +194,12 @@ const create: ChapterFactory = ctx => {
         buttons.forEach((b, j) => { b.disabled = choice >= 0; b.classList.toggle('chosen', j === choice); });
         bubble.textContent = choice >= 0 ? REPLIES[choice]! : '';
       }
-      P.replies.classList.toggle('live', !f.deterministic && u > 0.58 && u < 0.88);
+      // 原生点击与 boot 的画布代点共用同一个启用态：只在 live 窗口内可交互，其余时间 inert
+      const live = !f.deterministic && u > 0.58 && u < 0.88;
+      P.replies.classList.toggle('live', live);
+      if (P.replies.inert === live) P.replies.inert = !live;
       P.replies.classList.toggle('instant', f.deterministic);
-      P.v2.el.classList.toggle('vitrine-interactive', !f.deterministic && u > 0.58 && u < 0.88);
+      P.v2.el.classList.toggle('vitrine-interactive', live);
 
       const glow1 = ss(0.14, 0.3, u) * (1 - ss(0.5, 0.56, u));
       const glow2 = ss(0.54, 0.7, u) * (1 - ss(0.88, 0.93, u));

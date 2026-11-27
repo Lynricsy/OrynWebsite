@@ -102,6 +102,12 @@ export async function boot(entries: readonly TimelineEntry[]): Promise<void> {
    */
   const canvas = byId<HTMLCanvasElement>('gl');
   const vitrines = byId('vitrines');
+  /** 累乘到 #vitrines 为止的不透明度：淡入/淡出中的浮层（如半透明父层）不应被代点 */
+  const shownOpacity = (el: HTMLElement): number => {
+    let o = 1;
+    for (let e: HTMLElement | null = el; e && e !== vitrines; e = e.parentElement) o *= Number(getComputedStyle(e).opacity);
+    return o;
+  };
   const controlAt = (x: number, y: number): HTMLElement | null => {
     let best: HTMLElement | null = null;
     let bestArea = Infinity;
@@ -109,6 +115,7 @@ export async function boot(entries: readonly TimelineEntry[]): Promise<void> {
       const r = el.getBoundingClientRect();
       if (!r.width || x < r.left || x > r.right || y < r.top || y > r.bottom) continue;
       if (el.closest('[inert]') || (el as HTMLButtonElement).disabled || getComputedStyle(el).visibility !== 'visible') continue;
+      if (shownOpacity(el) < 0.5) continue;
       const area = r.width * r.height;
       if (area < bestArea) { best = el; bestArea = area; }
     }
