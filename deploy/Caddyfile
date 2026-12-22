@@ -11,12 +11,16 @@
 	@hashed path /assets/*
 	header @hashed Cache-Control "public, max-age=31536000, immutable"
 
-	# 环境贴图与产品截图文件名不带哈希:缓存一天,过期后按 ETag 复核
-	@media path /env/* /product/*
+	# 演示工作台自己的哈希产物同样永久缓存
+	@live path /product/live/assets/*
+	header @live Cache-Control "public, max-age=31536000, immutable"
+
+	# 字体与产品截图文件名不带哈希:缓存一天,过期后按 ETag 复核
+	@media path /fonts/* /product/*.webp /og.jpg /favicon.svg
 	header @media Cache-Control "public, max-age=86400"
 
-	# 入口页每次都复核,新版本上线后立即生效
-	@html path / /index.html
+	# 入口页(含演示工作台的入口与启动脚本)每次都复核,新版本上线后立即生效
+	@html path / /index.html /product/live/ /product/live/*.html /product/live/*.js /product/manifest.json
 	header @html Cache-Control "no-cache"
 
 	respond /healthz 200

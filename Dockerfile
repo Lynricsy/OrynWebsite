@@ -1,4 +1,4 @@
-# 构建：Vite + three.js 静态站点
+# 构建：Vite 静态站点
 FROM oven/bun:1.4.4 AS build
 WORKDIR /app
 COPY package.json bun.lock ./
