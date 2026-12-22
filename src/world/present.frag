@@ -15,7 +15,9 @@ void main() {
   float sw = texture(uTex, uv + vec2(-1, 1) * uTexel).a, se = texture(uTex, uv + vec2(1, 1) * uTexel).a;
   float lo = min(m.a, min(min(nw, ne), min(sw, se))), hi = max(m.a, max(max(nw, ne), max(sw, se)));
   vec3 c = m.rgb;
-  if (hi - lo > max(.018, hi * .07)) {
+  // 孤立的亮点（星、远处的灯）不是边缘：四角彼此接近时不处理，否则会被拉成叉
+  float corners = max(max(nw, ne), max(sw, se)) - min(min(nw, ne), min(sw, se));
+  if (hi - lo > max(.018, hi * .07) && corners > .3 * (hi - lo)) {
     vec2 d = vec2(-((nw + ne) - (sw + se)), (nw + sw) - (ne + se));
     float red = max((nw + ne + sw + se) * .03125, .0078125);
     d = clamp(d / (min(abs(d.x), abs(d.y)) + red), -8., 8.) * uTexel;

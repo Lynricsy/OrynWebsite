@@ -58,7 +58,6 @@ export interface World {
   salt: number;
   ripple: number;
   exposure: number;
-  grain: number;
   mood: Mood;
   slab: Slab;
   orbs: Orb[];
@@ -94,24 +93,24 @@ export const EDGE: Mood = {
 };
 /** 正午盐原：高调、干净 */
 export const NOON: Mood = {
-  zenith: [0.31, 0.47, 0.565],
-  mid: [0.56, 0.68, 0.735],
-  horizon: [0.80, 0.845, 0.855],
-  band: [0.10, 0.085, 0.06],
+  zenith: [0.13, 0.3, 0.44],
+  mid: [0.42, 0.58, 0.67],
+  horizon: [0.86, 0.9, 0.9],
+  band: [0.08, 0.07, 0.05],
 };
 /** 晨雾：几乎没有天色，只有一层奶白 */
 export const MIST: Mood = {
-  zenith: [0.60, 0.665, 0.69],
-  mid: [0.71, 0.76, 0.775],
-  horizon: [0.82, 0.85, 0.85],
-  band: [0.05, 0.045, 0.04],
+  zenith: [0.34, 0.46, 0.54],
+  mid: [0.56, 0.66, 0.7],
+  horizon: [0.92, 0.86, 0.76],
+  band: [0.3, 0.17, 0.07],
 };
-/** 黄昏：蜜色低光 */
+/** 落日入水：蓝调时刻里一线烧红 */
 export const DUSK: Mood = {
-  zenith: [0.30, 0.42, 0.52],
-  mid: [0.70, 0.66, 0.61],
-  horizon: [0.98, 0.80, 0.60],
-  band: [0.30, 0.16, 0.05],
+  zenith: [0.006, 0.015, 0.027],
+  mid: [0.016, 0.028, 0.044],
+  horizon: [0.085, 0.056, 0.052],
+  band: [0.50, 0.17, 0.045],
 };
 
 export const orb = (o: Partial<Orb> = {}): Orb => ({ x: 0, y: 0.6, z: -8, r: 0, glass: 1, awake: 1, frost: 0, tint: 0, ...o });
@@ -133,7 +132,6 @@ export const world = (w: Partial<World> = {}): World => ({
   salt: 0,
   ripple: 1,
   exposure: 1,
-  grain: 0.014,
   mood: NIGHT,
   slab: slab({ on: 0 }),
   orbs: [],

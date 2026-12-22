@@ -49,26 +49,7 @@
         <a class="btn ghost" href="#workbench">先试试工作台</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="threads" data-tone="dark">
-  <div class="stage">
-    <div class="head">
-      <h2><span>开几条线程，</span><span>就有几台机器。</span></h2>
-      <p>每条新线程默认有自己的 orb：独立的文件、进程和桌面。闲下来自动冻结，打开线程就醒。</p>
-    </div>
-    <div class="orbs" id="orbs" role="group" aria-label="演示：点一台机器让它冻结或醒来"></div>
-    <div class="orb-bar">
-      <button class="btn ghost" type="button" id="orb-add">再开一条线程</button>
-      <div class="backends" role="radiogroup" aria-label="执行后端">
-        <button type="button" role="radio" aria-checked="true" data-note="普通容器，默认剥离 NET_RAW 与 NET_ADMIN。">Docker</button>
-        <button type="button" role="radio" aria-checked="false" data-note="非特权 UID 映射，容器里还能再跑 Docker，不需要 --privileged。">Sysbox</button>
-        <button type="button" role="radio" aria-checked="false" data-note="microVM，每台机器都有自己的 Linux 内核。">Firecracker</button>
-        <button type="button" role="radio" aria-checked="false" data-note="你自己电脑上的普通进程，直接用本地目录和硬件，配置不含密钥。">本机 Runner</button>
-        <p id="backend-note" aria-live="polite">普通容器，默认剥离 NET_RAW 与 NET_ADMIN。</p>
-      </div>
-    </div>
+    <p class="line" id="fly-line">穿过它，就是工作台。</p>
   </div>
 </section>
 
@@ -108,6 +89,34 @@
   </div>
 </section>
 
+<section id="threads" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2><span>开几条线程，</span><span>就有几台机器。</span></h2>
+      <p>每条新线程默认有自己的 orb：独立的文件、进程和桌面。闲下来自动冻结，打开线程就醒。</p>
+    </div>
+    <div class="orbs" id="orbs" role="group" aria-label="演示：点一台机器让它冻结或醒来"></div>
+    <div class="orb-bar">
+      <button class="btn ghost" type="button" id="orb-add">再开一条线程</button>
+      <div class="backends" role="radiogroup" aria-label="执行后端">
+        <button type="button" role="radio" aria-checked="true" data-note="普通容器，默认剥离 NET_RAW 与 NET_ADMIN。">Docker</button>
+        <button type="button" role="radio" aria-checked="false" data-note="非特权 UID 映射，容器里还能再跑 Docker，不需要 --privileged。">Sysbox</button>
+        <button type="button" role="radio" aria-checked="false" data-note="microVM，每台机器都有自己的 Linux 内核。">Firecracker</button>
+        <button type="button" role="radio" aria-checked="false" data-note="你自己电脑上的普通进程，直接用本地目录和硬件，配置不含密钥。">本机 Runner</button>
+        <p id="backend-note" aria-live="polite">普通容器，默认剥离 NET_RAW 与 NET_ADMIN。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rise" data-tone="dark">
+  <div class="stage">
+    <p class="line" id="rise-a">一台，</p>
+    <p class="line" id="rise-b">还是一整片，</p>
+    <p class="line" id="rise-c">都是同一个 Oryn。</p>
+  </div>
+</section>
+
 <section id="night" data-tone="dark">
   <div class="stage">
     <div class="night-clock" aria-hidden="true"><time id="clock">23:40</time></div>
@@ -140,7 +149,7 @@
   </div>
 </section>
 
-<section id="lives" data-tone="light">
+<section id="lives" data-tone="dark">
   <div class="stage">
     <div class="head">
       <h2>机器有三种寿命。</h2>
@@ -154,7 +163,7 @@
   </div>
 </section>
 
-<section id="vault" data-tone="light">
+<section id="vault" data-tone="dark">
   <div class="stage">
     <div class="head center">
       <h2>密钥不进 Agent 的机器。</h2>
@@ -197,6 +206,7 @@ https://raw.githubusercontent.com/Lynricsy/Oryn/main/docs/deploy-agent.md</pre>
     <p>页面中的线程、日志与数字均为演示数据。</p>
   </footer>
 </section>
+
 </main>
 <script type="module" src="/src/main.ts"></script>
 </body>
