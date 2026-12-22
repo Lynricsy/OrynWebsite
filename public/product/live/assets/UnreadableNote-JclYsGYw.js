@@ -1,0 +1,1 @@
+import{t as e}from"./vendor-i18n-PqrUO_e7.js";import{Kx as t}from"./index-D78sQ_YD.js";import{Y as n}from"./vendor-react-D6EagdMt.js";var r=n();function i({show:n}){let{t:i}=e();return n?(0,r.jsxs)(`span`,{className:`inline-flex items-center gap-1 text-err`,children:[(0,r.jsx)(t,{name:`alert`,size:14}),i(`secrets.unreadable`)]}):null}export{i as t};

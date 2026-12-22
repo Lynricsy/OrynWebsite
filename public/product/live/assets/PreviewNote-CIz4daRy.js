@@ -1,0 +1,1 @@
+import{Kx as e}from"./index-D78sQ_YD.js";import{Y as t}from"./vendor-react-D6EagdMt.js";var n=t();function r({children:t}){return(0,n.jsxs)(`p`,{className:`flex shrink-0 items-center gap-1.5 bg-warn/8 px-3 py-1.5 text-warn text-xs`,children:[(0,n.jsx)(e,{name:`info`,size:13,className:`shrink-0`}),t]})}export{r as t};

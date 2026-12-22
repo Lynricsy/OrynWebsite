@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Oryn 实时工作台 · 嵌入测试</title>
+<link rel="icon" href="data:,">
+<style>
+	body { margin: 0; display: grid; grid-template-columns: 1440px 1440px; gap: 20px; }
+	iframe { width: 1440px; height: 900px; border: 0; }
+</style>
+</head>
+<body>
+<!-- 只给 build-live.ts --verify 用：两个同源 iframe 并排，确认互不串主题、侧栏状态 -->
+<iframe name="workbench" title="工作台" src="/product/live/index.html?theme=light"></iframe>
+<iframe name="views" title="视图" src="/product/live/index.html?route=/t/T-0193a1b2-0000-7000-8000-00000000b004&amp;theme=dark&amp;sidebar=0&amp;reveal=%5Bdata-testid%3Dview-ui%5D"></iframe>
+</body>
+</html>

@@ -1,0 +1,1 @@
+import{RefsPage as e}from"./BranchesPage-Cww0Vb1d.js";import{Y as t}from"./vendor-react-D6EagdMt.js";var n=t();function r(){return(0,n.jsx)(e,{kind:`tag`})}export{r as TagsPage};

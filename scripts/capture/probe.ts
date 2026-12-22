@@ -2,8 +2,8 @@
 /**
  * 找截图目标用的探针：打开 mock 里的某个地址，存一张整页截图并列出页面上的 `data-testid`（数量与首个的位置）。
  *
- * 用法：`bun scripts/capture/probe.ts <路径> [--scheme dark] [--raw] [--wait 1500] [--click <选择器>]… [--out 名称]`
- * 截图写到 `scripts/capture/.cache/probe/<名称>.png`。建议先另起 mock 服务器并设 `ORYN_MOCK_BASE` 复用。
+ * 用法：`bun scripts/capture/probe.ts <路径> [--scheme dark] [--wait 1500] [--click <选择器>]… [--out 名称]`
+ * 截图写到 `node_modules/.cache/capture/probe/<名称>.png`。建议先另起 mock 服务器并设 `ORYN_MOCK_BASE` 复用。
  */
 import { mkdir } from "node:fs/promises";
 import { BASE, CACHE, newPage, type Scheme, settle, start, stop } from "./lib";
@@ -11,7 +11,7 @@ import { BASE, CACHE, newPage, type Scheme, settle, start, stop } from "./lib";
 const args = process.argv.slice(2);
 const path = args[0];
 if (!path?.startsWith("/")) {
-	console.error("用法：probe.ts </路径> [--scheme dark] [--raw] [--wait ms] [--click 选择器]… [--out 名称]");
+	console.error("用法：probe.ts </路径> [--scheme dark] [--wait ms] [--click 选择器]… [--out 名称]");
 	process.exit(2);
 }
 const opt = (n: string) => {
@@ -24,7 +24,7 @@ const name = opt("--out") ?? (path.replace(/[^a-z0-9]+/gi, "_").slice(0, 60) || 
 
 await start();
 try {
-	const { ctx, page } = await newPage({ scheme, raw: args.includes("--raw") });
+	const { ctx, page } = await newPage({ scheme });
 	await page.goto(BASE + path);
 	await settle(page, Number(opt("--wait") ?? 2_000));
 	for (const sel of clicks) {

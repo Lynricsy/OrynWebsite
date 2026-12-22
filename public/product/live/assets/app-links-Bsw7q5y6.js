@@ -1,0 +1,1 @@
+function e(e){return e.startsWith(`/`)&&!e.startsWith(`//`)&&e.length<=2048&&!/[\\\u0000-\u001f\u007f]/.test(e)?e:`/`}function t(t){return`oryn://go?path=${encodeURIComponent(e(t))}`}function n(e){let t=e.publicKey;return t&&typeof t==`object`?t:e}export{t as n,n as t};
