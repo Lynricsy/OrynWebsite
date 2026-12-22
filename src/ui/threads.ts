@@ -6,7 +6,8 @@ import { $, Spring, clamp, type Frame } from './dom';
 const TITLES = ['并发唤醒压测', '修 git 代理的 403', '验证 Android 推送', '升级 Go 1.27', '重写接口文档', '排查内存泄漏'];
 interface Unit { el: HTMLButtonElement; label: HTMLElement; open: boolean; awake: boolean; size: Spring; light: Spring; ice: Spring }
 
-export function mountThreads(onRipple: (x: number, z: number) => void) {
+/** onChange 在机器状态改变时调用，参数是那台机器在水面上的位置（还没画过时为 null） */
+export function mountThreads(onChange: (at: { x: number; z: number } | null) => void) {
   const host = $('#orbs');
   const add = $<HTMLButtonElement>('#orb-add');
   const units: Unit[] = TITLES.map((title, i) => {
@@ -24,8 +25,7 @@ export function mountThreads(onRipple: (x: number, z: number) => void) {
   let last: World | null = null;
 
   function splash(i: number): void {
-    const o = last?.orbs[i];
-    if (o) onRipple(o.x, o.z);
+    onChange(last?.orbs[i] ?? null);
   }
   function paint(u: Unit): void {
     u.el.hidden = !u.open;

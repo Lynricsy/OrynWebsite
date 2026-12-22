@@ -26,7 +26,10 @@ const nav = $('#nav');
 
 mountBoard(); mountSync(); mountIndex(); mountCopy();
 const live = mountLive(), desk = mountDesk(), run = mountRun(), night = mountNight(), gate = mountGate();
-const threads = mountThreads((x, z) => renderer?.addRipple(x, z, clock(), 1.4));
+const threads = mountThreads(at => {
+  dirty = true;                                                // 时钟冻结时画面可能已停笔，叫醒它
+  if (at && !shot && !still.matches) renderer?.addRipple(at.x, at.z, clock(), 1.4);
+});
 const lifeTags = [...document.querySelectorAll<HTMLElement>('#lives-tags article')];
 
 let renderer: Renderer | null = null;
@@ -166,6 +169,7 @@ addEventListener('pointermove', e => {
 }, { passive: true });
 addEventListener('pointerdown', e => { if (!(e.target as Element).closest('a,button,input,label')) drop(e, 1.5); }, { passive: true });
 
+$('#sky').addEventListener('webglcontextrestored', () => { dirty = true; });
 new ResizeObserver(layout).observe($('#main'));
 addEventListener('resize', layout);
 still.addEventListener('change', () => { dirty = true; });
