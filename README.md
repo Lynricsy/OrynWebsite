@@ -1,58 +1,49 @@
-# Oryn 官网 · 蚀原 Eclipse Flat
+# Oryn 官网
 
-[Oryn](https://github.com/Lynricsy/Oryn)（自托管 Coding Agent 工作台）的官网，线上地址 [oryn.best](https://oryn.best)。整站是一条连续的 WebGL 滚动镜头：从日食下的盐原出发，穿过碑缝进入工作台光室，再沉入镜面、盐晶层、盐暴和夜湖，升空绕地球一圈后回到黎明的盐原。18 个功能章节依次出现，每章都有真实的 Oryn 产品界面。
+[Oryn](https://github.com/Lynricsy/Oryn)（自托管的 Coding Agent 工作台）的官网，线上地址 [oryn.best](https://oryn.best)，文档站是 [docs.oryn.best](https://docs.oryn.best)。
 
-文档站：[docs.oryn.best](https://docs.oryn.best)
+整站只有一个世界：一片镜面盐湖、几颗玻璃球、一块黑碑、一轮太阳。首屏的全食就是品牌标，随后球是机器、碑是窗口，天色从夜走到白天，再回到下一次全食。每一章都能亲手操作。
 
 ## 开发
 
 ```bash
 bun install
-bun run dev        # Vite 开发服务器（左下角有章节跳转调试条）
-bun run check      # tsc --noEmit
-bun run build      # 类型检查 + 生产构建到 dist/
-bun run preview    # 预览生产构建（没有调试条）
+bun run dev        # http://127.0.0.1:5173
+bun run check      # 类型检查
+bun run build      # 类型检查 + 构建到 dist/
+bun run preview    # 预览构建结果
 ```
+
+没有运行时依赖。加 `?shot` 可以固定渲染分辨率并冻结时钟，用于截图。
 
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
-| `src/engine/` | 引擎：滚动（Lenis + ScrollTrigger）、Director（章节挂载与转场合成）、后期、CSS3D 展示物、文字时间轴、静态降级 |
-| `src/scenes/<id>/` | 每个章节或转场一个目录：WebGL 场景、DOM 文案（`*.html`）、样式 |
-| `src/timeline/g1…g5.ts` | 五个环境组的章节顺序；`src/chapters.ts` 只负责拼接 |
-| `src/styles/base.css` | 全局变量、图层，以及 Oryn 控件语法（`.ui-glass` / `.ui-btn` / `.ui-light`：毛玻璃、超椭圆圆角、悬浮投影） |
-| `public/product/` | Oryn web mock 模式下截取的产品界面（`scripts/capture/` 生成，`manifest.json` 记录来源） |
-| `public/env/` | 各环境组的贴图与静态降级海报 |
-| `docs/design/` | 分镜（`storyboard.md`）与产品界面展示规则（`displays.md`） |
-| `docs/feature-map.md` | 18 章功能地图，文案依据 |
-| `ENGINE.md` | 引擎契约：章节 / 转场 / 展示物 API、截图自查约定 |
+| `index.html` | 全部正文，按章节排列 |
+| `src/story.ts` | 分镜：每章在滚动进度上钉下的世界状态，其余由插值得到 |
+| `src/world/` | 世界的状态与插值、WebGL2 渲染器、着色器 |
+| `src/ui/` | 各章的交互；`index-data.ts` 是「全部功能」索引 |
+| `src/main.ts` | 主循环：滚动进度、画布与 DOM 对齐、省电策略 |
+| `src/styles/site.css` | 全站样式 |
+| `public/product/` | 产品截图与可交互的演示工作台 |
 
-## URL 参数
+## 改动须知
 
-| 参数 | 作用 |
-|---|---|
-| `?ch=<id>&cp=<0..1>` | 直接定位到某章节或转场的局部进度（确定性渲染，用于截图） |
-| `?p=<0..1>` | 定位到全站进度 |
-| `?t=<秒>` | 冻结首屏开场动画的某一刻 |
-| `?static` | 强制静态降级（无 WebGL2 或 `prefers-reduced-motion` 时自动启用） |
-| `?motion` | 忽略 `prefers-reduced-motion` |
-| `?notext` | 隐藏文字层，只看画面 |
-| `?debug` | 在生产构建里显示章节跳转条 |
+- **构图写屏幕坐标**：`story.ts` 里的位置以屏高为单位，横屏和竖屏各写一组。改完两种都要看。
+- **对齐窗口用 `bindSlab`**：它每帧读取元素位置，让碑与 DOM 窗口重合，不要手写坐标。
+- **不接管滚动**：滚轮和触屏都走浏览器原生滚动。
+- **改了文案要重做字体子集**：运行 `uv run scripts/fonts.py`。漏掉的字会退回系统字体。
+- **降级**：没有 WebGL2 时用 `public/sky.webp` 作背景；系统开启「减少动态效果」时水面静止，动画直接到位。
 
-## 交互
-
-- 页头「功能 / 安全模型 / 快速开始」、首屏按钮、碑林罗盘的 18 个标签：平滑滑到对应章节；静态版走 `#ch-<id>` 锚点。
-- `⌘K` / `Ctrl K`：任何位置唤起收件箱章的章节面板，可筛选、方向键选择、回车跳转；静态版同样可用。
-- 结尾「复制」：复制快速开始的全部命令；非 HTTPS 下退回 `execCommand`，再失败则选中原文提示手动复制。
-
-## 更新产品截图
+## 更新演示工作台与截图
 
 ```bash
-bun scripts/capture/capture.ts [--only a,b] [--scheme light|dark|both]
+bun scripts/capture/build-live.ts --verify   # 用 Oryn 源码重建 public/product/live/
+bun scripts/capture/capture.ts [--only a,b]  # 重拍截图
 ```
 
-需要本机的 Oryn 仓库（`../Oryn`）能以 mock 模式（`VITE_MOCK=1`）启动 web。截图里的耗时、成本等数字是演示数据。
+Oryn 源码位置取环境变量 `ORYN_DIR`，缺省依次找 `../linked/oryn`、`../Oryn`。重建需要 `uvx`。演示里没有带上 Office、PDF、3D 等文件预览和公式、Mermaid。换了截图路由时，同步修改 `src/ui/live.ts` 里的 `VIEWS`。界面里的线程、耗时和成本都是演示数据。
 
 ## 部署
 
@@ -65,4 +56,4 @@ docker build -t oryn-site:test .
 docker run --rm -p 127.0.0.1:8080:8080 oryn-site:test   # http://127.0.0.1:8080/，健康检查 /healthz
 ```
 
-缓存策略：`/assets/*`（带内容哈希）永久缓存；`/env/*`、`/product/*` 缓存一天；入口页每次复核。
+缓存策略：带内容哈希的 `/assets/*` 与 `/product/live/assets/*` 永久缓存；字体与截图缓存一天；入口页每次复核。
