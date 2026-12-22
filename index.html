@@ -1,31 +1,203 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Oryn — 自托管的 Coding Agent 工作台</title>
-    <meta name="description" content="把 Agent 的一切，收进一个工作台。每个线程一台独立机器；工具卡转录、远程桌面接管、全局助手与 Space、Artifacts、Boxes，自托管部署。" />
-    <meta name="theme-color" content="#11161A" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2311161A' d='M20.1 4.52A12 12 0 1 0 20.1 27.48Z'/%3E%3Cpath fill='%2311161A' d='M24.5 4H25.9A1.1 1.1 0 0 1 27 5.1V26.9A1.1 1.1 0 0 1 25.9 28H24.5A1.1 1.1 0 0 1 23.4 26.9V5.1A1.1 1.1 0 0 1 24.5 4Z'/%3E%3C/svg%3E" />
-  </head>
-  <body>
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div id="vitrines"></div>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Oryn｜自托管的 Coding Agent 工作台</title>
+<meta name="description" content="一个线程，一台专属机器。Agent 在隔离环境里改代码、跑测试、开 PR，你从浏览器、手机或终端随时接手。自托管，AGPL-3.0 开源。" />
+<meta name="theme-color" content="#0a1216" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://oryn.best/" />
+<meta property="og:title" content="Oryn｜自托管的 Coding Agent 工作台" />
+<meta property="og:description" content="一个线程，一台专属机器。把活交给 Agent，随时从任何一块屏幕接手。" />
+<meta property="og:image" content="https://oryn.best/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://oryn.best/" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="/fonts/sans-sc.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/src/styles/site.css" />
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<canvas id="sky" aria-hidden="true"></canvas>
 
-    <header class="site-nav" id="site-nav">
-      <a class="brand" href="#ch-hero" data-goto="hero:0" aria-label="Oryn 首页">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M20.1 4.52A12 12 0 1 0 20.1 27.48Z"/><path fill="currentColor" d="M24.5 4H25.9A1.1 1.1 0 0 1 27 5.1V26.9A1.1 1.1 0 0 1 25.9 28H24.5A1.1 1.1 0 0 1 23.4 26.9V5.1A1.1 1.1 0 0 1 24.5 4Z"/></svg>
-        <span>Oryn</span>
-      </a>
-      <nav aria-label="主导航">
-        <a href="#ch-overview" data-goto="overview:0.62">功能</a><a href="#ch-security" data-goto="security:0.3">安全模型</a><a href="#ch-finale" data-goto="finale:0.5">快速开始</a><a class="docs" href="https://docs.oryn.best" rel="noopener">文档 ↗</a>
-        <a class="gh" href="https://github.com/Lynricsy/Oryn" rel="noopener">GitHub ↗</a>
-      </nav>
-    </header>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Oryn 首页">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.1 4.52A12 12 0 1 0 20.1 27.48Z"/><path d="M24.5 4H25.9A1.1 1.1 0 0 1 27 5.1V26.9A1.1 1.1 0 0 1 25.9 28H24.5A1.1 1.1 0 0 1 23.4 26.9V5.1A1.1 1.1 0 0 1 24.5 4Z"/></svg>
+    <span>Oryn</span>
+  </a>
+  <nav aria-label="主导航">
+    <a href="#workbench">工作台</a>
+    <a href="#night">Bots</a>
+    <a href="#vault">安全</a>
+    <a href="#everything">全部功能</a>
+    <a href="https://docs.oryn.best">文档</a>
+    <a href="https://github.com/Lynricsy/Oryn">GitHub</a>
+  </nav>
+  <a class="btn small" href="#deploy">部署</a>
+</header>
 
-    <main id="chapters"></main>
-    <div id="story" aria-hidden="true"></div>
+<main id="main">
 
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<section id="top" class="hero" data-tone="dark">
+  <div class="stage">
+    <div class="hero-copy">
+      <h1>一个线程，<br />一台专属机器。</h1>
+      <p class="lead">Oryn 是自托管的 Coding Agent 工作台。Agent 在自己的机器里改代码、跑测试、开 PR，你从浏览器、手机或终端随时接手。</p>
+      <div class="actions">
+        <button class="btn" type="button" data-copy="#prompt"><span>复制部署指令，交给 Agent</span></button>
+        <a class="btn ghost" href="#workbench">先试试工作台</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="threads" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2><span>开几条线程，</span><span>就有几台机器。</span></h2>
+      <p>每条新线程默认有自己的 orb：独立的文件、进程和桌面。闲下来自动冻结，打开线程就醒。</p>
+    </div>
+    <div class="orbs" id="orbs" role="group" aria-label="演示：点一台机器让它冻结或醒来"></div>
+    <div class="orb-bar">
+      <button class="btn ghost" type="button" id="orb-add">再开一条线程</button>
+      <div class="backends" role="radiogroup" aria-label="执行后端">
+        <button type="button" role="radio" aria-checked="true" data-note="普通容器，默认剥离 NET_RAW 与 NET_ADMIN。">Docker</button>
+        <button type="button" role="radio" aria-checked="false" data-note="非特权 UID 映射，容器里还能再跑 Docker，不需要 --privileged。">Sysbox</button>
+        <button type="button" role="radio" aria-checked="false" data-note="microVM，每台机器都有自己的 Linux 内核。">Firecracker</button>
+        <button type="button" role="radio" aria-checked="false" data-note="你自己电脑上的普通进程，直接用本地目录和硬件，配置不含密钥。">本机 Runner</button>
+        <p id="backend-note" aria-live="polite">普通容器，默认剥离 NET_RAW 与 NET_ADMIN。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workbench" data-tone="dark">
+  <div class="stage">
+    <div class="head center">
+      <h2><span>左边是线程，</span><span>中间是对话，</span><span>右边是那台机器。</span></h2>
+    </div>
+    <div class="tabs" id="live-tabs" role="radiogroup" aria-label="选一个界面"></div>
+    <div class="window" id="live">
+      <img loading="lazy" src="/product/workbench-dark.webp" width="1440" height="900" alt="Oryn 工作台：左侧是按项目分组的线程，中间是正在运行的并发唤醒测试，右侧是这台机器的 CPU、内存、上下文与待办。" />
+      <button class="btn enter" type="button" id="live-open"><span>打开真的工作台</span></button>
+    </div>
+    <p class="caption" id="live-note">点开后是用演示数据运行的完整界面，不需要注册。</p>
+  </div>
+</section>
+
+<section id="steps" data-tone="dark">
+  <div class="stage split">
+    <div class="head">
+      <h2><span>每一步，</span><span>都写着它想干什么。</span></h2>
+      <p>工具卡收起时是一句意图。展开后，正在执行的那一行会亮起来，出错的行标红，变量的终值写在旁边。</p>
+      <p>看不懂的地方直接划选，问它「这是什么意思」，不打断主对话。</p>
+    </div>
+    <div class="run" id="run"></div>
+  </div>
+</section>
+
+<section id="takeover" data-tone="dark">
+  <div class="stage split wide">
+    <div class="head">
+      <h2><span>卡在验证码？</span><span>你来接一下。</span></h2>
+      <p>每台机器都有一块真实的桌面。Agent 遇到只有真人能过的一步，会停下来叫你。接管、输入、交还，它接着往下做。</p>
+      <div class="phone-note" id="tk-phone"><b>你的手机</b><span>验证码 <output id="tk-code">418 206</output></span></div>
+    </div>
+    <div class="desk" id="desk"></div>
+  </div>
+</section>
+
+<section id="night" data-tone="dark">
+  <div class="stage">
+    <div class="night-clock" aria-hidden="true"><time id="clock">23:40</time></div>
+    <div class="head">
+      <h2><span>你去睡，</span><span>Bot 守着。</span></h2>
+      <p>工作线程做具体的活，Bot 负责一直跟进：派线程、盯 CI、在群聊里交接。没有值得说的事，它不会吵醒你。</p>
+    </div>
+    <ol class="log" id="log"></ol>
+  </div>
+</section>
+
+<section id="made" data-tone="light">
+  <div class="stage">
+    <div class="head">
+      <h2>交回来的是成品。</h2>
+      <p>让 Agent 为同一屏出几版设计，挑一版，后面的页面跟着它走。网页、文档、幻灯片和 Office 文件都留着每一版。</p>
+    </div>
+    <div class="board" id="board"></div>
+  </div>
+</section>
+
+<section id="devices" data-tone="light">
+  <div class="stage">
+    <div class="head">
+      <h2><span>换一块屏幕，</span><span>还是同一条线程。</span></h2>
+      <p>在终端里说一句，手机和浏览器同时看到。离开电脑，活不停。</p>
+    </div>
+    <div class="sync" id="sync"></div>
+    <p class="platforms">浏览器与 PWA、Windows、macOS、Linux、Android、<a href="https://testflight.apple.com/join/8QRYdUua">iOS 测试版</a>、命令行，以及让 Agent 借用本机 Chrome 的扩展。</p>
+  </div>
+</section>
+
+<section id="lives" data-tone="light">
+  <div class="stage">
+    <div class="head">
+      <h2>机器有三种寿命。</h2>
+      <p>跑一次就扔的、跟着任务走的、一直在线的。选对一种，就不用再惦记清理。</p>
+    </div>
+    <div class="life-tags" id="lives-tags">
+      <article data-orb="0"><h3>沙箱</h3><p>不可信的代码在这里跑。没有任何凭据，可以完全断网，用完即焚。</p><code>空闲 30 分钟自动销毁</code></article>
+      <article data-orb="1"><h3>orb</h3><p>线程的专属机器。空闲冻结，打开就醒，跟着线程一起归档。</p><code>和线程同寿</code></article>
+      <article data-orb="2"><h3>box</h3><p>应用上线的地方。有自己的地址、密钥和数据，掉线后自动拉起。</p><code>oryn boxes deploy</code></article>
+    </div>
+  </div>
+</section>
+
+<section id="vault" data-tone="light">
+  <div class="stage">
+    <div class="head center">
+      <h2>密钥不进 Agent 的机器。</h2>
+      <p>机器里只有占位符。请求经过控制面时才换成真值，响应里的回显再换回去。</p>
+    </div>
+    <div class="gate" id="gate"></div>
+  </div>
+</section>
+
+<section id="everything" class="plain" data-tone="dark">
+  <div class="head">
+    <h2><span>还有这些，</span><span>也都做好了。</span></h2>
+    <label class="search"><span class="sr">搜索功能</span><input id="q" type="search" placeholder="搜一个功能，比如 定时、支付、GitHub" autocomplete="off" /><kbd id="q-key">Ctrl K</kbd></label>
+  </div>
+  <div class="index" id="index"></div>
+  <p class="index-empty" id="index-empty" hidden>没有找到。去<a href="https://docs.oryn.best">文档站</a>搜搜看。</p>
+</section>
+
+<section id="deploy" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2>把部署也交给 Agent。</h2>
+      <p>在服务器上打开你惯用的 Coding Agent，粘贴下面两行。它会检查环境、安装、逐步验证，你只需要亲手注册一次管理员。</p>
+    </div>
+    <div class="prompt">
+      <pre id="prompt">请阅读下面的部署手册，按步骤在这台服务器上部署 Oryn，并验证服务：
+https://raw.githubusercontent.com/Lynricsy/Oryn/main/docs/deploy-agent.md</pre>
+      <button class="btn" type="button" data-copy="#prompt"><span>复制部署指令</span></button>
+    </div>
+    <ul class="needs">
+      <li>一台 Linux 服务器，x86-64 或 ARM64</li>
+      <li>Docker，数据盘留出 40 GB</li>
+      <li>没有域名也行，可以先在本机试用</li>
+    </ul>
+    <p class="ways">想自己动手：<a href="https://github.com/Lynricsy/Oryn#快速开始">从源码快速开始</a><a href="https://github.com/Lynricsy/Oryn/blob/main/docs/deploy.md">生产部署手册</a></p>
+  </div>
+  <footer>
+    <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.1 4.52A12 12 0 1 0 20.1 27.48Z"/><path d="M24.5 4H25.9A1.1 1.1 0 0 1 27 5.1V26.9A1.1 1.1 0 0 1 25.9 28H24.5A1.1 1.1 0 0 1 23.4 26.9V5.1A1.1 1.1 0 0 1 24.5 4Z"/></svg><span>Oryn</span></span>
+    <nav aria-label="页脚"><a href="https://docs.oryn.best">文档</a><a href="https://github.com/Lynricsy/Oryn">GitHub</a><a href="https://github.com/Lynricsy/Oryn/releases">版本发布</a><a href="https://github.com/Lynricsy/Oryn/blob/main/LICENSE">AGPL-3.0</a></nav>
+    <p>页面中的线程、日志与数字均为演示数据。</p>
+  </footer>
+</section>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
 </html>
