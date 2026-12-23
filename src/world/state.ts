@@ -55,7 +55,6 @@ export interface World {
   stars: number;
   spin: number;
   clouds: number;
-  salt: number;
   ripple: number;
   exposure: number;
   mood: Mood;
@@ -93,27 +92,6 @@ export const EDGE: Mood = {
   horizon: [0.075, 0.105, 0.112],
   band: [0.22, 0.17, 0.12],
 };
-/** 正午盐原：高调、干净 */
-export const NOON: Mood = {
-  zenith: [0.13, 0.3, 0.44],
-  mid: [0.42, 0.58, 0.67],
-  horizon: [0.86, 0.9, 0.9],
-  band: [0.08, 0.07, 0.05],
-};
-/** 晨雾：几乎没有天色，只有一层奶白 */
-export const MIST: Mood = {
-  zenith: [0.34, 0.46, 0.54],
-  mid: [0.56, 0.66, 0.7],
-  horizon: [0.92, 0.86, 0.76],
-  band: [0.3, 0.17, 0.07],
-};
-/** 落日入水：蓝调时刻里一线烧红 */
-export const DUSK: Mood = {
-  zenith: [0.006, 0.015, 0.027],
-  mid: [0.016, 0.028, 0.044],
-  horizon: [0.085, 0.056, 0.052],
-  band: [0.50, 0.17, 0.045],
-};
 
 export const orb = (o: Partial<Orb> = {}): Orb => ({ x: 0, y: 0.6, z: -8, r: 0, glass: 1, awake: 1, frost: 0, tint: 0, ...o });
 
@@ -131,7 +109,6 @@ export const world = (w: Partial<World> = {}): World => ({
   stars: 0,
   spin: 0,
   clouds: 0,
-  salt: 0,
   ripple: 1,
   exposure: 1,
   mood: NIGHT,

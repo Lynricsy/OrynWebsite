@@ -1,4 +1,4 @@
-#steps { height: 400svh; }
+#steps { height: 330svh; }
 /* 横向拖动归场景（环顾），竖向仍是滚动 */
 #steps .stage { grid-template-columns: minmax(0, 1fr) min(500px, 44vw); align-items: start; align-content: start; overflow: clip; touch-action: pan-y; }
 #steps .head p { max-width: 25em; }

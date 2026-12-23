@@ -77,9 +77,8 @@ ul, ol { padding: 0; list-style: none; }
 .no-gl .orbs { position: static; display: flex; flex-wrap: wrap; gap: 12px; margin-block: 48px; overflow: visible; }
 .no-gl .orb { position: static; padding: 14px 20px; border-radius: 12px; background: rgb(233 240 242 / .1); }
 .no-gl .orb-tag { position: static; translate: none; text-align: left; }
-.no-gl #threads, .no-gl #lives { height: auto; }
-.no-gl :is(#threads, #lives) .stage { position: relative; height: auto; min-height: 0; padding-bottom: 96px; }
-@media (min-width: 821px) { .no-gl .life-tags { position: static; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 64px; } .no-gl .life-tags article { position: static; translate: none; } }
+.no-gl #threads { height: auto; }
+.no-gl #threads .stage { position: relative; height: auto; min-height: 0; padding-bottom: 96px; }
 .no-gl section[data-tone="light"] { background: linear-gradient(#c8d6db, #e6ebea); }
 
 html.can-grab { cursor: grab; }
@@ -152,14 +151,14 @@ h2 span { display: inline-block; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 88px); align-items: center; }
 .split.wide { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 
-.hero { height: 480svh; }
-#rise { height: 460svh; }
+.hero { height: 430svh; }
+#rise { height: 250svh; }
 /* 穿过碑缝后先留一段空殿堂，锚点跳转则直接到窗口 */
 #workbench { padding-top: 120svh; scroll-margin-top: -120svh; }
-#vault { height: 330svh; scroll-margin-top: -170svh; }
+#vault { height: 250svh; scroll-margin-top: -111svh; }
 .line { position: absolute; left: var(--gut); top: 20svh; font-size: clamp(38px, 6vw, 104px); line-height: 1.2; opacity: 0; transform-origin: 0 50%; pointer-events: none; }
 #fly-line { left: 0; right: 0; top: 42svh; text-align: center; transform-origin: 50% 50%; text-shadow: 0 0 40px rgb(5 10 13 / .9), 0 0 12px rgb(5 10 13 / .7); }
-.hero .stage, #threads .stage, #steps .stage, #rise .stage, #night .stage, #lives .stage, #vault .stage { position: sticky; top: 0; height: 100svh; }
+.hero .stage, #threads .stage, #steps .stage, #rise .stage, #night .stage, #vault .stage { position: sticky; top: 0; height: 100svh; }
 .hero .stage { justify-content: center; }
 .hero-copy::before, #deploy .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(8 15 19 / .66), rgb(8 15 19 / .4) 32%, transparent 56%); }
 .hero-copy::before { inset: -100vh -60vw -100vh calc(-1 * var(--gut)); }
@@ -171,7 +170,7 @@ h2 span { display: inline-block; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
 
 /* ---------- 线程 ---------- */
-#threads { height: 200svh; }
+#threads { height: 180svh; }
 .orbs { position: absolute; inset: 0; overflow: clip; }
 .orb { position: absolute; left: 0; top: 0; border: 0; padding: 0; background: none; border-radius: 50%; }
 .orb:focus-visible { border-radius: 50%; }
@@ -200,7 +199,7 @@ h2 span { display: inline-block; }
 .wake { position: absolute; left: var(--gut); bottom: 7svh; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; opacity: 0; }
 
 /* ---------- 一夜 ---------- */
-#night { height: 420svh; }
+#night { height: 330svh; }
 #night .stage { display: grid; grid-template: auto auto / minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(28px, 6vw, 110px); row-gap: 28px; align-content: center; }
 .night-clock { grid-column: 1; font: 300 clamp(76px, 13.5vw, 230px)/1 var(--display); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.035em; }
 #night .head { grid-column: 1; grid-row: 2; }
@@ -220,20 +219,6 @@ h2 span { display: inline-block; }
 .log [data-kind="ask"] { margin-left: -18px; padding: 16px 18px 18px; border-radius: var(--r-l); }
 .ask { display: flex; gap: 8px; margin-top: 12px; }
 .log .answered { margin-top: 10px; color: var(--glow); }
-
-/* ---------- 三种寿命 ---------- */
-#lives { height: 190svh; }
-#lives .head p { color: #e6dfd9; text-shadow: 0 0 18px rgb(8 15 19 / .7); }
-#lives .stage::after { content: ""; position: absolute; inset: 62% 0 0; background: linear-gradient(transparent, rgb(8 15 19 / .72) 40%); }
-.life-tags { position: relative; z-index: 1; }
-@media (min-width: 821px) { .life-tags { position: absolute; inset: 0; } }
-.life-tags article { position: absolute; top: 71%; left: calc(50% + var(--x, 0px)); translate: -50% 0; width: min(25vw, 300px); }
-.life-tags h3 { font: 500 32px/1.2 var(--display); }
-.life-tags p { margin: 6px 0 12px; font-size: 15px; line-height: 1.7; color: #c3d0d4; text-shadow: 0 0 14px rgb(8 15 19 / .8); }
-.life-tags code { display: block; font: 500 13px/1.7 var(--mono); color: var(--ink-d); }
-.life-tags [role=status] { margin: 0; font-size: 14px; color: var(--glow); }
-.life-tags code:has(+ [role=status]:not(:empty)) { display: none; }
-.life-tags .btn { margin-top: 12px; }
 
 /* ---------- 凭据 ---------- */
 #vault .stage { gap: 48px; justify-content: center; }
@@ -303,15 +288,6 @@ footer p { margin-left: auto; color: var(--mute-d); }
   .log { align-self: stretch; gap: 12px; }
   .log li { grid-template-columns: 3.6em 1fr; font-size: 15px; }
   .log p { line-height: 1.5; }
-  #lives .stage { justify-content: space-between; gap: 24px; }
-  .life-tags { display: grid; gap: 8px; }
-  .life-tags article { position: static; translate: none; width: auto; }
-  .life-tags h3 { font-size: 22px; }
-  .life-tags p { margin: 2px 0; font-size: 14px; line-height: 1.5; }
-  .life-tags article { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; align-items: center; }
-  .life-tags article > * { grid-column: 1; }
-  .life-tags .btn { grid-column: 2; grid-row: 1 / 4; min-width: 8.6em; min-height: 44px; margin: 0; }
-  .life-tags code { font-size: 13px; }
   .gate { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .pillar { height: 60px; width: auto !important; }
   .side h3 { margin: 0; }
@@ -327,15 +303,10 @@ footer p { margin-left: auto; color: var(--mute-d); }
   .prompt .btn { width: 100%; }
   footer p { margin-left: 0; }
 }
-@media (max-width: 820px) and (max-height: 720px) {
-  #lives .head p, .life-tags code { display: none; }
-  #lives .stage { padding-bottom: 24px; }
-}
 @media (max-height: 720px) and (min-width: 821px) {
   .stage { padding-block: 84px 36px; }
   .log { gap: 10px; }
   .night-clock { font-size: 110px; }
-  .life-tags article { top: 66%; }
 }
 @media (max-height: 820px) and (min-width: 821px) {
   #vault .stage { gap: 24px; padding-block: 88px 28px; }

@@ -1,0 +1,4 @@
+#preview { height: 270svh; }
+#preview .stage { position: sticky; top: 0; height: 100svh; }
+.no-gl #preview { height: auto; }
+.no-gl #preview .stage { position: relative; height: auto; }

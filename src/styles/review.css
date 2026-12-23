@@ -1,0 +1,4 @@
+#review { height: 270svh; }
+#review .stage { position: sticky; top: 0; height: 100svh; }
+.no-gl #review { height: auto; }
+.no-gl #review .stage { position: relative; height: auto; }

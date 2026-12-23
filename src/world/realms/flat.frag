@@ -4,7 +4,7 @@
 
 uniform vec4 uSun;         // xyz 方向，w 角半径（弧度）
 uniform vec3 uGlare;       // xy 光点相对太阳圆心的偏移（角半径单位），z 强度
-uniform vec4 uAir;         // x 日冕 y 星空 z 盐面漫射 w 曝光
+uniform vec3 uAir;         // x 日冕 y 星空 z 曝光
 uniform vec3 uZenith;
 uniform vec3 uMid;
 uniform vec3 uHorizon;
@@ -248,7 +248,7 @@ vec3 shadeOrb(int i, vec3 ro, vec3 rd, float t) {
   float maria = fbm3(n * 2.3 + 5.);
   float crater = fbm3(n * 9.);
   vec3 moon = grade(.3) * .42 * (.35 + .9 * smoothstep(.35, .7, maria)) * (.75 + .5 * crater) * c;
-  moon = mix(moon + refl * f * .10, vec3(.006, .007, .008) + refl * (f * .95 + .012), min(uAir.z * 1.6, 1.));
+  moon += refl * f * .10;
   if (m.x < .004) return moon;
   float edge = 1.;
   vec3 round_ = n;
@@ -261,13 +261,13 @@ vec3 shadeOrb(int i, vec3 ro, vec3 rd, float t) {
     refl = airLite(reflect(rd, n));
   }
   vec3 tint = warm(m.w);
-  float day = min(uAir.z, 1.), px = 1.2 * t / (uRes.y * uLens.z * s.w);
+  float px = 1.2 * t / (uRes.y * uLens.z * s.w);
   vec3 rr = refract(rd, n, 1. / 1.38);
   vec3 p2 = n - rr * 2. * dot(n, rr), r2 = reflect(rr, -p2);
   vec3 thru = refract(rr, -p2, 1.38);
   if (dot(thru, thru) < .5) thru = r2;
   // 透过球看到的是上下颠倒的天地
-  vec3 env = airLite(thru) * mix(.55, .9, day);
+  vec3 env = airLite(thru) * .55;
   float blink = .86 + .14 * sin(uTime * 2.2 + float(i) * 1.9 + s.x);
   vec3 lamp = tint * m.y * blink;
   vec3 g = env * (.30 + .60 * c) + lamp * (cursor(n, rr, px) + .10 * cursor(p2, r2, px * 3. + .05));
@@ -284,7 +284,7 @@ vec3 shadeOrb(int i, vec3 ro, vec3 rd, float t) {
     float grain = .72 + .56 * fbm3(n * 30.);
     vec3 fr = (grade(max(n.y, 0.) * .5) * .55 + airLite(n) * .22 + .02) * grain + tint * m.y * .1;
     fr += refl * pow(1. - c, 3.) * .4;
-    glass = mix(glass, fr * mix(1., .74, min(uAir.z, 1.)), w * .93);
+    glass = mix(glass, fr, w * .93);
   }
   return mix(moon, glass, m.x);
 }
@@ -337,10 +337,6 @@ vec3 halos(vec3 ro, vec3 rd, float tmax) {
   return col;
 }
 
-vec3 veil(vec3 c, float t, vec3 rd) {
-  return mix(c, grade(.02) + uBand * .4, (1. - exp(-t * .0017)) * min(uAir.z, 1.));
-}
-
 vec3 objects(vec3 ro, vec3 rd, vec3 bg, float footprint, out float tHit) {
   // 由远及近叠：球用覆盖率抗锯齿，碑靠 FXAA
   tHit = FAR;
@@ -363,13 +359,13 @@ vec3 objects(vec3 ro, vec3 rd, vec3 bg, float footprint, out float tHit) {
     if (cov <= 0.) continue;
     if (cov < 1.) col = min(col, vec3(1.8));   // 抗锯齿在色调映射之前混合，先压住背景高光，否则边缘发毛
     float t = b - sqrt(max(s.w * s.w - d * d, 0.));
-    if (!slabDone && tb > t) { col = mix(col, veil(shadeSlab(ro, rd, tb), tb, rd), uSlabP.x); tHit = min(tHit, tb); slabDone = true; }
+    if (!slabDone && tb > t) { col = mix(col, shadeSlab(ro, rd, tb), uSlabP.x); tHit = min(tHit, tb); slabDone = true; }
     vec3 rd2 = d > s.w * .9995 ? normalize(s.xyz + (ro + rd * b - s.xyz) * (s.w * .999 / d) - ro) : rd;
     float t2 = sph(ro, rd2, s).x;
-    col = mix(col, veil(shadeOrb(i, ro, rd2, t2 < FAR ? t2 : t), t, rd), cov);
+    col = mix(col, shadeOrb(i, ro, rd2, t2 < FAR ? t2 : t), cov);
     tHit = min(tHit, t);
   }
-  if (!slabDone) { col = mix(col, veil(shadeSlab(ro, rd, tb), tb, rd), uSlabP.x); tHit = min(tHit, tb); }
+  if (!slabDone) { col = mix(col, shadeSlab(ro, rd, tb), uSlabP.x); tHit = min(tHit, tb); }
   return col;
 }
 
@@ -398,50 +394,6 @@ vec3 rippleN(vec2 p, float t) {
   return normalize(vec3(-g.x * fade, 1., -g.y * fade));
 }
 
-float shadow(vec3 p) {
-  // 面光源的解析软影：太阳有角半径，离物越远影子越虚
-  vec3 l = uSun.xyz;
-  float s = 1.;
-  for (int i = 0; i < ORBS; i++) {
-    if (i >= uOrbN) break;
-    vec3 o = uOrb[i].xyz - p;
-    float b = dot(o, l);
-    if (b < 0.) continue;
-    float d = sqrt(max(dot(o, o) - b * b, 0.));
-    float w = b * .022 + .02;
-    s *= mix(smoothstep(-w, w, d - uOrb[i].w), 1., .25 * uOrbP[i].x);
-  }
-  if (uSlabP.x > .01 && abs(l.z) > .001) {
-    float t = (uSlabC.z - p.z) / l.z;
-    if (t > 0.) {
-      vec2 d = abs((p + l * t).xy - uSlabC.xy) - uSlabH.xy;
-      float w = t * .018 + .015;
-      s *= 1. - (1. - smoothstep(-w, w, d.x)) * (1. - smoothstep(-w, w, d.y)) * uSlabP.x;
-    }
-  }
-  return s;
-}
-
-vec3 salt(vec2 p, float t, out float ridge) {
-  // 盐壳多边形：第二近减最近 = 到边界的距离
-  vec2 w = p + .22 * vec2(vn(p * 1.9), vn(p * 1.9 + 40.));
-  vec2 g = floor(w), f = fract(w);
-  float a = 8., b = 8.;
-  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
-    vec2 o = vec2(x, y);
-    vec2 r = o + .14 + .72 * h22(g + o) - f;
-    float d = dot(r, r);
-    if (d < a) { b = a; a = d; } else if (d < b) b = d;
-  }
-  float e = sqrt(b) - sqrt(a);
-  float px = t * 1.3 / (uRes.y * uLens.z) * max(t / max(uCam.y, .2), 1.);
-  float fade = 1. - smoothstep(.10, .55, px);
-  float wd = .05 + .05 * vn(p * 3.1);
-  ridge = (1. - smoothstep(0., wd + px, e)) * fade;
-  float crust = mix(.5, fbm(p * 7.), fade);
-  return vec3(.80, .815, .815) * (.90 + .16 * crust) + ridge * .13;
-}
-
 vec3 shade(vec3 ro, vec3 rd) {
   float foot = 1.15 / (uRes.y * uLens.z);
   float tw = rd.y < -1e-5 ? -ro.y / rd.y : FAR;
@@ -460,15 +412,6 @@ vec3 shade(vec3 ro, vec3 rd) {
     float c = max(dot(-rd, n), 0.);
     float f = .03 + .97 * pow(1. - c, 4.2);
     vec3 deep = grade(.55) * .10;
-    if (uAir.z > .004) {
-      float ridge;
-      vec3 alb = salt(w.xz, tw, ridge);
-      float sh = shadow(w);
-      vec3 amb = grade(.35) * .52 + grade(.02) * .16;
-      vec3 lit = alb * (amb + vec3(1., .955, .89) * sh * .62 * smoothstep(0., .3, uGlare.z));
-      deep = mix(deep, lit, uAir.z);
-      f = mix(f, f * (1. - .7 * ridge), uAir.z);
-    }
     col = mix(deep, rc, f);
     // 远处水面融进地平线的薄雾
     float haze = 1. - exp(-tw * .0042);
@@ -483,5 +426,5 @@ vec3 shade(vec3 ro, vec3 rd) {
   col += halos(ro, rd, min(t1, tw));
   col += glare(rd);
 
-  return col * uAir.w;
+  return col * uAir.z;
 }

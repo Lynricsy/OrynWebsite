@@ -1,4 +1,4 @@
-#schedule { height: 330svh; }
+#schedule { height: 290svh; }
 #schedule .stage { position: sticky; top: 0; height: 100svh; justify-content: space-between; gap: 18px; padding-bottom: 28px; overflow: clip; }
 #schedule .head { position: relative; max-width: min(36vw, 520px); pointer-events: none; }
 

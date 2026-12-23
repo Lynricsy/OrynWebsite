@@ -1,0 +1,4 @@
+#away { height: 260svh; }
+#away .stage { position: sticky; top: 0; height: 100svh; }
+.no-gl #away { height: auto; }
+.no-gl #away .stage { position: relative; height: auto; }

@@ -1,0 +1,4 @@
+#plan { height: 270svh; }
+#plan .stage { position: sticky; top: 0; height: 100svh; }
+.no-gl #plan { height: auto; }
+.no-gl #plan .stage { position: relative; height: auto; }

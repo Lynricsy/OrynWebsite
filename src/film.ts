@@ -8,7 +8,7 @@ import type { Play } from './ui/dom';
 export interface Span { from: number; to: number; top: number; end: number }
 export type Spans = (section: string) => Span;
 export type Realm = 'hall' | 'rig' | 'lock' | 'field' | 'orbit' | 'studio' | 'strand' | 'storm' | 'atlas'
-  | 'abyss' | 'stage' | 'tower' | 'gorge' | 'pad';
+  | 'abyss' | 'stage' | 'tower' | 'gorge' | 'pad' | 'bridge' | 'train' | 'cinema' | 'stele';
 interface Clip {
   name: 'flat' | Realm;
   section: string;
@@ -21,21 +21,27 @@ interface Clip {
 }
 export const CLIPS: Clip[] = [
   { name: 'flat', section: 'top' },
-  { name: 'hall', section: 'workbench', rest: 0.45, enter: { kind: 'slit', lead: 1.0, length: 0.75 }, cues: [['top', 1, 0], ['workbench', 0.78, 0.33], ['workbench', 1, 0.5], ['steps', 0, 0.57]] },
-  { name: 'rig', section: 'steps', rest: 0.5, enter: { kind: 'cloud', lead: 0.9, length: 0.7 } },
+  { name: 'hall', section: 'workbench', rest: 0.45, enter: { kind: 'slit', lead: 1.0, length: 0.75 }, cues: [['top', 1, 0], ['workbench', 0.78, 0.33], ['workbench', 1, 0.5], ['plan', 0, 0.57]] },
+  // 一次任务从头到尾
+  { name: 'bridge', section: 'plan', rest: 0.5, enter: { kind: 'cloud', lead: 0.9, length: 0.7 } },
+  { name: 'rig', section: 'steps', rest: 0.5, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
   { name: 'lock', section: 'takeover', rest: 0.6, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
+  { name: 'train', section: 'away', rest: 0.5, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
+  { name: 'strand', section: 'devices', rest: 0.6, enter: { kind: 'cloud', lead: 0.9, length: 0.7 } },
+  { name: 'cinema', section: 'preview', rest: 0.5, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
+  { name: 'stele', section: 'review', rest: 0.5, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
+  { name: 'pad', section: 'ship', rest: 0.5, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
+  // 同时做很多件、一直做下去
   { name: 'flat', section: 'threads', enter: { kind: 'water', lead: 0.85, length: 0.7 } },
   { name: 'field', section: 'rise', rest: 1, enter: { kind: 'blend', lead: 0.8, length: 0.6 }, cues: [['rise', 0, 0], ['rise', 0.94, 1]] },
   { name: 'abyss', section: 'memory', rest: 0.5, enter: { kind: 'water', lead: 0.9, length: 0.75 } },
-  { name: 'stage', section: 'room', rest: 0.5, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
   { name: 'tower', section: 'schedule', rest: 0.5, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
-  { name: 'orbit', section: 'night', enter: { kind: 'cloud', lead: 0.95, length: 0.8 }, cues: [['night', 0, 0], ['night', 0.8, 0.84], ['night', 1, 0.945], ['made', 0, 1]] },
-  { name: 'studio', section: 'made', rest: 0.6, enter: { kind: 'flash', lead: 0.8, length: 0.7, at: [0.5, 0.4] } },
-  { name: 'strand', section: 'devices', rest: 0.6, enter: { kind: 'cloud', lead: 0.9, length: 0.7 } },
-  { name: 'flat', section: 'lives', enter: { kind: 'water', lead: 0.85, length: 0.7 } },
+  { name: 'orbit', section: 'night', enter: { kind: 'cloud', lead: 0.95, length: 0.8 }, cues: [['night', 0, 0], ['night', 0.8, 0.84], ['night', 1, 0.945], ['room', 0, 1]] },
+  { name: 'stage', section: 'room', rest: 0.5, enter: { kind: 'flash', lead: 0.8, length: 0.7, at: [0.5, 0.4] } },
+  { name: 'studio', section: 'made', rest: 0.6, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
+  // 安全
   { name: 'gorge', section: 'guard', rest: 0.5, enter: { kind: 'cloud', lead: 0.9, length: 0.7 } },
   { name: 'storm', section: 'vault', rest: 0.8, enter: { kind: 'blend', lead: 0.9, length: 0.6 }, cues: [['guard', 1, 0], ['vault', 0.52, 0.6], ['vault', 1, 1]] },
-  { name: 'pad', section: 'ship', rest: 0.5, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
   { name: 'atlas', section: 'everything', rest: 0.5, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
   { name: 'flat', section: 'deploy', enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
 ];

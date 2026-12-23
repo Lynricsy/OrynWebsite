@@ -28,6 +28,10 @@
 <link rel="stylesheet" href="/src/styles/schedule.css" />
 <link rel="stylesheet" href="/src/styles/guard.css" />
 <link rel="stylesheet" href="/src/styles/ship.css" />
+<link rel="stylesheet" href="/src/styles/plan.css" />
+<link rel="stylesheet" href="/src/styles/away.css" />
+<link rel="stylesheet" href="/src/styles/preview.css" />
+<link rel="stylesheet" href="/src/styles/review.css" />
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -40,8 +44,9 @@
   </a>
   <nav aria-label="主导航">
     <a href="#workbench">工作台</a>
+    <a href="#plan">怎么干活</a>
     <a href="#night">Bots</a>
-    <a href="#vault">安全</a>
+    <a href="#guard">安全</a>
     <a href="#everything">全部功能</a>
     <a href="https://docs.oryn.best">文档</a>
     <a href="https://github.com/Lynricsy/Oryn">GitHub</a>
@@ -80,6 +85,15 @@
   </div>
 </section>
 
+<section id="plan" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2><span>先看计划，</span><span>再让它动手。</span></h2>
+      <p>它先把要做什么、怎么验收写成计划。哪步不对就改，你点了头，它才开始改代码。想法还模糊，就让它先问你几个问题。</p>
+    </div>
+  </div>
+</section>
+
 <section id="steps" data-tone="dark">
   <div class="stage split">
     <div class="head">
@@ -106,11 +120,65 @@
   </div>
 </section>
 
+<section id="away" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2><span>人走开了，</span><span>活没停。</span></h2>
+      <p>要你拿主意的事会推到手机上，在通知里点一下「允许」或「拒绝」，它就接着做。所有等你的事，在收件箱里排成一列。</p>
+    </div>
+  </div>
+</section>
+
+<section id="devices" data-tone="light">
+  <div class="stage">
+    <div class="head">
+      <h2><span>换一块屏幕，</span><span>还是同一条线程。</span></h2>
+      <p>在终端里说一句，手机和浏览器同时看到。离开电脑，活不停。</p>
+    </div>
+    <div class="sync" id="sync"></div>
+    <p class="platforms">浏览器与 PWA、Windows、macOS、Linux、Android、<a href="https://testflight.apple.com/join/8QRYdUua">iOS 测试版</a>、命令行，以及让 Agent 借用本机 Chrome 的扩展。</p>
+  </div>
+</section>
+
+<section id="preview" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2><span>做成什么样，</span><span>打开就看。</span></h2>
+      <p>它在机器里跑起来的网页有自己的地址，点开就是真的。想给同事看，就开一段限时公开，到点自动收回。</p>
+    </div>
+  </div>
+</section>
+
+<section id="review" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2><span>合并之前，</span><span>逐行看清。</span></h2>
+      <p>改动按文件摊开。看不懂的地方选中就问，它在旁边解释，不打断正在跑的活。没问题就推送，开 PR。</p>
+    </div>
+  </div>
+</section>
+
+<section id="ship" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2><span>检查全绿，</span><span>合并就是发射。</span></h2>
+      <p><span>推上去的提交，PR 和 CI 状态直接显示在线程里。</span>哪项挂了，失败日志自动送回那条线程，Agent 接着修。</p>
+    </div>
+    <ul class="checks" id="ship-checks" aria-label="这条 PR 的检查"></ul>
+    <div class="pr">
+      <h3><i>#318</i>修并发唤醒时的旧令牌</h3>
+      <p id="ship-say" role="status">新提交推上去了，5 项检查在跑。</p>
+      <button class="btn call" type="button" id="ship-merge" disabled>合并</button>
+      <button class="btn ghost" type="button" id="ship-again" hidden>再推一次提交</button>
+    </div>
+  </div>
+</section>
+
 <section id="threads" data-tone="dark">
   <div class="stage">
     <div class="head">
       <h2><span>开几条线程，</span><span>就有几台机器。</span></h2>
-      <p>每条新线程默认有自己的 orb：独立的文件、进程和桌面。闲下来自动冻结，打开线程就醒。</p>
+      <p>每条新线程默认有自己的 orb：独立的文件、进程和桌面。闲下来自动冻结，打开线程就醒。不可信的代码另开沙箱跑，用完即焚。</p>
     </div>
     <div class="orbs" id="orbs" role="group" aria-label="演示：点一台机器让它冻结或醒来"></div>
     <div class="orb-bar">
@@ -153,19 +221,6 @@
   </div>
 </section>
 
-<section id="room" data-tone="dark">
-  <div class="stage">
-    <div class="head">
-      <h2><span>把几个 Bot</span> <span>叫到一起商量。</span></h2>
-      <p>一个房间 2 到 6 个 Bot。你 @ 谁，谁就开口；没被叫到的，有新东西才说。结论和分工写在共用的白板上。</p>
-    </div>
-    <div class="slate" id="room-board" role="group" aria-label="白板"><h3>v2.3 怎么发<span></span></h3><ol></ol></div>
-    <ol class="posts" id="room-posts" role="log" aria-label="房间里的发言"></ol>
-    <div class="bot-tag" id="room-tag" aria-hidden="true"></div>
-    <div class="room-say solid" id="room-say"></div>
-  </div>
-</section>
-
 <section id="schedule" data-tone="dark">
   <div class="stage">
     <div class="head">
@@ -201,6 +256,19 @@
   </div>
 </section>
 
+<section id="room" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2><span>把几个 Bot</span> <span>叫到一起商量。</span></h2>
+      <p>一个房间 2 到 6 个 Bot。你 @ 谁，谁就开口；没被叫到的，有新东西才说。结论和分工写在共用的白板上。</p>
+    </div>
+    <div class="slate" id="room-board" role="group" aria-label="白板"><h3>v2.3 怎么发<span></span></h3><ol></ol></div>
+    <ol class="posts" id="room-posts" role="log" aria-label="房间里的发言"></ol>
+    <div class="bot-tag" id="room-tag" aria-hidden="true"></div>
+    <div class="room-say solid" id="room-say"></div>
+  </div>
+</section>
+
 <section id="made" data-tone="light">
   <div class="stage">
     <div class="head">
@@ -208,31 +276,6 @@
       <p>让 Agent 为同一屏出几版设计，挑一版，后面的页面跟着它走。网页、文档、幻灯片和 Office 文件都留着每一版。</p>
     </div>
     <div class="board" id="board"></div>
-  </div>
-</section>
-
-<section id="devices" data-tone="light">
-  <div class="stage">
-    <div class="head">
-      <h2><span>换一块屏幕，</span><span>还是同一条线程。</span></h2>
-      <p>在终端里说一句，手机和浏览器同时看到。离开电脑，活不停。</p>
-    </div>
-    <div class="sync" id="sync"></div>
-    <p class="platforms">浏览器与 PWA、Windows、macOS、Linux、Android、<a href="https://testflight.apple.com/join/8QRYdUua">iOS 测试版</a>、命令行，以及让 Agent 借用本机 Chrome 的扩展。</p>
-  </div>
-</section>
-
-<section id="lives" data-tone="dark">
-  <div class="stage">
-    <div class="head">
-      <h2>机器有三种寿命。</h2>
-      <p>跑一次就扔的、跟着任务走的、一直在线的。选对一种，就不用再惦记清理。</p>
-    </div>
-    <div class="life-tags" id="lives-tags">
-      <article data-orb="0"><h3>沙箱</h3><p>不可信的代码在这里跑。没有任何凭据，可以完全断网，用完即焚。</p><code>空闲 30 分钟自动销毁</code><p role="status"></p><button type="button" class="btn small ghost">用完，销毁</button></article>
-      <article data-orb="1"><h3>orb</h3><p>线程的专属机器。空闲冻结，打开就醒，跟着线程一起归档。</p><code>和线程同寿</code><p role="status"></p><button type="button" class="btn small ghost">闲下来，冻结</button></article>
-      <article data-orb="2"><h3>box</h3><p>应用上线的地方。有自己的地址、密钥和数据，掉线后自动拉起。</p><code>oryn boxes deploy</code><p role="status"></p><button type="button" class="btn small ghost">让它掉线</button></article>
-    </div>
   </div>
 </section>
 
@@ -269,22 +312,6 @@
   </div>
 </section>
 
-<section id="ship" data-tone="dark">
-  <div class="stage">
-    <div class="head">
-      <h2><span>检查全绿，</span><span>合并就是发射。</span></h2>
-      <p><span>推上去的提交，PR 和 CI 状态直接显示在线程里。</span>哪项挂了，失败日志自动送回那条线程，Agent 接着修。</p>
-    </div>
-    <ul class="checks" id="ship-checks" aria-label="这条 PR 的检查"></ul>
-    <div class="pr">
-      <h3><i>#318</i>修 git 代理的 403</h3>
-      <p id="ship-say" role="status">新提交推上去了，5 项检查在跑。</p>
-      <button class="btn call" type="button" id="ship-merge" disabled>合并</button>
-      <button class="btn ghost" type="button" id="ship-again" hidden>再推一次提交</button>
-    </div>
-  </div>
-</section>
-
 <section id="everything" data-tone="dark">
   <div class="starmap" id="starmap" tabindex="0" role="group" aria-label="星图，一颗星是一个功能。方向键转动，Esc 转回来">
     <div id="star-tags" aria-hidden="true"></div>
@@ -316,6 +343,7 @@ https://raw.githubusercontent.com/Lynricsy/Oryn/main/docs/deploy-agent.md</pre>
       <li>一台 Linux 服务器，x86-64 或 ARM64</li>
       <li>Docker，数据盘留出 40 GB</li>
       <li>没有域名也行，可以先在本机试用</li>
+      <li>模型用你自己的：API Key，或 Codex、Claude Code 订阅（先确认账号条款允许）</li>
     </ul>
     <p class="ways">想自己动手：<a href="https://github.com/Lynricsy/Oryn#快速开始">从源码快速开始</a><a href="https://github.com/Lynricsy/Oryn/blob/main/docs/deploy.md">生产部署手册</a></p>
   </div>

@@ -1,4 +1,4 @@
-#devices { height: 270svh; touch-action: pan-y; }
+#devices { height: 190svh; touch-action: pan-y; }
 #devices .stage { position: sticky; top: 0; height: 100svh; min-height: 0; padding-bottom: 26px; gap: 14px; overflow-x: clip; }
 #devices .head { position: relative; z-index: 1; max-width: 50%; pointer-events: none; }
 #devices .head h2 { max-width: 8em; }

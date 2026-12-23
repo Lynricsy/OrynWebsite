@@ -14,7 +14,7 @@ const CHECKS = [
   { name: '类型检查', took: '18 秒', fix: '漏了一种返回值' },
   { name: '单元测试', took: '1 分 04 秒', fix: '断言还是旧结果' },
   { name: '构建镜像', took: '2 分 31 秒', fix: '基础镜像的标签写错了' },
-  { name: '端到端', took: '3 分 12 秒', fix: '重定向之后令牌丢了' },
+  { name: '端到端', took: '3 分 12 秒', fix: '第 8 台唤醒时还拿着旧令牌' },
   { name: '安全扫描', took: '46 秒', fix: '有个依赖要升级' },
 ] as const;
 const WORD: Record<State, string> = { run: '在跑', ok: '', bad: '没过，点开日志' };

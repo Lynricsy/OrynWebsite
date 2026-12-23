@@ -1,5 +1,5 @@
 /* 印刷车间：左栏是话与三张小样，右边整片留给纸带。立牌、拉手与换版按钮由脚本贴到场景里 */
-#made { height: 260svh; }
+#made { height: 230svh; }
 #made .stage { position: sticky; top: 0; height: 100svh; padding-block: clamp(96px, 15svh, 168px) clamp(28px, 6svh, 64px); }
 #made .head { max-width: min(30vw, 520px); }
 #made .head h2 { white-space: nowrap; font-size: clamp(30px, 3.7vw, 60px); }

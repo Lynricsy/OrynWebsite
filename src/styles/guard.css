@@ -1,4 +1,4 @@
-#guard { height: 260svh; }
+#guard { height: 240svh; }
 #guard .stage { position: sticky; top: 0; height: 100svh; justify-content: space-between; overflow: clip; }
 /* 崖壁本来就暗，再压一层，字落在上面更稳 */
 #guard .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(5 11 9 / .58), rgb(5 11 9 / .34) 24%, transparent 42%); mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); pointer-events: none; }

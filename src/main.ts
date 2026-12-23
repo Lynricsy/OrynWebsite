@@ -11,7 +11,6 @@ import { $, Spring, clamp, line, poke, poked, ramp, still, type Frame, type Play
 import { mountGate } from './ui/gate';
 import { mountIndex } from './ui/index-list';
 import { mountLive } from './ui/live';
-import { mountLives } from './ui/lives';
 import { mountMoon } from './ui/moon';
 import { mountNight } from './ui/night';
 import { mountReach } from './ui/reach';
@@ -24,6 +23,10 @@ import { mountRoom } from './ui/room';
 import { mountSchedule } from './ui/schedule';
 import { mountGuard } from './ui/guard';
 import { mountShip } from './ui/ship';
+import { mountPlan } from './ui/plan';
+import { mountAway } from './ui/away';
+import { mountPreview } from './ui/preview';
+import { mountReview } from './ui/review';
 import { Engine, type Post } from './world/engine';
 import { addRipple, flatShot } from './world/flat-shot';
 import { mixWorld, unprojectWater, type View, type World } from './world/state';
@@ -42,11 +45,12 @@ const plays: Record<Realm, Play> = {
   hall: mountLive(), rig: mountRun(), lock: mountDesk(), field: mountRise(), orbit: mountNight(),
   studio: mountBoard(), strand: mountSync(), storm: mountGate(), atlas: mountIndex(),
   abyss: mountMemory(), stage: mountRoom(), tower: mountSchedule(), gorge: mountGuard(), pad: mountShip(),
+  bridge: mountPlan(), train: mountAway(), cinema: mountPreview(), stele: mountReview(),
 };
 mountCopy(); mountReach();
 const splash = (x: number, z: number, power: number): void => { if (!shot && !still.matches) addRipple(x, z, clock(), power); };
 const threads = mountThreads(at => { if (at) splash(at.x, at.z, 1.4); });
-const lives = mountLives(splash), moon = mountMoon();
+const moon = mountMoon();
 const heroCopy = $('.hero-copy');
 const flyLine = $('#fly-line');
 
@@ -161,14 +165,13 @@ function frame(nowMs: number): void {
   const th = chapter('threads');
   let w = worldAt(sy);
   if (sy < view.h && intro < INTRO) w = eclipseIntro(w, intro / INTRO);
-  const weight = sy > chapter('steps').from && sy < chapter('rise').to ? 1 : 0;
+  const weight = sy > chapter('ship').from && sy < chapter('rise').to ? 1 : 0;
   const presence = ramp(sy, th.top - view.h * 0.12, th.top + view.h * 0.1) * (1 - ramp(sy, th.to + view.h * 0.02, th.to + view.h * 0.25));
   w = threads(w, view, info('threads'), weight, presence);
-  w = lives(w, view, info('lives'), sy > chapter('devices').from && sy < chapter('guard').top ? 1 : 0);
   const dep = chapter('deploy').top, rising = ramp(sy, dep - view.h * 0.45, dep - view.h * 0.05);
   w = moon(w, view, info('top'), rising || 1 - ramp(at('top', sy), 0.02, 0.13), intro >= INTRO && !rising);
 
-  const cut = cutAt(sy, view.h, view.w / view.h, chapter, plays, () => flatShot(w, clock()), () => flatPost(w, sy < view.h ? intro / INTRO : 1), still.matches);
+  const cut = cutAt(sy, view.h, view.w / view.h, chapter, plays, () => flatShot(w, clock()), () => flatPost(sy < view.h ? intro / INTRO : 1), still.matches);
   const t = cut.wipe?.t ?? 0;
   for (const [s, seen] of [[cut.first, 1 - t], [cut.second, t]] as const) if (s && s.realm !== 'flat') plays[s.realm as Realm].place?.(s, view, seen);
 
@@ -188,9 +191,8 @@ function frame(nowMs: number): void {
   current = (cut.second && cut.wipe!.t > 0.5 ? cut.second : cut.first).realm === 'flat' ? w : null;
 }
 
-function flatPost(w: World, intro: number): Partial<Post> {
-  const day = w.salt;
-  return { bloom: 0.17 - 0.12 * day + 0.22 * (1 - ramp(intro, 0.3, 0.75)), vignette: 0.32 - 0.28 * day, black: 1 - ramp(intro, 0.02, 0.2) };
+function flatPost(intro: number): Partial<Post> {
+  return { bloom: 0.17 + 0.22 * (1 - ramp(intro, 0.3, 0.75)), vignette: 0.32, black: 1 - ramp(intro, 0.02, 0.2) };
 }
 /* ---------- 水面回应指针 ---------- */
 let lastDrop = 0, px = 0, py = 0;

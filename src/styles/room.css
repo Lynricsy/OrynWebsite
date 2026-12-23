@@ -1,4 +1,4 @@
-#room { height: 260svh; }
+#room { height: 240svh; }
 #room .stage { position: sticky; top: 0; height: 100svh; justify-content: space-between; gap: 16px; overflow: clip; }
 #room .stage::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 46%; background: linear-gradient(90deg, rgb(14 4 3 / .72), rgb(14 4 3 / .5) 55%, transparent); pointer-events: none; }
 #room .head { position: relative; max-width: min(31vw, 440px); pointer-events: none; }

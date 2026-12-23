@@ -3,7 +3,7 @@
  * 构图写在屏幕坐标里（屏高单位），再反算到世界，所以横屏竖屏各自成立。
  */
 import {
-  DUSK, EDGE, NIGHT, TOTALITY, orb, slab, world,
+  EDGE, NIGHT, TOTALITY, orb, slab, world,
   type Orb, type View, type World,
 } from './world/state';
 
@@ -70,28 +70,6 @@ function threads(v: View): World {
   });
 }
 
-/* ---------- 三种寿命 ---------- */
-const lifeHorizon = (v: View): number => (portrait(v) ? 0.17 : 0.09);
-export function lifeSpots(v: View): [number, number, number][] {
-  const a = aspect(v) / 2;
-  return portrait(v)
-    ? [[-a * 0.66, 0.045, -8], [0, 0.066, -7], [a * 0.64, 0.056, -7.4]]
-    : [[-a * 0.60, 0.105, -8.8], [0, 0.17, -7.2], [a * 0.58, 0.14, -7.8]];
-}
-
-/* ---------- 落日 ---------- */
-/** t：0 太阳压着水面，1 只剩余光 */
-function dusk(v: View, t: number): World {
-  const hz = lifeHorizon(v), a = aspect(v) / 2;
-  return base({
-    horizon: hz, salt: 0.04, stars: 0.25 + 0.5 * t, clouds: 0.55, mood: DUSK, ripple: 0.8,
-    sun: sunAt(-a * 0.29, hz + 0.03 - 0.09 * t, hz, portrait(v) ? 0.034 : 0.058, (portrait(v) ? 0.2 : 0.36) * (1 - 0.7 * t)),
-    // 沙箱用完即焚，orb 睡去结霜，box 一直亮着
-    orbs: lifeSpots(v).map(([x, r, z], i) => ball(x, i === 0 ? r * (1 - 0.98 * t) : r, z, { awake: i === 1 ? 1 - 0.85 * t : 1, tint: [-0.8, 0.1, 0.8][i]!, frost: i === 1 ? t : 0 })),
-    slab: slab({ on: 0, z: -40 }),
-  });
-}
-
 /* ---------- 冲向碑缝 ---------- */
 const FLIGHT = 28;
 /** 距离按指数缩短，所以碑的视大小匀加速地涨：先是远处的一根竖线，最后只剩那道光 */
@@ -117,14 +95,10 @@ const all: Key[] = [
   { section: 'top', at: 0.16, make: v => eclipse(v), path: true },
   ...Array.from({ length: FLIGHT }, (_, i): Key => { const t = (i + 1) / FLIGHT; return { section: 'top', at: 0.16 + 0.84 * t, make: v => flight(v, t), path: i < FLIGHT - 1 }; }),
   // 水面在几段旅程里分别出现，每段开头先就位，免得插值穿帮
-  { section: 'steps', at: 0.5, make: threads },
+  { section: 'review', at: 0.5, make: threads },
   { section: 'threads', at: 1, make: threads },
-  { section: 'made', at: 0.5, make: v => dusk(v, 0) },
-  { section: 'lives', at: 0.45, make: v => dusk(v, 0) },
-  { section: 'lives', at: 1, make: v => dusk(v, 1) },
   // 黑月在夜空里悄悄就位，等着下一次全食
-  { section: 'everything', at: 0, make: v => dusk(v, 1) },
-  { section: 'everything', at: 0.5, make: v => eclipse(v, { corona: 0, stars: 0.4, clouds: 0, mood: NIGHT, sun: { ...eclipse(v).sun, power: 0 } }) },
+  { section: 'vault', at: 0.5, make: v => eclipse(v, { corona: 0, stars: 0.4, clouds: 0, mood: NIGHT, sun: { ...eclipse(v).sun, power: 0 } }) },
   { section: 'deploy', at: -0.6, make: v => eclipse(v, { corona: 0, stars: 0.4, clouds: 0, mood: NIGHT, sun: { ...eclipse(v).sun, power: 0 } }) },
   // 收场：全食重现，光从月缘撕开
   { section: 'deploy', at: 0.1, make: v => eclipse(v, { corona: 0.8, mood: TOTALITY }) },

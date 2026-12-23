@@ -1,5 +1,5 @@
 /* 发射场：检查项的名牌贴在塔上，左下角只留这条 PR 与合并 */
-#ship { height: 360svh; }
+#ship { height: 310svh; }
 #ship .stage { position: sticky; top: 0; height: 100svh; justify-content: space-between; overflow: clip; }
 #ship .head { max-width: min(41vw, 560px); }
 #ship .head p { text-shadow: 0 0 18px rgb(6 6 14 / .8); }
