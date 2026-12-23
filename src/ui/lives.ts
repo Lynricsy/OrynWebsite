@@ -9,7 +9,7 @@ export function mountLives(splash: (x: number, z: number, power: number) => void
   const buttons = tags.map(t => $<HTMLButtonElement>('button', t)), says = tags.map(t => $('[role=status]', t));
   /** 沙箱还在不在、orb 冻结程度、box 在不在线 */
   const alive = new Spring(1, 1, 7), ice = new Spring(0, 0, 2.6), online = new Spring(1, 1, 8), flash = new Spring(0, 0, 4);
-  let touched = false, burnt = 0, down = 0, last: World | null = null, view: View = { w: 1, h: 1 };
+  let touched = false, burnt = 0, down = false, last: World | null = null, view: View = { w: 1, h: 1 };
   const say = (i: number, text: string) => { says[i]!.textContent = text; };
   const ring = (i: number, power: number) => { const o = last?.orbs[i]; if (o) splash(o.x, o.z, power); };
 
@@ -23,7 +23,9 @@ export function mountLives(splash: (x: number, z: number, power: number) => void
       touched = true; ice.to = to;
       say(1, to ? '已冻结，文件和进程原样留着' : '醒了，接着刚才的地方'); buttons[1]!.textContent = to ? '打开线程，唤醒' : '闲下来，冻结'; ring(1, 1.2);
     } else if (!down) {
-      down = 1e-6; online.to = 0; buttons[2]!.disabled = true;
+      down = true; online.to = 0; buttons[2]!.disabled = true;
+      // 不按帧计时：没有画布时每帧的更新不会跑到这里
+      setTimeout(() => { down = false; online.to = 1; buttons[2]!.disabled = false; say(2, '自己回来了，地址没变，数据还在'); ring(2, 1.2); poke(); }, 1800);
       say(2, '掉线了，正在拉起…'); ring(2, 1.6);
     }
     poke();
@@ -44,8 +46,6 @@ export function mountLives(splash: (x: number, z: number, power: number) => void
   return (w: World, v: View, f: Frame, weight: number): World => {
     // 没动过手时，随落日自己演一遍：orb 睡去
     if (!touched) ice.x = ice.to = clamp((f.lag - 0.5) / 0.4);
-    if (down && (down += f.dt) > 1.8) { down = 0; online.to = 1; buttons[2]!.disabled = false; say(2, '自己回来了，地址没变，数据还在'); ring(2, 1.2); }
-    if (down) poke();
     alive.step(f.dt); ice.step(f.dt); online.step(f.dt); flash.step(f.dt);
     view = v;
     if (!portrait(v)) lifeSpots(v).forEach(([x], i) => tags[i]!.style.setProperty('--x', `${(x * v.h).toFixed(1)}px`));
