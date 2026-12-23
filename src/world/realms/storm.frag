@@ -5,6 +5,9 @@ uniform vec3 uSunDir;      // 已落到地平线附近的光源方向
 uniform vec4 uFront;       // x 尘墙前沿 y 墙高 z 近处向左弯退的程度 w 撞击后沿边界上冲的浪头高度
 uniform float uDim;        // 停稳后把尘墙压暗，给文字让位
 uniform vec4 uWind;        // x 撞上之后 0..1 y 碑棱炽光 z 飞沙 w 浪头强度
+#define PULSES 4
+uniform float uLane;          // 请求飞行的高度
+uniform vec4 uPulse[PULSES];   // 贴水飞过的请求：x 位置 y 方向 z 强度 w 是否露在碑外
 
 const vec3 AMBER = vec3(1., .54, .235);
 const vec3 LOW = vec3(1., .59, .31);      // 斜阳照在沙上：比灯火淡，否则像着火
@@ -138,6 +141,26 @@ vec3 edgeGlow(vec3 ro, vec3 rd, float tmax, float px) {
   float fall = mix(1., .22, smoothstep(.45, .85, u));
   float side = p.x < e.x ? 1. : .35;
   return AMBER * uWind.y * run * fall * (5. * exp(-sq(d / w)) * (.16 / max(w, .16)) + side * (.10 * exp(-d * .55) + .018 * exp(-d * .10)));
+}
+
+/* 请求：左侧是冷色的占位符，过碑之后才是真值的暖光；拖尾留在来路上 */
+vec3 pulses(vec3 ro, vec3 rd, float tmax, float px) {
+  vec3 c = vec3(0);
+  float z = uPillarC.z + uPillarH.z + 2., t = (z - ro.z) / rd.z;
+  if (t < 0. || t > tmax) return c;
+  vec3 p = ro + rd * t;
+  for (int i = 0; i < PULSES; i++) {
+    vec4 q = uPulse[i];
+    if (q.z * q.w < .003) continue;
+    float a = (q.x - p.x) * q.y, y = p.y - uLane;       // a > 0 在尾迹一侧
+    float w = max(px * t, .10), along = a > 0. ? a * .055 : -a * 1.6;
+    // 尾迹不越过碑
+    if (a > 0. && p.x * q.x < 0.) continue;
+    float core = exp(-sq(length(vec2(a > 0. ? 0. : a, y)) / (w * 2.2))) * exp(-along * 2.4);
+    float air = .30 / (1. + sq(length(vec2(a > 0. ? a * .22 : a, y)) * .42));
+    c += (q.x > 0. ? vec3(1., .66, .30) : vec3(.42, .78, 1.) * .8) * q.z * (core * 7. + air);
+  }
+  return c;
 }
 
 /* ---------- 尘墙 ---------- */
@@ -298,6 +321,8 @@ vec3 shade(vec3 ro, vec3 rd) {
 
   col = gale(ro, rd, min(tEnd, tw), px, col);
   col += edgeGlow(ro, rd, min(tEnd, tw), px);
+  col += pulses(ro, rd, min(tEnd, tw), px);
+  if (tw < tb && tw < FAR) col += pulses(pw, rr, tEnd - tw, px * 2.) * fres * .9;
   if (tw < tb && tw < FAR) col += edgeGlow(pw, rr, tEnd - tw, px * 2.) * fres * .8;
   return col;
 }

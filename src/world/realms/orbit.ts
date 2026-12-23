@@ -8,6 +8,7 @@ const DEG = Math.PI / 180, DAWN = 0.92;
 const orbit = (p: number): number => (34 * p + 5.1 * p ** 8) * DEG;
 const rotX = ([x, y, z]: V3, a: number): V3 => { const c = Math.cos(a), s = Math.sin(a); return [x, y * c - z * s, y * s + z * c]; };
 
+const KM = 63.71;                          // 与着色器一致：地面坐标每弧度的长度
 /** 正在工作的 Bot 所在的城市：沿轨道角 u、横向角 v（弧度，行星固连坐标）。
     坐标取自着色器里城镇网的真实城址；改动海陆或人口噪声后要重新挑，否则光会落进海里。 */
 const BOTS: readonly (readonly [number, number])[] = [
@@ -33,7 +34,14 @@ function lens(p: number, aspect: number): Lens & { alt: number } {
   };
 }
 
-export function shot(p: number, aspect: number): Shot {
+/** 镜头正前方、离得最近的那座 Bot 城的地面坐标 */
+export function ahead(p: number): [number, number] {
+  const phi = orbit(p), [u, v] = BOTS.reduce((a, b) => (Math.abs(b[0] - phi - 0.2) < Math.abs(a[0] - phi - 0.2) ? b : a));
+  return [v * KM, u * KM];
+}
+
+/** calls[i]：第 i 座城的光柱放大多少（0 为原样，负数是收暗）；光柱天亮后本该隐去，被点名的留下 */
+export function shot(p: number, aspect: number, calls?: readonly number[]): Shot {
   const l = lens(p, aspect), phi = orbit(p), wide = aspect >= 1, ground = wide ? 1 : 0.85;
   // 太阳固定在星空上：由「p = DAWN 时恰在地平线、画面 x ≈ 48%」反推，其余时刻只跟着轨道角转
   const d = lens(DAWN, aspect), az = d.yaw! + Math.atan(0.02 * aspect / d.focal), el = -Math.acos(1 / (1 + d.alt)) + 0.45 * DEG;
@@ -57,7 +65,7 @@ export function shot(p: number, aspect: number): Shot {
   const seen = (w: V3): number => ease(1 / (1 + l.alt), 1 / (1 + l.alt) + 0.012, w[1] / Math.hypot(...w)) * ease(0.62, 0.42, Math.abs(project(w)[1]));
   const night = 1 - ease(0.84, 0.95, p);
   const bots = new Float32Array(4 * BOTS.length), arcs = new Float32Array(4 * LINKS.length), ends = new Float32Array(4 * LINKS.length);
-  BOTS.forEach((_, i) => { const w = place(i), foot = project(w), top = project(place(i, 0.0046)); bots.set([foot[0], foot[1], top[1] - foot[1], seen(w) * night], 4 * i); });
+  BOTS.forEach((_, i) => { const w = place(i), foot = project(w), top = project(place(i, 0.0046)); const k = calls?.[i] ?? 0; bots.set([foot[0], foot[1], (top[1] - foot[1]) * (1 + 0.9 * Math.max(k, 0)), seen(w) * Math.max(night * (1 + k), Math.min(k, 1) * 0.9)], 4 * i); });
   LINKS.forEach(([a, b], i) => {
     const A = place(a), B = place(b), M: V3 = [A[0] + B[0], A[1] + B[1], A[2] + B[2]], n = Math.hypot(...M);
     const span = Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]), h = 1 + span * 0.045;
@@ -71,7 +79,7 @@ export function shot(p: number, aspect: number): Shot {
   return {
     realm: 'orbit', lens: l,
     values: {
-      phi, sun, lit, ground, bots, arcs, ends,
+      phi, sun, lit, ground, bots, arcs, ends, shout: [0, 0, 0, 0],
       dawn: ease(0.66, 0.74, p), day: ease(0.88, 0.99, p), burst: ease(0.906, 0.934, p) * mix(1, 1.5, ease(0.93, 1, p)), wash: ease(0.955, 1.05, p), city: 1 - 0.95 * ease(0.87, 0.96, p),
     },
   };

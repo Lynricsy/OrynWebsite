@@ -1,38 +1,38 @@
 /**
  * 剪辑表：每个场景占哪一段滚动，段与段之间用什么转场。
- * 场景内部的镜头在 world/realms/<名>.ts（平原在 story.ts），这里只决定何时播到哪里。
+ * 场景内部的镜头在 world/realms/<名>.ts（水面在 story.ts），这里只决定何时播到哪里。
  */
 import { POST, type Post, type Shot, type Wipe } from './world/engine';
-import * as field from './world/realms/field';
-import * as hall from './world/realms/hall';
-import * as orbit from './world/realms/orbit';
-import * as storm from './world/realms/storm';
+import type { Play } from './ui/dom';
 
 export interface Span { from: number; to: number; top: number; end: number }
 export type Spans = (section: string) => Span;
+export type Realm = 'hall' | 'rig' | 'lock' | 'field' | 'orbit' | 'studio' | 'strand' | 'storm' | 'atlas';
 interface Clip {
-  name: 'flat' | 'field' | 'hall' | 'orbit' | 'storm';
-  /** 首尾章节 */
-  sections: [string, string];
-  /** 滚动位置（章节 : 进度）→ 场景进度 */
-  cues: [string, number, number][];
-  /** 减少动态效果时停在这一刻 */
+  name: 'flat' | Realm;
+  section: string;
+  /** 滚动位置（章节 : 进度）→ 场景进度。省略时从进入转场开始到本章结束，走完 0..1 */
+  cues?: [string, number, number][];
+  /** 减少动态效果时，镜头停在这一刻；内容驱动的状态照常变化 */
   rest?: number;
   /** 进入本场景的转场，以及它相对边界的提前量与时长（屏高） */
   enter?: { kind: Wipe['kind']; lead: number; length: number; at?: [number, number] };
 }
 export const CLIPS: Clip[] = [
-  { name: 'flat', sections: ['top', 'top'], cues: [] },
-  { name: 'hall', rest: 0.45, sections: ['workbench', 'takeover'], enter: { kind: 'slit', lead: 1.0, length: 0.75 },
-    cues: [['top', 1, 0], ['workbench', 0.78, 0.33], ['workbench', 1, 0.5], ['steps', 0, 0.55], ['steps', 1, 0.8], ['takeover', 0, 0.9], ['takeover', 1, 1]] },
-  { name: 'flat', sections: ['threads', 'threads'], enter: { kind: 'water', lead: 0.85, length: 0.7 }, cues: [] },
-  { name: 'field', rest: 1, sections: ['rise', 'rise'], enter: { kind: 'blend', lead: 0.8, length: 0.6 }, cues: [['rise', 0, 0], ['rise', 0.94, 1]] },
-  { name: 'orbit', sections: ['night', 'night'], enter: { kind: 'cloud', lead: 0.95, length: 0.8 }, cues: [['night', 0, 0], ['night', 0.8, 0.84], ['night', 1, 0.945], ['made', 0, 1]] },
-  { name: 'flat', sections: ['made', 'lives'], enter: { kind: 'flash', lead: 0.8, length: 0.7, at: [0.5, 0.4] }, cues: [] },
-  { name: 'storm', rest: 0.8, sections: ['vault', 'vault'], enter: { kind: 'blend', lead: 0.9, length: 0.6 }, cues: [['lives', 1, 0], ['vault', 0.52, 0.6], ['vault', 1, 1]] },
-  { name: 'flat', sections: ['everything', 'deploy'], enter: { kind: 'blend', lead: 0.9, length: 0.6 }, cues: [] },
+  { name: 'flat', section: 'top' },
+  { name: 'hall', section: 'workbench', rest: 0.45, enter: { kind: 'slit', lead: 1.0, length: 0.75 }, cues: [['top', 1, 0], ['workbench', 0.78, 0.33], ['workbench', 1, 0.5], ['steps', 0, 0.57]] },
+  { name: 'rig', section: 'steps', rest: 0.5, enter: { kind: 'cloud', lead: 0.9, length: 0.7 } },
+  { name: 'lock', section: 'takeover', rest: 0.6, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
+  { name: 'flat', section: 'threads', enter: { kind: 'water', lead: 0.85, length: 0.7 } },
+  { name: 'field', section: 'rise', rest: 1, enter: { kind: 'blend', lead: 0.8, length: 0.6 }, cues: [['rise', 0, 0], ['rise', 0.94, 1]] },
+  { name: 'orbit', section: 'night', enter: { kind: 'cloud', lead: 0.95, length: 0.8 }, cues: [['night', 0, 0], ['night', 0.8, 0.84], ['night', 1, 0.945], ['made', 0, 1]] },
+  { name: 'studio', section: 'made', rest: 0.6, enter: { kind: 'flash', lead: 0.8, length: 0.7, at: [0.5, 0.4] } },
+  { name: 'strand', section: 'devices', rest: 0.6, enter: { kind: 'cloud', lead: 0.9, length: 0.7 } },
+  { name: 'flat', section: 'lives', enter: { kind: 'water', lead: 0.85, length: 0.7 } },
+  { name: 'storm', section: 'vault', rest: 0.8, enter: { kind: 'blend', lead: 0.9, length: 0.6 }, cues: [['lives', 1, 0], ['vault', 0.52, 0.6], ['vault', 1, 1]] },
+  { name: 'atlas', section: 'everything', rest: 0.5, enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
+  { name: 'flat', section: 'deploy', enter: { kind: 'blend', lead: 0.9, length: 0.6 } },
 ];
-const REALMS = { field, hall, orbit, storm };
 
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 /** 单调三次插值：各提示点之间速度连续，停顿处真的停住 */
@@ -53,10 +53,10 @@ function follow(y: number, pts: [number, number][]): number {
 
 export interface Cut { first: Shot; second?: Shot; wipe?: Wipe; post: Post }
 /** 某个滚动位置应该画什么。flat 由调用方给（它要叠加交互状态）。 */
-export function cutAt(y: number, vh: number, aspect: number, span: Spans, flat: () => Shot, flatPost: () => Partial<Post>, calm: boolean): Cut {
+export function cutAt(y: number, vh: number, aspect: number, span: Spans, plays: Record<Realm, Play>, flat: () => Shot, flatPost: () => Partial<Post>, calm: boolean): Cut {
   const wipes = CLIPS.map(c => {
     if (!c.enter) return null;
-    const edge = span(c.sections[0]).top;
+    const edge = span(c.section).top;
     return { a: edge - c.enter.lead * vh, b: edge - (c.enter.lead - c.enter.length) * vh };
   });
   let i = 0;
@@ -64,9 +64,10 @@ export function cutAt(y: number, vh: number, aspect: number, span: Spans, flat: 
   const render = (k: number): { shot: Shot; post: Post } => {
     const c = CLIPS[k]!;
     if (c.name === 'flat') return { shot: flat(), post: { ...POST, ...flatPost() } };
-    const p = calm && c.rest !== undefined ? c.rest : follow(y, c.cues.map(([s, at, v]) => { const q = span(s); return [lerp(q.from, q.to, at), v]; }));
-    const realm = REALMS[c.name];
-    return { shot: realm.shot(p, aspect), post: { ...POST, ...realm.post(p) } };
+    const cues = c.cues?.map(([s, at, v]): [number, number] => { const q = span(s); return [lerp(q.from, q.to, at), v]; }) ?? [[wipes[k]!.a, 0], [span(c.section).end, 1]];
+    const p = calm && c.rest !== undefined ? c.rest : c.cues ? follow(y, cues) : Math.min(1, Math.max(0, (y - cues[0]![0]) / (cues[1]![0] - cues[0]![0])));
+    const play = plays[c.name];
+    return { shot: play.shot(p, aspect), post: { ...POST, ...play.post(p) } };
   };
   const one = render(i), w = wipes[i + 1];
   if (!w || y <= w.a) return { first: one.shot, post: one.post };

@@ -61,6 +61,8 @@ export interface World {
   mood: Mood;
   slab: Slab;
   orbs: Orb[];
+  /** 球的外壳：x 球里套球 y 切面晶体 z 没有外壳，只剩光标；全 0 是普通玻璃 */
+  shell: Vec3;
 }
 
 export const MAX_ORBS = 12;
@@ -135,6 +137,7 @@ export const world = (w: Partial<World> = {}): World => ({
   mood: NIGHT,
   slab: slab({ on: 0 }),
   orbs: [],
+  shell: [0, 0, 0],
   ...w,
 });
 

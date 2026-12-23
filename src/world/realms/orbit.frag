@@ -5,6 +5,7 @@
 #define STEPS 14
 uniform float uPhi, uGround, uDawn, uDay, uBurst, uWash, uCity;
 uniform vec3 uSun, uLit;
+uniform vec4 uShout;       // 发布的光环：xy 圆心（同地面坐标 q） z 半径 w 强度
 uniform vec4 uBots[BOTS];   // xy 屏幕位置 z 光柱高 w 可见度
 uniform vec4 uArcs[ARCS];   // xy 起点 zw 控制点
 uniform vec4 uEnds[ARCS];   // xy 终点 z 进度 w 亮度
@@ -326,10 +327,15 @@ vec3 shade(vec3 ro, vec3 rd) {
     vec3 night = mix(vec3(.0014, .0036, .0054), vec3(.0030, .0040, .0042), g.land);
     vec3 light = g.light * 2.3 * (1. - .9 * smoothstep(.0, .75, cov)) + AMBER * g.glow * mix(.13, .34, cov);
     vec3 cl = vec3(.0130, .0215, .0290) * (.35 + .9 * relief);
+    if (uShout.w > .003) {
+      // 一圈光沿地面推开：城镇被它点着，云从底下透亮
+      float r = length(q / uGround - uShout.xy) - uShout.z, edge = exp(-sq(r / (.5 + uShout.z * .05))), wake = smoothstep(.0, -9., r) * exp(r * .10);
+      light += (g.light * 5. + AMBER * (g.glow * 1.2 + .010)) * wake * uShout.w + AMBER * edge * uShout.w * (.16 + .34 * cov * relief + g.light);
+    }
     // 海面上一片极宽的月光，让最深的夜里海仍有体积
     float glint = pow(max(dot(reflect(rd, N), vec3(.29, .42, -.86)), 0.), 28.);
     night += vec3(.0100, .0170, .0225) * glint * (1. - g.land) * (.75 + .5 * vn(q * vec2(3., 9.)));
-    col = mix(night, cl, cov) + light * uCity * smoothstep(.004, .035, cz);
+    col = mix(night, cl, cov) + light * max(uCity, uShout.w * .8) * smoothstep(.004, .035, cz);
     // 无声的闪电：约三秒一格，多数格子里什么也不发生；只照亮所在云团
     float slot = floor(uTime / 2.6), ft = uTime - slot * 2.6;
     vec2 hs = h22(vec2(slot, 7.)); 

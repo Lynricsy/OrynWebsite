@@ -44,11 +44,16 @@ export function mountThreads(onChange: (at: { x: number; z: number } | null) => 
     if (units.every(x => x.open)) { add.disabled = true; add.textContent = '先用这六台试试'; }
   });
 
+  /** Docker、Sysbox、Firecracker、本机 Runner 各是一种外壳；最后一种就是没有隔离的普通进程 */
+  const SHELLS: readonly (readonly [number, number, number])[] = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  const shell = [new Spring(0, 0, 5), new Spring(0, 0, 5), new Spring(0, 0, 5)] as const;
   const note = $('#backend-note');
   const radios = [...document.querySelectorAll<HTMLButtonElement>('.backends [role=radio]')];
   const pick = (b: HTMLButtonElement, focus = false) => {
     radios.forEach(r => { r.setAttribute('aria-checked', String(r === b)); r.tabIndex = r === b ? 0 : -1; });
     note.textContent = b.dataset['note']!;
+    SHELLS[radios.indexOf(b)]!.forEach((s, i) => { shell[i]!.to = s; });
+    units.forEach((u, i) => { if (u.open) splash(i); });
     if (focus) b.focus();
   };
   radios.forEach((b, i) => {
@@ -62,6 +67,7 @@ export function mountThreads(onChange: (at: { x: number; z: number } | null) => 
 
   /** 把每台机器的状态叠到插值后的世界上。weight = 状态生效程度，presence = 按钮层的在场程度 */
   return (w: World, v: View, f: Frame, weight: number, presence: number): World => {
+    shell.forEach(s => s.step(f.dt));
     units.forEach(u => { u.size.step(f.dt); u.light.step(f.dt); u.ice.step(f.dt); });
     host.style.opacity = String(presence);
     host.inert = presence < 0.9;
@@ -73,7 +79,7 @@ export function mountThreads(onChange: (at: { x: number; z: number } | null) => 
       const s = Math.max(0, u.size.x);
       return { ...o, r: o.r * m(1, s), y: o.y - o.r * m(0, 1 - s), awake: m(o.awake, u.light.x), frost: m(o.frost, clamp(u.ice.x)) };
     });
-    last = { ...w, orbs };
+    last = { ...w, orbs, shell: [shell[0].x * weight, shell[1].x * weight, shell[2].x * weight] };
     if (presence > 0) orbs.forEach((o, i) => {
       const u = units[i];
       if (!u || !u.open) return;

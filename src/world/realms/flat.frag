@@ -18,6 +18,7 @@ uniform vec4 uSlabH;       // xyz 半尺寸 w 圆角
 uniform vec4 uSlabP;       // x 存在 y 屏幕发光 z 中缝光 w 保留
 uniform vec3 uSlabGlow;
 uniform vec4 uRip[RIPS];   // xy 水面坐标 z 已过秒数 w 强度
+uniform vec3 uShell;       // 外壳：x 球里套球 y 切面晶体 z 没有外壳
 
 
 /* ---------- 天空 ---------- */
@@ -211,6 +212,32 @@ float cursor(vec3 p, vec3 d, float px) {
   return 11. * .024 / w * smoothstep(w * 1.35, w * .65, r) + .42 * exp(-r * 9.) + .007 / (.03 + r * r * 2.);
 }
 
+/* 正二十面体的面法线：对称性让 4 次点积就能找到 20 个面里最近的那个。edge 是到棱的距离 */
+vec3 facet(vec3 n, out float edge) {
+  const vec3 A = vec3(.57735), B = vec3(0., .35682, .93417);
+  vec3 a = abs(n), best = A;
+  float d0 = dot(a, A), d1 = -1.;
+  for (int i = 0; i < 3; i++) {
+    vec3 v = i == 0 ? B : i == 1 ? B.zxy : B.yzx;
+    float d = dot(a, v);
+    if (d > d0) { d1 = d0; d0 = d; best = v; } else d1 = max(d1, d);
+  }
+  edge = d0 - d1;
+  return best * sign(n);
+}
+/* 球里的两台小机器：各有自己的玻璃边和光标 */
+vec3 inner(vec3 p, vec3 d, float px, vec3 lamp, vec3 env) {
+  vec3 c = vec3(0);
+  for (int i = 0; i < 2; i++) {
+    vec4 s = i == 0 ? vec4(-.40, -.30, .16, .34) : vec4(.44, -.16, -.10, .27);
+    vec3 o = (p - s.xyz) / s.w;
+    float b = dot(o, d), r = sqrt(max(dot(o, o) - b * b, 0.)), w = px / s.w;
+    float in_ = smoothstep(1. + w, 1. - w, r);
+    c += in_ * (env * .5 + lamp * .24) * smoothstep(.62, 1., r) + lamp * .55 * cursor(o, d, w) * smoothstep(1.3, .8, r);
+  }
+  return c;
+}
+
 vec3 shadeOrb(int i, vec3 ro, vec3 rd, float t) {
   vec4 s = uOrb[i], m = uOrbP[i];
   vec3 p = ro + rd * t, n = (p - s.xyz) / s.w;
@@ -223,6 +250,16 @@ vec3 shadeOrb(int i, vec3 ro, vec3 rd, float t) {
   vec3 moon = grade(.3) * .42 * (.35 + .9 * smoothstep(.35, .7, maria)) * (.75 + .5 * crater) * c;
   moon = mix(moon + refl * f * .10, vec3(.006, .007, .008) + refl * (f * .95 + .012), min(uAir.z * 1.6, 1.));
   if (m.x < .004) return moon;
+  float edge = 1.;
+  vec3 round_ = n;
+  if (uShell.y > .004) {
+    const mat3 TILT = mat3(.955, .0, -.296, .087, .955, .282, .283, -.295, .912);   // 斜着放，不让棱正对镜头
+    vec3 cut = TILT * facet(n * TILT, edge);
+    n = normalize(mix(n, cut, .80 * uShell.y));   // 留一点弧度，每个面里的折射才有渐变
+    c = max(dot(-rd, n), 0.);
+    f = .04 + .96 * pow(1. - c, 5.);
+    refl = airLite(reflect(rd, n));
+  }
   vec3 tint = warm(m.w);
   float day = min(uAir.z, 1.), px = 1.2 * t / (uRes.y * uLens.z * s.w);
   vec3 rr = refract(rd, n, 1. / 1.38);
@@ -235,6 +272,9 @@ vec3 shadeOrb(int i, vec3 ro, vec3 rd, float t) {
   vec3 lamp = tint * m.y * blink;
   vec3 g = env * (.30 + .60 * c) + lamp * (cursor(n, rr, px) + .10 * cursor(p2, r2, px * 3. + .05));
   g += lamp * (.012 + .30 * pow(1. - c, 3.));
+  if (uShell.x > .004) g += inner(n, rr, px, lamp, env) * uShell.x;
+  // 切面会把光标折到视线外，按圆球再补一根，保证机器醒着时总看得见
+  if (uShell.y > .004) g += (lamp * cursor(round_, refract(rd, round_, 1. / 1.38), px) * .55 + (lamp * .22 + env + refl * 1.5) * smoothstep(.006 + px, .0, edge)) * uShell.y;
   vec3 glass = g * (1. - f) + refl * f * 1.1;
   // 霜：从下往上结，边缘是针状冰晶
   if (m.z > .004) {
@@ -281,6 +321,8 @@ vec3 halos(vec3 ro, vec3 rd, float tmax) {
     vec3 o = uOrb[i].xyz - ro;
     float b = dot(o, rd);
     if (b < 0. || b - uOrb[i].w > tmax) continue;
+    // 没有外壳时，光标直接立在空气里
+    if (uShell.z > .004) col += warm(uOrbP[i].w) * e * uShell.z * cursor(-o / uOrb[i].w, rd, 1.2 * b / (uRes.y * uLens.z * uOrb[i].w));
     float d2 = max(dot(o, o) - b * b, 0.) / sq(uOrb[i].w);
     col += warm(uOrbP[i].w) * e * .040 / (.5 + d2) * exp(-d2 * .16) * smoothstep(.80, 1.25, d2);
   }
@@ -317,6 +359,7 @@ vec3 objects(vec3 ro, vec3 rd, vec3 bg, float footprint, out float tHit) {
     float cov = clamp((s.w - d) / w + .5, 0., 1.);
     // 品牌标的缺口：月盘在碑的左侧被齐齐切开，光从缝里漏出来
     if (uOrbP[i].x < .5 && uSpin.w < 1.) cov *= clamp((uSpin.w * s.w - (ro.x + rd.x * (s.z - ro.z) / rd.z - s.x)) / w + .5, 0., 1.);
+    cov *= 1. - uShell.z * uOrbP[i].x * (1. - .9 * uOrbP[i].z);   // 冻结的进程留一层霜影
     if (cov <= 0.) continue;
     if (cov < 1.) col = min(col, vec3(1.8));   // 抗锯齿在色调映射之前混合，先压住背景高光，否则边缘发毛
     float t = b - sqrt(max(s.w * s.w - d * d, 0.));

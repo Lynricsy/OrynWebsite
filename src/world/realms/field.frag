@@ -7,6 +7,8 @@ uniform vec2 uHero;
 uniform float uReveal;     // 0 满海皆亮 → 1 只剩品牌标
 uniform vec2 uVeil;        // 正文背后的压暗：强度、是否横贯整屏（手机）
 uniform vec2 uBall;        // 半径、球心高度
+uniform vec4 uWave;        // 唤醒的光波：xy 圆心 z 半径 w 强度
+uniform vec4 uTouch;       // 指针附近的一片：xy 圆心 z 半径 w 强度
 
 const float LO = 2.2, HI = 4.;      // 球半径（像素）在此区间从求交过渡到光斑
 const float HALO = .17;             // 光晕半径平方；必须小于半格，才不会在格子边界断开
@@ -46,6 +48,13 @@ float turn(float d, float rnd, float soft) {
   float th = d > 0. ? .74 * (1. - clamp(log2(1. + d / 5.) / 6., 0., 1.)) + .18 * rnd : .50 + .32 * rnd;
   return smoothstep(th - soft, th + .16 + soft, uReveal * 1.1);
 }
+/* x 被点亮的程度 y 已被光波扫过、醒着的程度 */
+vec2 woke(vec2 g) {
+  if (uWave.w + uTouch.w < .003) return vec2(0);
+  float r = length(g - uWave.xy), k = (r - uWave.z) / (.10 * uWave.z + .8);
+  float a = uTouch.w * exp(-dot(g - uTouch.xy, g - uTouch.xy) / sq(uTouch.z));
+  return vec2(uWave.w * exp(-k * k) * 2.4 + a, max(uWave.w * smoothstep(.5, -.5, k), min(a * 1.6, 1.)));
+}
 /* rgb 光色与亮度，a 冻结程度 */
 vec4 lamp(vec2 id) {
   vec2 h = h22(id + 171.);
@@ -54,19 +63,21 @@ vec4 lamp(vec2 id) {
   if (id == uHero) { froze = 0.; h.y = .79; }
   float k = turn(sd, fract(h.x * 7.31 + h.y * 3.7), 0.);
   froze *= 1. - in_ * k;
+  vec2 up = woke(id + .5);
+  froze *= 1. - up.y;
   float v = fract(h.y * 17.3);
   float work = .80 + .20 * sin(uTime * (.7 + 2.2 * h.y) + h.x * 50.);
   vec3 tint = mix(COOL, WARM, smoothstep(-.12, .12, h.y - cool(id)));
   tint = mix(tint, in_ > 0. ? LIT : dim(id) * (1. + 14. * step(1. - .09 * sq(vn(id * .045 + 90.)), fract(h.y * 41.7))), k);
   float lvl = (1. - froze) * work * mix(swell(id), 1., k) * mix(.7 + .6 * v, .5 + 2. * v * v * v, k);
-  return vec4(tint * lvl, froze);
+  return vec4(tint * lvl * (1. + up.y * (1. - in_) * k) + WARM * up.x * (.6 + v), froze);
 }
 /* lamp 在一大片格子上的期望 */
 vec3 lampMean(vec2 g, float w) {
   float in_ = 1. - smoothstep(-w - .5, w + .5, markSd(g));
   vec3 t0 = mix(WARM, COOL, clamp(cool(g), 0., 1.)) * .696 * swell(g);
   vec3 t1 = mix(dim(g) * 1.04, LIT * .79, in_);
-  return mix(t0, t1, mix(turn(max(markSd(g), .01), .5, .09), turn(-1., .5, .19), in_));
+  return mix(t0, t1, mix(turn(max(markSd(g), .01), .5, .09), turn(-1., .5, .19), in_)) + WARM * woke(g).x * 1.1;
 }
 
 /* ---------- 光斑：像素高斯与球的卷积有闭式，亚像素时能量守恒 ---------- */

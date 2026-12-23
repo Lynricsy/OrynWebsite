@@ -16,6 +16,11 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/fonts/sans-sc.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/src/styles/site.css" />
+<link rel="stylesheet" href="/src/styles/steps.css" />
+<link rel="stylesheet" href="/src/styles/takeover.css" />
+<link rel="stylesheet" href="/src/styles/made.css" />
+<link rel="stylesheet" href="/src/styles/devices.css" />
+<link rel="stylesheet" href="/src/styles/everything.css" />
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -49,6 +54,7 @@
         <a class="btn ghost" href="#workbench">先试试工作台</a>
       </div>
     </div>
+    <p class="hint" id="moon-hint">按住月亮，拖开它</p>
     <p class="line" id="fly-line">穿过它，就是工作台。</p>
   </div>
 </section>
@@ -75,17 +81,21 @@
       <p>看不懂的地方直接划选，问它「这是什么意思」，不打断主对话。</p>
     </div>
     <div class="run" id="run"></div>
+    <div class="pods" id="pods" role="group" aria-label="八座 microVM 舱，左右方向键切换"></div>
+    <div class="pod-tag solid" id="pod-tag" hidden><b></b><span></span><i></i><p>把环往左拧，槽口对准，或者</p><button class="btn small" type="button">换成第 8 代</button></div>
+    <p class="pods-tip" id="pods-tip">点一座舱看它的结果，横着拖可以环顾</p>
   </div>
 </section>
 
 <section id="takeover" data-tone="dark">
-  <div class="stage split wide">
+  <div class="stage">
+    <div class="dial" id="tk-dial" hidden><i></i><p id="tk-hint">拨动铜环，或点数字</p></div>
     <div class="head">
       <h2><span>卡在验证码？</span><span>你来接一下。</span></h2>
       <p>每台机器都有一块真实的桌面。Agent 遇到只有真人能过的一步，会停下来叫你。接管、输入、交还，它接着往下做。</p>
-      <div class="phone-note" id="tk-phone"><b>你的手机</b><span>验证码 <output id="tk-code">418 206</output></span></div>
     </div>
     <div class="desk" id="desk"></div>
+    <div class="phone-note" id="tk-phone"><b>你的手机</b><span>验证码 <output id="tk-code">418 206</output></span></div>
   </div>
 </section>
 
@@ -114,6 +124,7 @@
     <p class="line" id="rise-a">一台，</p>
     <p class="line" id="rise-b">还是一整片，</p>
     <p class="line" id="rise-c">都是同一个 Oryn。</p>
+    <div class="wake"><button class="btn ghost" type="button" id="rise-wake">叫醒一片</button><p class="hint" id="rise-say" role="status">点水面上任何一处，那一片就醒。</p></div>
   </div>
 </section>
 
@@ -125,6 +136,7 @@
       <p>工作线程做具体的活，Bot 负责一直跟进：派线程、盯 CI、在群聊里交接。没有值得说的事，它不会吵醒你。</p>
     </div>
     <ol class="log" id="log"></ol>
+    <p class="bot-tag" id="bot-tag" aria-hidden="true"></p>
   </div>
 </section>
 
@@ -156,9 +168,9 @@
       <p>跑一次就扔的、跟着任务走的、一直在线的。选对一种，就不用再惦记清理。</p>
     </div>
     <div class="life-tags" id="lives-tags">
-      <article data-orb="0"><h3>沙箱</h3><p>不可信的代码在这里跑。没有任何凭据，可以完全断网，用完即焚。</p><code>空闲 30 分钟自动销毁</code></article>
-      <article data-orb="1"><h3>orb</h3><p>线程的专属机器。空闲冻结，打开就醒，跟着线程一起归档。</p><code>和线程同寿</code></article>
-      <article data-orb="2"><h3>box</h3><p>应用上线的地方。有自己的地址、密钥和数据，掉线后自动拉起。</p><code>oryn boxes deploy</code></article>
+      <article data-orb="0"><h3>沙箱</h3><p>不可信的代码在这里跑。没有任何凭据，可以完全断网，用完即焚。</p><code>空闲 30 分钟自动销毁</code><p role="status"></p><button type="button" class="btn small ghost">用完，销毁</button></article>
+      <article data-orb="1"><h3>orb</h3><p>线程的专属机器。空闲冻结，打开就醒，跟着线程一起归档。</p><code>和线程同寿</code><p role="status"></p><button type="button" class="btn small ghost">闲下来，冻结</button></article>
+      <article data-orb="2"><h3>box</h3><p>应用上线的地方。有自己的地址、密钥和数据，掉线后自动拉起。</p><code>oryn boxes deploy</code><p role="status"></p><button type="button" class="btn small ghost">让它掉线</button></article>
     </div>
   </div>
 </section>
@@ -173,13 +185,20 @@
   </div>
 </section>
 
-<section id="everything" class="plain" data-tone="dark">
-  <div class="head">
-    <h2><span>还有这些，</span><span>也都做好了。</span></h2>
-    <label class="search"><span class="sr">搜索功能</span><input id="q" type="search" placeholder="搜一个功能，比如 定时、支付、GitHub" autocomplete="off" /><kbd id="q-key">Ctrl K</kbd></label>
+<section id="everything" data-tone="dark">
+  <div class="starmap" id="starmap" tabindex="0" role="group" aria-label="星图，一颗星是一个功能。方向键转动，Esc 转回来">
+    <div id="star-tags" aria-hidden="true"></div>
+    <p id="star-say" role="status"></p>
   </div>
-  <div class="index" id="index"></div>
-  <p class="index-empty" id="index-empty" hidden>没有找到。去<a href="https://docs.oryn.best">文档站</a>搜搜看。</p>
+  <div class="head"><h2><span>还有这些，</span><span>也都做好了。</span></h2></div>
+  <div class="finder">
+    <div class="finder-bar">
+      <label class="search"><span class="sr">搜索功能</span><input id="q" type="search" placeholder="搜功能，比如 定时、支付、GitHub" autocomplete="off" /><kbd id="q-key">Ctrl K</kbd></label>
+      <nav id="index-tabs" aria-label="功能分组"></nav>
+    </div>
+    <div class="index" id="index"></div>
+    <p class="index-empty" id="index-empty" hidden>没有找到。去<a href="https://docs.oryn.best">文档站</a>搜搜看。</p>
+  </div>
 </section>
 
 <section id="deploy" data-tone="dark">

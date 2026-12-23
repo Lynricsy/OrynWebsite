@@ -11,6 +11,15 @@ out vec4 o;
 float h(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.), f.x), f.y); }
 float fbm(vec2 p) { float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * n(p); p = p * 2.03 + 7.1; a *= .5; } return s; }
+/* 两个场景各取几点求平均：云在暗处是暗的，在亮处才是白的 */
+vec3 ambient() {
+  vec3 s = vec3(0);
+  for (int i = 0; i < 8; i++) {
+    vec2 p = fract(vec2(.7549, .5698) * float(i + 1));
+    s += mix(min(texture(uA, p).rgb, 1.), min(texture(uB, p).rgb, 1.), uT);
+  }
+  return s / 8.;
+}
 void main() {
   vec2 uv = gl_FragCoord.xy / uRes;
   float asp = uRes.x / uRes.y;
@@ -39,7 +48,7 @@ void main() {
     float dens = 1. - abs(uT * 2. - 1.);
     float k = smoothstep(0., .75, dens * 1.5 - (1. - cl) * .8);
     c = mix(texture(uA, uv).rgb, texture(uB, uv).rgb, smoothstep(.4, .6, uT));
-    c = mix(c, vec3(.92, .95, .98) * (.62 + .75 * cl), k);
+    c = mix(c, min(ambient() * 1.25 + vec3(.010, .014, .017), vec3(.95)) * (.45 + 1.1 * cl), k);
   } else if (uKind == 4) {
     c = mix(texture(uA, uv).rgb, texture(uB, uv).rgb, smoothstep(0., 1., uT));
   } else {

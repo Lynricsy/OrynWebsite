@@ -29,7 +29,7 @@ export function flatShot(w: World, now: number): Shot {
       sun: [s.x / l, s.y / l, -1 / l, s.r], glare: [ux * mid, uy * mid, s.power * (free / 2) ** 0.42], air: [w.corona, w.stars, w.salt, w.exposure],
       zenith: w.mood.zenith, mid: w.mood.mid, horizon: w.mood.horizon, band: w.mood.band,
       spin: [w.spin, w.clouds, w.ripple, w.moon.cut], orbN: { int: orbs.length }, orb: orbA, orbP: orbB,
-      slabC: [b.x, b.y, b.z], slabH: [b.hw, b.hh, b.hd, Math.min(b.radius, b.hw * 0.98, b.hh * 0.98, b.hd * 0.98)], slabP: [b.on, b.screen, b.seam, 0], slabGlow: b.glow, rip,
+      slabC: [b.x, b.y, b.z], slabH: [b.hw, b.hh, b.hd, Math.min(b.radius, b.hw * 0.98, b.hh * 0.98, b.hd * 0.98)], slabP: [b.on, b.screen, b.seam, 0], slabGlow: b.glow, rip, shell: w.shell,
     },
   };
 }

@@ -3,7 +3,7 @@
  * 构图写在屏幕坐标里（屏高单位），再反算到世界，所以横屏竖屏各自成立。
  */
 import {
-  DUSK, EDGE, MIST, NIGHT, NOON, TOTALITY, orb, slab, world,
+  DUSK, EDGE, NIGHT, TOTALITY, orb, slab, world,
   type Orb, type View, type World,
 } from './world/state';
 
@@ -71,7 +71,7 @@ function threads(v: View): World {
 }
 
 /* ---------- 三种寿命 ---------- */
-const lifeHorizon = (v: View): number => (portrait(v) ? 0.25 : 0.09);
+const lifeHorizon = (v: View): number => (portrait(v) ? 0.17 : 0.09);
 export function lifeSpots(v: View): [number, number, number][] {
   const a = aspect(v) / 2;
   return portrait(v)
@@ -79,22 +79,7 @@ export function lifeSpots(v: View): [number, number, number][] {
     : [[-a * 0.60, 0.105, -8.8], [0, 0.17, -7.2], [a * 0.58, 0.14, -7.8]];
 }
 
-/* ---------- 白天：晨雾 → 正午 → 落日 ---------- */
-/** 品牌标真的立在盐原上：黑球半径 rm 米，镜头在 far 米外 */
-function landmark(sx: number, hz: number, far: number, rm: number, over: Partial<World>): World {
-  const x = (sx * far) / F;
-  return base({
-    horizon: hz, salt: 1, cam: [0, 1.7, 0],
-    orbs: [orb({ x, y: rm * 0.985, z: -far, r: rm, glass: 0, awake: 0 })],
-    moon: { x: 0, y: 0, lock: 0, cut: 0.36, far: 2 },
-    slab: slab({ x: x + rm * 0.8, y: rm, z: -far, hw: rm * 0.175, hh: rm, hd: rm * 0.175, radius: rm * 0.02 }),
-    ...over,
-  });
-}
-const dawn = (v: View): World => landmark(portrait(v) ? 0.02 : aspect(v) * 0.27, portrait(v) ? -0.3 : -0.32, 260, portrait(v) ? 38 : 82,
-  { clouds: 0.7, mood: MIST, sun: sunAt(-0.62, 0.02, -0.32, 0.03, 0.4) });
-const noon = (v: View): World => landmark(portrait(v) ? 0.02 : aspect(v) * 0.30, portrait(v) ? 0.02 : -0.24, 150, portrait(v) ? 19 : 62,
-  { clouds: 0.95, mood: NOON, sun: sunAt(-1.0, 0.75, -0.24, 0.03, 0.75) });
+/* ---------- 落日 ---------- */
 /** t：0 太阳压着水面，1 只剩余光 */
 function dusk(v: View, t: number): World {
   const hz = lifeHorizon(v), a = aspect(v) / 2;
@@ -131,21 +116,16 @@ const all: Key[] = [
   { section: 'top', at: 0, make: v => eclipse(v) },
   { section: 'top', at: 0.16, make: v => eclipse(v), path: true },
   ...Array.from({ length: FLIGHT }, (_, i): Key => { const t = (i + 1) / FLIGHT; return { section: 'top', at: 0.16 + 0.84 * t, make: v => flight(v, t), path: i < FLIGHT - 1 }; }),
-  // 平原在几段旅程里分别出现，每段开头先就位，免得插值穿帮
+  // 水面在几段旅程里分别出现，每段开头先就位，免得插值穿帮
   { section: 'steps', at: 0.5, make: threads },
-  { section: 'threads', at: 0, make: threads },
   { section: 'threads', at: 1, make: threads },
-  { section: 'night', at: 0.5, make: dawn },
-  { section: 'made', at: 0.1, make: dawn },
-  { section: 'devices', at: 0, make: noon },
-  { section: 'devices', at: 0.6, make: noon },
-  { section: 'lives', at: 0.1, make: v => dusk(v, 0) },
+  { section: 'made', at: 0.5, make: v => dusk(v, 0) },
   { section: 'lives', at: 0.45, make: v => dusk(v, 0) },
   { section: 'lives', at: 1, make: v => dusk(v, 1) },
   // 黑月在夜空里悄悄就位，等着下一次全食
-  { section: 'vault', at: 0.5, make: () => base({ horizon: -0.4, stars: 0.4, spin: 1.7, mood: NIGHT, sun: sunAt(-0.9, -0.46, -0.4, 0.04, 0) }) },
-  { section: 'everything', at: 0.02, make: () => base({ horizon: -0.4, stars: 0.4, spin: 1.7, mood: NIGHT, sun: sunAt(-0.9, -0.46, -0.4, 0.04, 0) }) },
-  { section: 'everything', at: 1, make: v => ({ ...eclipse(v, { corona: 0, stars: 0.4, spin: 1.9, clouds: 0, mood: NIGHT }), sun: { ...eclipse(v).sun, power: 0 }, slab: { ...eclipse(v).slab, on: 0 } }) },
+  { section: 'everything', at: 0, make: v => dusk(v, 1) },
+  { section: 'everything', at: 0.5, make: v => eclipse(v, { corona: 0, stars: 0.4, clouds: 0, mood: NIGHT, sun: { ...eclipse(v).sun, power: 0 } }) },
+  { section: 'deploy', at: -0.6, make: v => eclipse(v, { corona: 0, stars: 0.4, clouds: 0, mood: NIGHT, sun: { ...eclipse(v).sun, power: 0 } }) },
   // 收场：全食重现，光从月缘撕开
   { section: 'deploy', at: 0.1, make: v => eclipse(v, { corona: 0.8, mood: TOTALITY }) },
   { section: 'deploy', at: 1, make: v => eclipse(v, { corona: 0.7, stars: 0.2, clouds: 0.4, mood: EDGE, sun: { ...eclipse(v).sun, power: 2.6 } }, { x: 0.085, y: -0.075 }) },

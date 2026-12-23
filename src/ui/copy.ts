@@ -11,6 +11,7 @@ export function mountCopy(): void {
       try { await navigator.clipboard.writeText(src.textContent!); } catch { ok = false; }
       if (!ok) { src.scrollIntoView({ block: 'center' }); getSelection()?.selectAllChildren(src); }
       label.textContent = ok ? '已复制，粘贴给你的 Agent' : '已选中，按 Ctrl/⌘ C';
+      document.dispatchEvent(new Event('oryn:copied'));
       clearTimeout(timer);
       timer = window.setTimeout(() => { label.textContent = idle; }, 3200);
     });
