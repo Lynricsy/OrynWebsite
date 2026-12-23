@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE, OUT = ROOT / ".cache/fonts", ROOT / "public/fonts"
 BASE = "https://github.com/google/fonts/raw/main/ofl/"
 ASCII = {chr(c) for c in range(0x20, 0x7F)}
-text = "".join(p.read_text("utf8") for p in [ROOT / "index.html", *(ROOT / "src").rglob("*.ts"), ROOT / "src/styles/site.css"])
+text = "".join(p.read_text("utf8") for p in [ROOT / "index.html", *(ROOT / "src").rglob("*.ts"), *(ROOT / "src/styles").glob("*.css")])
 PUNCT = set("，。、；：？！“”‘’（）《》「」…·")
 FONTS = [
     ("sans-sc", "notosanssc/NotoSansSC%5Bwght%5D.ttf", {"wght": (300, 700)}, {c for c in text if ord(c) > 0x2E7F} | PUNCT),
