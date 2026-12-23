@@ -1,4 +1,40 @@
-#ship { height: 260svh; }
-#ship .stage { position: sticky; top: 0; height: 100svh; }
+/* 发射场：检查项的名牌贴在塔上，左下角只留这条 PR 与合并 */
+#ship { height: 360svh; }
+#ship .stage { position: sticky; top: 0; height: 100svh; justify-content: space-between; overflow: clip; }
+#ship .head { max-width: min(41vw, 560px); }
+#ship .head p { text-shadow: 0 0 18px rgb(6 6 14 / .8); }
+
+.checks { position: absolute; inset: 0; pointer-events: none; }
+.checks button { position: absolute; left: 0; top: 0; display: grid; grid-template-columns: auto auto; column-gap: 9px; align-items: center; min-height: 44px; padding: 4px 12px 4px 10px; border: 0; border-radius: var(--r-s); background: none; text-align: left; line-height: 1.4; white-space: nowrap; text-shadow: 0 0 10px rgb(6 6 14 / .9), 0 0 3px rgb(6 6 14 / .9); pointer-events: auto; transition: background-color .2s; }
+.checks.is-away button { pointer-events: none; }
+.checks button:hover { background: rgb(226 238 242 / .1); }
+.checks button:disabled { cursor: default; color: inherit; }
+.checks b { font-size: 15px; font-weight: 500; }
+.checks span { grid-column: 2; font-size: 13px; color: var(--mute-d); }
+.checks i { width: 8px; height: 8px; border-radius: 50%; background: #ffb067; }
+.checks [data-s="ok"] i { background: var(--good); }
+.checks [data-s="bad"] i { background: var(--bad); }
+.checks [data-s="bad"] span { color: var(--bad); }
+
+.pr { position: relative; width: min(400px, 40vw); padding: 18px 20px 20px; border-radius: var(--r-l); background: var(--glass); box-shadow: var(--edge), var(--lift); backdrop-filter: blur(22px) saturate(1.35); }
+.pr h3 { font-size: 17px; }
+.pr h3 i { margin-right: 8px; font: 500 15px var(--mono); color: var(--mute-d); }
+.pr [role="status"] { min-height: 3.4em; margin: 6px 0 14px; font-size: 15px; line-height: 1.7; color: #d3dee1; }
+.pr .btn { min-height: 46px; }
+
+@media (max-width: 820px) {
+  #ship .stage { padding-bottom: 20px; }
+  #ship .head { max-width: none; }
+  #ship .head p { margin-top: 10px; font-size: 15px; line-height: 1.6; }
+  #ship .head p span { display: none; }
+  .pr { width: 100%; padding: 14px 16px 16px; }
+  .pr [role="status"] { min-height: 1.7em; margin: 4px 0 10px; font-size: 14px; }
+  .pr .btn { width: 100%; }
+  .checks b { font-size: 14px; }
+}
+@media (max-width: 820px) and (max-height: 720px) { #ship .head p { display: none; } }
+
 .no-gl #ship { height: auto; }
-.no-gl #ship .stage { position: relative; height: auto; }
+.no-gl #ship .stage { position: relative; height: auto; min-height: 100svh; gap: 28px; justify-content: center; }
+.no-gl .checks { position: static; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.no-gl .checks button { position: static; }
