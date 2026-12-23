@@ -1,0 +1,4 @@
+#ship { height: 260svh; }
+#ship .stage { position: sticky; top: 0; height: 100svh; }
+.no-gl #ship { height: auto; }
+.no-gl #ship .stage { position: relative; height: auto; }

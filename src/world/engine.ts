@@ -47,8 +47,10 @@ export class Engine {
   private a!: Target; private b!: Target; private m!: Target; private ldr!: Target;
   private pyramid: Target[] = [];
   private lost = false;
+  private sources = new Map<string, string>();
+  private asked = new Set<string>();
 
-  constructor(private readonly canvas: HTMLCanvasElement, private readonly realms: Record<string, string>, private readonly fixedScale: number | null) {
+  constructor(private readonly canvas: HTMLCanvasElement, private readonly load: (realm: string) => Promise<string>, private readonly onReady: () => void, private readonly fixedScale: number | null) {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: fixedScale !== null });
     if (!gl) throw new Error('需要 WebGL2');
     const info = gl.getExtension('WEBGL_debug_renderer_info');
@@ -71,8 +73,17 @@ export class Engine {
     this.pyramid = Array.from({ length: LEVELS }, target);
   }
 
-  /** 提前交给驱动并行编译；不查询状态，所以不阻塞 */
-  warm(): void { if (!this.lost) for (const k in this.realms) this.program(k, common + this.realms[k]!, false); }
+  /** 取来源码并交给驱动并行编译；不查询状态，所以不阻塞。可以反复调用 */
+  warm(realm: string): void {
+    if (this.lost) return;
+    const src = this.sources.get(realm);
+    if (src !== undefined) { this.program(realm, src, false); return; }
+    if (this.asked.has(realm)) return;
+    this.asked.add(realm);
+    this.load(realm).then(
+      s => { this.sources.set(realm, common + s); if (!this.lost) this.program(realm, common + s, false); this.onReady(); },
+      () => { this.asked.delete(realm); });      // 网络抖动：下一帧再要一次
+  }
 
   private program(key: string, frag: string, check = true): Program {
     const { gl } = this;
@@ -168,11 +179,14 @@ export class Engine {
 
   private scene(to: Target, s: Shot, time: number): void {
     const l = s.lens, sh = l.shift ?? [0, 0];
-    this.pass(s.realm, common + this.realms[s.realm]!, to, { res: [to.w, to.h], time, cam: l.pos, rot: rotation(l), lens: [sh[0], sh[1], l.focal], ...s.values });
+    this.pass(s.realm, this.sources.get(s.realm)!, to, { res: [to.w, to.h], time, cam: l.pos, rot: rotation(l), lens: [sh[0], sh[1], l.focal], ...s.values });
   }
 
   draw(first: Shot, now: number, post: Post, second?: Shot, wipe?: Wipe): void {
     if (this.lost) return;
+    // 还没到货的场景：保留上一帧画面，到货后 onReady 会叫醒主循环
+    const late = [first, second].filter(s => s && !this.sources.has(s.realm));
+    if (late.length) { late.forEach(s => this.warm(s!.realm)); return; }
     const { gl, a, ldr, pyramid } = this, time = now % 3600;
     let src = a;
     if (second && wipe && wipe.t > 0 && wipe.t < 1) {

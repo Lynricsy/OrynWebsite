@@ -1,0 +1,4 @@
+#schedule { height: 260svh; }
+#schedule .stage { position: sticky; top: 0; height: 100svh; }
+.no-gl #schedule { height: auto; }
+.no-gl #schedule .stage { position: relative; height: auto; }

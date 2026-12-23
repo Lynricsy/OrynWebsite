@@ -14,6 +14,8 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://oryn.best/" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="/fonts/serif-sc.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/sans-sc.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/src/styles/site.css" />
 <link rel="stylesheet" href="/src/styles/steps.css" />
@@ -21,6 +23,11 @@
 <link rel="stylesheet" href="/src/styles/made.css" />
 <link rel="stylesheet" href="/src/styles/devices.css" />
 <link rel="stylesheet" href="/src/styles/everything.css" />
+<link rel="stylesheet" href="/src/styles/memory.css" />
+<link rel="stylesheet" href="/src/styles/room.css" />
+<link rel="stylesheet" href="/src/styles/schedule.css" />
+<link rel="stylesheet" href="/src/styles/guard.css" />
+<link rel="stylesheet" href="/src/styles/ship.css" />
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -128,6 +135,33 @@
   </div>
 </section>
 
+<section id="memory" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2><span>踩过的坑，</span><span>下次不用再踩。</span></h2>
+      <p>每个回合结束，学到的东西自动沉下来；下次用得上时，它自己浮上来。同一个项目的线程共用一片海，别的项目看不见。</p>
+    </div>
+  </div>
+</section>
+
+<section id="room" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2>把几个 Bot 叫到一起商量。</h2>
+      <p>一个房间 2 到 6 个 Bot。你 @ 谁，谁就开口；没被叫到的，有新东西才说。结论和分工写在共用的白板上。</p>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2><span>定好时间，</span><span>它自己开工。</span></h2>
+      <p>到点就开一条新线程，在一台新机器里跑。开跑前可以先过一道检查，没有新东西就跳过，不叫醒 Agent。</p>
+    </div>
+  </div>
+</section>
+
 <section id="night" data-tone="dark">
   <div class="stage">
     <div class="night-clock" aria-hidden="true"><time id="clock">23:40</time></div>
@@ -175,6 +209,15 @@
   </div>
 </section>
 
+<section id="guard" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2><span>对外的事，</span><span>先过守门人。</span></h2>
+      <p>发邮件、发布、付款，执行前都有人审。看资料、打草稿直接放行；付款这类收不回的，一定等你点头。</p>
+    </div>
+  </div>
+</section>
+
 <section id="vault" data-tone="dark">
   <div class="stage">
     <div class="head center">
@@ -182,6 +225,15 @@
       <p>机器里只有占位符。请求经过控制面时才换成真值，响应里的回显再换回去。</p>
     </div>
     <div class="gate" id="gate"></div>
+  </div>
+</section>
+
+<section id="ship" data-tone="dark">
+  <div class="stage">
+    <div class="head">
+      <h2><span>检查全绿，</span><span>合并就是发射。</span></h2>
+      <p>推上去的提交，PR 和 CI 状态直接显示在线程里。哪项挂了，失败日志自动送回那条线程，Agent 接着修。</p>
+    </div>
   </div>
 </section>
 
