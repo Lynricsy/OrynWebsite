@@ -89,7 +89,27 @@
   <div class="stage">
     <div class="head">
       <h2><span>先看计划，</span><span>再让它动手。</span></h2>
-      <p>它先把要做什么、怎么验收写成计划。哪步不对就改，你点了头，它才开始改代码。想法还模糊，就让它先问你几个问题。</p>
+      <p>它先把要做什么、怎样算完成写成计划。哪步不对就告诉它，它改计划。你点了头，它才动代码。<span>想法还模糊，就让它先问你。</span></p>
+    </div>
+    <div class="marks" id="plan-marks" aria-hidden="true"></div>
+    <div class="proposal solid" id="proposal">
+      <div class="tabs" role="radiogroup" aria-label="开场方式">
+        <button type="button" role="radio" data-m="plan" aria-checked="true">先看计划<i>/plan</i></button>
+        <button type="button" role="radio" data-m="ask" aria-checked="false" tabindex="-1">先问我<i>/guided-goal</i></button>
+      </div>
+      <div id="plan-doc">
+        <h3>修并发唤醒时的旧令牌</h3>
+        <ol id="plan-steps" aria-label="计划步骤"></ol>
+        <p class="done-when">怎样算完成<b id="plan-done"></b></p>
+      </div>
+      <div id="plan-ask" hidden>
+        <p class="rough">唤醒有时会失败，帮我看看。</p>
+        <h3 id="plan-q" tabindex="-1"></h3>
+        <div id="plan-options"></div>
+      </div>
+      <p id="plan-say" role="status"></p>
+      <button type="button" class="btn call" id="plan-go">批准执行</button>
+      <button type="button" class="btn ghost" id="plan-again" hidden>重新审计划</button>
     </div>
   </div>
 </section>
@@ -124,7 +144,28 @@
   <div class="stage">
     <div class="head">
       <h2><span>人走开了，</span><span>活没停。</span></h2>
-      <p>要你拿主意的事会推到手机上，在通知里点一下「允许」或「拒绝」，它就接着做。所有等你的事，在收件箱里排成一列。</p>
+      <p>要你拿主意的事会推到手机上，在通知里点一下「允许」或「拒绝」，它就接着做。<span>所有等你的事，在收件箱里排成一列。</span></p>
+    </div>
+    <div class="phone solid" id="away-phone" role="group" aria-label="你的手机">
+      <div class="lock">
+        <p class="clock"><b>23:41</b><span>12 月 3 日，星期四</span></p>
+        <article class="ping" hidden>
+          <header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.5a8.5 8.5 0 0 0 0 17z"/><path d="M14 3.5h3.6v17H14z"/></svg><b>并发唤醒时的旧令牌</b><time>现在</time></header>
+          <p>要清掉测试环境里 7 个旧令牌，再从头跑一遍 8 台，允许吗？</p>
+          <div class="acts"><button type="button" data-yes="1" class="btn call">允许</button><button type="button" data-yes="" class="btn ghost">拒绝</button></div>
+          <p class="sent" role="status"></p>
+        </article>
+        <button type="button" class="open">打开收件箱<b></b></button>
+      </div>
+      <div class="inbox" hidden>
+        <h3 tabindex="-1">收件箱<b></b></h3>
+        <ol></ol>
+      </div>
+    </div>
+    <div class="ride">
+      <p id="away-say" role="status">你的 Agent 在验证并发唤醒。<span class="far">远处那束光就是它，亮着就是在干活。</span></p>
+      <div class="acts"><button type="button" class="btn ghost small" id="away-again" hidden>重来一遍</button><button type="button" class="btn ghost small" id="away-wipe">擦擦车窗</button></div>
+      <small>推送全程端到端加密。在 Android 上，先解锁再点按钮。</small>
     </div>
   </div>
 </section>
@@ -146,6 +187,9 @@
       <h2><span>做成什么样，</span><span>打开就看。</span></h2>
       <p>它在机器里跑起来的网页有自己的地址，点开就是真的。想给同事看，就开一段限时公开，到点自动收回。</p>
     </div>
+    <div class="web solid" id="web"></div>
+    <div class="portal solid" id="portal"></div>
+    <p class="eye" id="eye" role="status" hidden></p>
   </div>
 </section>
 
@@ -155,6 +199,10 @@
       <h2><span>合并之前，</span><span>逐行看清。</span></h2>
       <p>改动按文件摊开。看不懂的地方选中就问，它在旁边解释，不打断正在跑的活。没问题就推送，开 PR。</p>
     </div>
+    <div class="slabs" id="slabs"></div>
+    <div class="ask-bar" id="review-tool" role="toolbar" aria-label="对选中的行"></div>
+    <aside class="answer" id="review-aside" aria-label="旁路提问" hidden></aside>
+    <div class="changes" id="changes"></div>
   </div>
 </section>
 

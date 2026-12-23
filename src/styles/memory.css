@@ -1,4 +1,4 @@
-#memory { height: 270svh; }
+#memory { height: 250svh; }
 #memory .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
 #memory .head { position: relative; max-width: min(37vw, 520px); pointer-events: none; }
 #memory .head p { color: #cbd6e2; text-shadow: 0 0 16px rgb(3 5 16 / .95), 0 0 4px rgb(3 5 16 / .7); }

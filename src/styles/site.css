@@ -151,8 +151,8 @@ h2 span { display: inline-block; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 88px); align-items: center; }
 .split.wide { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 
-.hero { height: 430svh; }
-#rise { height: 250svh; }
+.hero { height: 410svh; }
+#rise { height: 220svh; }
 /* 穿过碑缝后先留一段空殿堂，锚点跳转则直接到窗口 */
 #workbench { padding-top: 120svh; scroll-margin-top: -120svh; }
 #vault { height: 250svh; scroll-margin-top: -111svh; }
