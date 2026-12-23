@@ -27,8 +27,8 @@ interface Screen {
 
 const SCREENS = [
   { key: 'term', name: '终端', title: 'oryn thread attach' },
-  { key: 'web', name: '浏览器', title: '修 git 代理的 403' },
-  { key: 'hand', name: '手机', title: '修 git 代理的 403' },
+  { key: 'web', name: '浏览器', title: '并发唤醒时的旧令牌' },
+  { key: 'hand', name: '手机', title: '并发唤醒时的旧令牌' },
 ] as const;
 
 export function mountSync(): Play {
@@ -131,11 +131,11 @@ export function mountSync(): Play {
     s.plug.addEventListener('click', () => setPlug(s, !s.on));
     label(s);
   });
-  for (const m of [{ who: 'me', text: '推送时偶尔 403，查一下' }, { who: 'ai', text: '令牌在重定向后丢了。已修，测试通过，PR 开好了。' }] satisfies Msg[]) {
+  for (const m of [{ who: 'me', text: '8 台一起唤醒，过了吗？' }, { who: 'ai', text: '过了。第 8 台也拿到了新令牌，正在起预览页。' }] satisfies Msg[]) {
     log.push(m);
     screens.forEach(s => { write(s, m); s.sent = s.shown = log.length; });
   }
-  screens[0]!.input.value = '顺便把重试次数改成 5';
+  screens[0]!.input.value = '顺便补一条 16 台的用例';
   // 键盘走进来而石碑不在画面里时，把镜头带回石碑前
   host.addEventListener('focusin', () => {
     if (!still.matches && !root.classList.contains('no-gl') && (progress < 0 || progress > 0.8)) scrollTo({ top: section.offsetTop + (section.offsetHeight - innerHeight) * 0.5 });

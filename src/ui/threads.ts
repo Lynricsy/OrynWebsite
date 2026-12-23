@@ -3,7 +3,7 @@ import { project, type View, type World } from '../world/state';
 import { THREAD_SLOTS } from '../story';
 import { $, Spring, clamp, type Frame } from './dom';
 
-const TITLES = ['并发唤醒压测', '修 git 代理的 403', '验证 Android 推送', '升级 Go 1.27', '重写接口文档', '排查内存泄漏'];
+const TITLES = ['并发唤醒时的旧令牌', '修 git 代理的 403', '验证 Android 推送', '升级 Go 1.27', '重写接口文档', '排查内存泄漏'];
 interface Unit { el: HTMLButtonElement; label: HTMLElement; open: boolean; awake: boolean; size: Spring; light: Spring; ice: Spring }
 
 /** onChange 在机器状态改变时调用，参数是那台机器在水面上的位置（还没画过时为 null） */
