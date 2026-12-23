@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Oryn orb 环境准备：按 bun.lock 安装依赖，与 Dockerfile 的构建步骤一致。
+# Bun 由 orb 基础镜像提供；脚本可重复执行，依赖已就位时 bun 会直接跳过。
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+echo "==> 安装依赖（bun $(bun --version)）"
+bun install --frozen-lockfile
+echo "==> 完成，用时 ${SECONDS}s"
