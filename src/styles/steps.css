@@ -6,7 +6,7 @@
 #steps .head { position: relative; }
 #steps .head::before { content: ""; position: absolute; z-index: -1; opacity: var(--lit, 1); inset: -90px -14% -70px calc(-1.2 * var(--gut)); background: radial-gradient(farthest-side at 42% 46%, rgb(6 11 14 / .88), rgb(6 11 14 / .76) 50%, transparent); }
 .run { display: grid; gap: 8px; }
-.card { border-radius: 12px; background: color-mix(in srgb, var(--panel) 84%, transparent); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; transition: opacity .4s, transform .5s var(--ease); }
+.card { border-radius: 14px; overflow: hidden; transition: opacity .4s, transform .5s var(--ease); }
 .card[data-s="none"] { pointer-events: none; opacity: 0; transform: translateY(16px); }
 .card header { display: flex; gap: 12px; align-items: baseline; padding: 11px 16px; font-size: 15px; }
 .card header b { font: 600 14px var(--mono); }
@@ -54,14 +54,14 @@
 .pods { position: absolute; inset: 0; pointer-events: none; }
 .pods button { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; border-radius: 14px; }
 .pods b { opacity: 0; }
-.pod-tag { position: absolute; left: 0; top: 0; display: grid; justify-items: start; padding: 11px 16px 13px; border-radius: 12px; background: rgb(10 18 22 / .74); font-size: 14px; line-height: 1.6; white-space: pre; pointer-events: none; }
+.pod-tag { position: absolute; left: 0; top: 0; display: grid; justify-items: start; padding: 12px 16px 14px; border-radius: 14px; font-size: 14px; line-height: 1.6; white-space: pre; pointer-events: none; }
 .pod-tag b { font-size: 16px; font-weight: 500; }
 .pod-tag span { font-family: var(--mono); font-size: 13px; }
 .pod-tag i { font-style: normal; color: var(--mute-d); }
 .pod-tag.is-bad :is(span, i) { color: var(--bad); }
 .pod-tag p { margin-top: 6px; }
 .pod-tag .btn { min-height: 44px; margin-top: 8px; pointer-events: auto; }
-.pods-tip { position: absolute; left: 0; right: 0; bottom: 16px; width: fit-content; margin-inline: auto; padding: 4px 14px; border-radius: 9px; background: rgb(6 11 14 / .55); font-size: 14px; color: var(--mute-d); pointer-events: none; transition: opacity .4s; }
+.pods-tip { position: absolute; left: 0; right: 0; bottom: 16px; width: fit-content; margin-inline: auto; padding: 5px 14px; border-radius: var(--r-s); font-size: 14px; color: var(--mute-d); pointer-events: none; transition: opacity .4s; }
 
 .no-gl .pods { position: static; grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: auto; }
 .no-gl .pods button { position: static; width: 52px; height: 64px; background: rgb(233 240 242 / .1); }

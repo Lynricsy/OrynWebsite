@@ -21,7 +21,7 @@ const SHOUT = 4.5;
 
 export function mountNight(): Play {
   const log = $('#log'), clock = $('#clock'), intro = $('#night .head p'), tag = $('#bot-tag'), section = $('#night');
-  log.innerHTML = EVENTS.map(e => `<li data-kind="${e.kind ?? ''}"><button type="button" class="at" aria-label="回到 ${e.at}"><time>${e.at}</time></button><div>${e.who ? `<b>${e.who}</b>` : ''}<p>${e.text}</p>${e.kind === 'ask' ? '<div class="ask"><button type="button" class="btn small" data-a="y">发布</button><button type="button" class="btn small ghost" data-a="n">先不发</button></div>' : ''}</div></li>`).join('');
+  log.innerHTML = EVENTS.map(e => `<li data-kind="${e.kind ?? ''}"><button type="button" class="at" aria-label="回到 ${e.at}"><time>${e.at}</time></button><div>${e.who ? `<b>${e.who}</b>` : ''}<p>${e.text}</p>${e.kind === 'ask' ? '<div class="ask"><button type="button" class="btn small call" data-a="y">发布</button><button type="button" class="btn small ghost" data-a="n">先不发</button></div>' : ''}</div></li>`).join('');
   const items = [...log.children] as HTMLElement[], ask = $('.ask', log);
 
   /** 每类光柱当前的亮度增量；quiet 是全体收暗 */

@@ -34,7 +34,7 @@
 .off .scr input::placeholder { color: #8fa1a7; }
 .slab.off:not(.term) .me { background: rgb(233 240 242 / .1); }
 .off .scr button { color: #8fa1a7; }
-.plug { flex: none; align-self: end; min-height: 44px; margin: 0 6% 6px 0; padding: 0 12px; border: 0; border-radius: 8px; background: rgb(12 20 24 / .6); color: #e9f0f2; font-size: 14px; font-weight: 500; }
+.plug { flex: none; align-self: end; min-height: 44px; margin: 0 6% 6px 0; padding: 0 12px; border: 0; border-radius: var(--r-s); background: rgb(12 20 24 / .72); box-shadow: var(--edge); color: #e9f0f2; font-size: 14px; font-weight: 500; }
 .hand .plug { align-self: start; margin: 0 0 6px 2%; }
 .plug:hover { background: rgb(12 20 24 / .9); }
 .off .plug { color: var(--glow); }

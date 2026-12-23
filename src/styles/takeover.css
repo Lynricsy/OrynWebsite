@@ -6,18 +6,19 @@
 /* 盖在门上的透明圆：手指横着划归环，竖着划仍是翻页；读数线那一条竖着拨也归环 */
 .dial { position: absolute; left: 0; top: 0; border-radius: 50%; touch-action: pan-y; }
 .dial i { position: absolute; left: 0; top: calc(50% - 34px); width: 42%; height: 68px; touch-action: none; }
-.dial p { position: absolute; left: 12%; bottom: 3%; translate: -50% 0; padding: 6px 16px; border-radius: 99px; background: rgb(8 13 15 / .8); font-size: 14px; line-height: 1.6; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.dial p { position: absolute; left: 12%; bottom: 3%; translate: -50% 0; padding: 6px 16px; border-radius: var(--r-s); font-size: 14px; line-height: 1.6; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .4s; }
 .dial p.is-on { opacity: 1; }
 
-.phone-note { position: absolute; right: var(--gut); bottom: 40px; display: grid; padding: 14px 22px 16px; border-radius: 20px; background: rgb(24 20 17 / .82); box-shadow: inset 0 0 0 1px rgb(255 196 138 / .5), 0 16px 50px rgb(0 0 0 / .5); font-size: 15px; line-height: 1.5; visibility: hidden; opacity: 0; transform: translateY(24px); transition: opacity .4s, transform .6s var(--ease), visibility .4s; }
+.phone-note { position: absolute; right: var(--gut); bottom: 40px; display: grid; padding: 14px 22px 16px; border-radius: var(--r-l); font-size: 15px; line-height: 1.5; visibility: hidden; opacity: 0; transform: translateY(24px); transition: opacity .4s, transform .6s var(--ease), visibility .4s; }
 .phone-note.is-on { visibility: visible; opacity: 1; transform: none; }
 .phone-note b { font-size: 13px; font-weight: 500; color: var(--mute-d); }
 .phone-note output { margin-left: 6px; font: 600 26px var(--mono); color: var(--glow); user-select: all; }
 
-.desk { position: relative; width: min(31vw, 400px); border-radius: 12px; overflow: hidden; background: var(--panel); box-shadow: 0 24px 70px rgb(0 0 0 / .55); }
+.desk { position: relative; width: min(31vw, 400px); border-radius: 14px; overflow: hidden; background: var(--panel); box-shadow: 0 0 0 1px rgb(226 238 242 / .12), 0 24px 70px rgb(0 0 0 / .55); }
 .desk-bar { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 6px 6px 16px; font-size: 15px; line-height: 1.4; transition: background-color .3s; }
-.desk-bar[data-mode="ask"] { background: #3a2a18; }
+.desk-bar[data-mode="ask"] { background: #2b2018; }
 .desk-bar button { margin-left: auto; flex: none; min-height: 44px; }
+.desk-bar[data-mode="ask"] .btn, .desk-bar .is-ready { background: var(--glow); color: var(--glow-ink); }
 .desk-bar .is-ready { box-shadow: 0 0 0 3px rgb(255 196 138 / .35), 0 0 26px rgb(255 196 138 / .5); }
 .desk-screen { position: relative; background: #dfe6e8; color: var(--ink-l); color-scheme: light; }
 .desk form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 14px 8px; }

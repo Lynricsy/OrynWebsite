@@ -11,7 +11,7 @@
 .look:hover .sheet { transform: translateY(-6px); box-shadow: 0 1px 2px rgb(20 34 40 / .3), 0 22px 36px rgb(20 34 40 / .26); }
 .look:focus-visible { outline: 0; }
 .look:focus-visible .sheet { outline: 2px solid var(--ink-l); outline-offset: 4px; }
-.look-name { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 99px; font-size: 14px; font-weight: 500; line-height: 24px; transition: background-color .25s, color .25s; }
+.look-name { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: var(--r-s); font-size: 14px; font-weight: 500; line-height: 24px; transition: background-color .25s, color .25s; }
 .look[aria-checked="true"] .look-name { background: var(--ink-l); color: #f4f7f7; }
 .follow { width: min(30vw, 480px); margin-top: 12px; font-size: 14px; line-height: 1.65; color: #24363d; }
 .follow b { font-weight: 600; }
@@ -57,7 +57,7 @@
 .handset .look-loud strong { top: 16cqi; font-size: 41cqi; }
 .handset .look-loud strong b { font-size: 48cqi; }
 
-.chip { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: rgb(252 253 252 / .94); color: var(--ink-l); font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 1px 2px rgb(16 25 29 / .3), 0 8px 22px rgb(16 25 29 / .2); }
+.chip { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-m); background: rgb(252 253 252 / .94); color: var(--ink-l); font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 1px 2px rgb(16 25 29 / .3), 0 8px 22px rgb(16 25 29 / .2); }
 .chip:hover { background: #fff; }
 .tug { margin: -22px 0 0 -22px; padding-left: 0; cursor: grab; touch-action: none; user-select: none; }
 .tug svg { width: 24px; margin-left: 10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
